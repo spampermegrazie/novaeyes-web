@@ -127,7 +127,7 @@ export default function Solutions() {
                     <Flag code={l.slug} className="h-5 w-[30px]" />
                     <span className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">{l.region}</span>
                   </span>
-                  <span className="relative mt-3 flex items-center justify-between gap-2 font-display font-semibold transition-colors group-hover:text-accent">
+                  <span className="relative mt-5 flex items-center justify-between gap-2 font-display text-lg font-semibold transition-colors group-hover:text-accent">
                     <span>
                       <span className="sr-only">Clipping agency in </span>
                       {l.name === "United Arab Emirates" ? "UAE" : l.name}
@@ -136,16 +136,11 @@ export default function Solutions() {
                       →
                     </span>
                   </span>
-                  <span className="relative mt-4 font-display text-2xl font-bold tracking-tight tabular-nums">
-                    {l.stats.tiktok.replace(" million", "M")}
-                  </span>
-                  <span className="relative text-xs text-muted">TikTok users 18+</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <p className="mt-4 text-xs text-muted/70">TikTok ad reach, adults 18+, late 2025. Source: DataReportal, Digital 2026.</p>
       </section>
 
       <FaqSection items={FAQS} title="Not sure where you fit?" />

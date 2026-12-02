@@ -476,9 +476,9 @@ h2, h3, h4 { font-weight: 600; }
   }
 }
 
-/* Country flags (src/components/flag.tsx): tinted to the brand blue, true colours when the card is hovered. */
+/* Country flags (src/components/flag.tsx): grayscale, true colours only when the card is hovered. */
 .flag-tint {
-  filter: grayscale(1) sepia(1) hue-rotate(185deg) saturate(2.6) brightness(0.92) contrast(1.05);
+  filter: grayscale(1) brightness(0.9) contrast(1.1);
   transition: filter 0.45s ease;
 }
 .group:hover .flag-tint,

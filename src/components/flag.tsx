@@ -1,6 +1,6 @@
 // Country flags, drawn as small SVGs (national flags are public domain). Simplified on purpose: at
-// 30x20 the shapes read and the details would only be noise. They render tinted into the site blue
-// (.flag-tint in globals.css) and show their true colours when their card is hovered.
+// 30x20 the shapes read and the details would only be noise. They render in grayscale
+// (.flag-tint in globals.css) and show their true colours only when their card is hovered.
 
 type Code =
   | "united-states"
@@ -139,7 +139,7 @@ export function Flag({ code, className = "h-5 w-[30px]" }: { code: string; class
   return (
     <span
       aria-hidden
-      className={`relative inline-block shrink-0 overflow-hidden rounded-[5px] border border-white/10 shadow-[0_0_14px_rgb(var(--glow)/0.25)] ${className}`}
+      className={`relative inline-block shrink-0 overflow-hidden rounded-[5px] border border-white/10 shadow-[0_2px_8px_rgb(0_0_0/0.45)] ${className}`}
     >
       <svg viewBox="0 0 30 20" preserveAspectRatio="none" className="flag-tint block h-full w-full">
         <Art code={code as Code} />
