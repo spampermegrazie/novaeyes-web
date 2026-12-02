@@ -78,7 +78,7 @@ function Network() {
 function Meter({ label, fill, anim, to, delay = 0 }: { label: string; fill: string; anim: string; to: number; delay?: number }) {
   return (
     <div className="mt-2.5 flex items-center gap-2.5">
-      <span className="w-9 shrink-0 font-[family-name:var(--font-geist-mono)] text-[10px] text-muted">{label}</span>
+      <span className="w-11 shrink-0 font-label text-[8px] tracking-[0.12em] text-muted uppercase">{label}</span>
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
         <span
           className={`block h-full origin-left rounded-full ${fill} ${anim}`}
@@ -93,17 +93,17 @@ function FeeVsViews() {
   return (
     <div className="w-full max-w-64 space-y-3">
       <div className="rounded-xl border border-line bg-bg p-3.5">
-        <div className="flex items-baseline justify-between gap-2 text-xs">
+        <div className="flex items-center justify-between gap-2 text-xs">
           <span className="text-muted">Influencer post</span>
-          <span className="font-[family-name:var(--font-geist-mono)] text-[10px] text-muted/70">fixed fee</span>
+          <span className="font-label text-[8px] tracking-[0.12em] whitespace-nowrap text-muted/70 uppercase">Fixed fee</span>
         </div>
         <Meter label="Views" fill="bg-fg/30" anim="wi-low" to={0.2} />
         <Meter label="Cost" fill="bg-fg/60" anim="wi-flat" to={1} />
       </div>
       <div className="rounded-xl border border-accent/40 bg-accent/[0.05] p-3.5 shadow-[0_0_30px_rgb(var(--glow)/0.12)]">
-        <div className="flex items-baseline justify-between gap-2 text-xs">
+        <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-semibold">NovaEyes</span>
-          <span className="font-[family-name:var(--font-geist-mono)] text-[10px] text-accent">per verified view</span>
+          <span className="font-label text-[8px] tracking-[0.12em] whitespace-nowrap text-accent uppercase">Per verified view</span>
         </div>
         <Meter label="Views" fill="bg-accent" anim="wi-grow" to={0.9} />
         <Meter label="Cost" fill="bg-accent/55" anim="wi-grow" to={0.9} delay={0.18} />
@@ -127,7 +127,7 @@ function AdsVsClips() {
               className="wa-tire absolute bottom-1 left-1/2 h-24 w-14 overflow-hidden rounded-lg border border-white/10 bg-gradient-to-b from-[#2a2d3a] to-[#12131a] shadow-[0_6px_18px_rgb(0_0_0/0.4)]"
               style={{ rotate: `${rot}deg`, translate: `${(i - 1) * 22 - 28}px 0`, transformOrigin: "50% 100%", animationDelay: `${-i * 1.1}s` }}
             >
-              <span className="absolute top-1.5 left-1.5 rounded bg-white/15 px-1 font-[family-name:var(--font-geist-mono)] text-[8px] leading-3.5 text-fg/80">Ad</span>
+              <span className="absolute top-1.5 left-1.5 rounded bg-white/15 px-1 font-label text-[7px] leading-3.5 tracking-[0.12em] text-fg/80 uppercase">Ad</span>
               <span className="absolute inset-x-2 bottom-2 h-0.5 rounded-full bg-white/20" />
             </span>
           ))}

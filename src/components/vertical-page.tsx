@@ -8,8 +8,8 @@ import { Cta } from "./cta";
 import { JsonLd, faqJsonLd, serviceJsonLd, breadcrumbJsonLd } from "./json-ld";
 import { CountUp } from "@/components/ui/count-up";
 import { StatsBand } from "./stats-band";
-import { ClipPhone, WhoWeClipFor } from "./who-we-clip-for";
-import { MarketsRow } from "./markets-row";
+import { ClipPhone } from "./who-we-clip-for";
+import { MoreLinks } from "./markets-row";
 import { Check, Eyebrow, FaqSection, HeaderActions, PageHeader, Rule, SECTION, SectionHead } from "./page-kit";
 
 // Service pages, in the homepage style: a header with the vertical's clip, documented results, why it
@@ -174,9 +174,9 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
           crumbs={[{ name: "Home", href: "/" }, { name: vertical.h1 }]}
           title={`${vertical.h1}.`}
           muted="Paid per verified view."
-          lead={vertical.lead.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          // Only the first lead paragraph: it is the answer. The second mostly repeats the results below,
+          // so it stays in the content file but is not shown, to keep the page short.
+          lead={<p>{vertical.lead[0]}</p>}
           actions={<HeaderActions />}
           aside={<HeroClip vertical={vertical} index={index} />}
         />
@@ -224,22 +224,6 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
             </div>
           </section>
         )}
-
-        {/* how a campaign runs */}
-        <section className={SECTION}>
-          <SectionHead eyebrow="How it runs" title="How does a campaign run?" muted="Three steps, on repeat." />
-          <ol className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-            <span aria-hidden className="pointer-events-none absolute top-[18px] right-[8%] left-[8%] hidden h-px bg-gradient-to-r from-accent/70 via-accent/30 to-accent/0 md:block" />
-            {vertical.steps.map((step, i) => (
-              <li key={step} className="relative">
-                <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-accent/60 bg-bg font-label text-[11px] text-accent shadow-[0_0_18px_rgb(var(--glow)/0.35)]">
-                  {i + 1}
-                </span>
-                <p className="mt-6 leading-relaxed text-fg/85">{step}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
 
         {/* what you send us, who it is for */}
         <section className={`${SECTION} grid grid-cols-1 gap-14 md:grid-cols-2 md:gap-16`}>
@@ -296,17 +280,7 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
         />
       </article>
 
-      <WhoWeClipFor
-        exclude={vertical.path}
-        eyebrow="Other ways we clip"
-        title={
-          <>
-            Same network. <span className="text-muted">Other kinds of content.</span>
-          </>
-        }
-        className="pb-8"
-      />
-      <MarketsRow className="pb-4" />
+      <MoreLinks exclude={vertical.path} />
       <Cta />
     </>
   );

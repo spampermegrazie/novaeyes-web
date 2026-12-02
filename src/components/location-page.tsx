@@ -5,7 +5,7 @@ import { facts } from "@/content/facts";
 import { getLocation, type Location } from "@/content/locations";
 import { Cta } from "./cta";
 import { JsonLd, faqJsonLd, serviceJsonLd, breadcrumbJsonLd } from "./json-ld";
-import { WhoWeClipFor } from "./who-we-clip-for";
+import { MoreLinks } from "./markets-row";
 import { Eyebrow, FaqSection, HeaderActions, PageHeader, Rule, SECTION, SectionHead } from "./page-kit";
 
 // Location pages (/clipping-agency/[slug]), in the site style: a header with the market's
@@ -64,9 +64,9 @@ export function LocationPage({ location: l }: { location: Location }) {
           crumbs={[{ name: "Home", href: "/" }, { name: "Solutions", href: "/solutions" }, { name: l.name }]}
           title={`${h1}.`}
           muted="Paid per verified view."
-          lead={l.lead.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          // Only the first lead paragraph: it is the answer. The second mostly repeats the results below,
+          // so it stays in the content file but is not shown, to keep the page short.
+          lead={<p>{l.lead[0]}</p>}
           actions={<HeaderActions />}
           after={<p className="mt-6 text-xs text-muted/70">Updated {LOCATIONS_UPDATED}</p>}
           aside={
@@ -225,17 +225,6 @@ export function LocationPage({ location: l }: { location: Location }) {
         )}
       </article>
 
-      <WhoWeClipFor
-        eyebrow={`What we clip ${l.inName}`}
-        title={
-          <>
-            Every kind of content. <span className="text-muted">Aimed at viewers {l.inName}.</span>
-          </>
-        }
-        className="pb-24"
-        id="services"
-      />
-
       <FaqSection
         items={faqs}
         title={`Clipping ${l.inName}.`}
@@ -257,6 +246,7 @@ export function LocationPage({ location: l }: { location: Location }) {
           </div>
         }
       />
+      <MoreLinks servicesLabel={`What we clip ${l.inName}`} />
       <Cta />
     </>
   );

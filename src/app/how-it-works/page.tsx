@@ -73,31 +73,12 @@ const VERIFY = [
   "Views that cannot be verified are not paid.",
 ];
 
-const PRINCIPLES = [
-  { title: "Steady beats viral", body: "You do not need one post to blow up. You need reach that shows up every week, so you can plan around it." },
-  { title: "Volume beats perfect", body: "One good moment becomes dozens of clips with different hooks and cuts. More versions, more chances for one to take off." },
-  { title: "Many pages beat one account", body: "When hundreds of pages post your clips, you do not depend on one account, one algorithm change or one lucky day." },
-];
 
 const YOU_GET = [
   { title: "A live dashboard", body: "Views, spend, CPM, clip count, platform split, audience by country, age and gender, and top clips, updated as new data comes in." },
   { title: "Weekly reports", body: "What to scale, what to change and what to drop, every week." },
   { title: "Every clip reviewed", body: "Checked against your brief and brand rules before it can earn a single view." },
   { title: "A final report", body: "The full picture when the campaign ends, so you know what the budget bought." },
-];
-
-const FIT = [
-  "You want reach every week, not one spike",
-  "You have content worth clipping, or a product worth showing",
-  `You can put ${facts.minimumBudgetLabel} or more into a campaign`,
-  "You want to pay for results, not for posts",
-];
-
-const NOT_FIT = [
-  "You are hoping one viral post fixes everything",
-  "You want to test it for a few days and stop",
-  "You need guaranteed sales from the views",
-  "You do not have the rights to the content",
 ];
 
 const FAQS = [
@@ -233,57 +214,22 @@ export default function HowItWorks() {
             ))}
           </ol>
 
-          <div className="mt-20 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+          <div className="mt-20 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
             <div className="min-w-0">
               <h3 className="text-2xl tracking-tight">How are views verified?</h3>
-              <ul className="mt-6 space-y-3.5">
-                {VERIFY.map((v) => (
-                  <li key={v} className="flex gap-3 leading-relaxed text-fg/85">
-                    <Check />
-                    {v}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/pricing" className="mt-8 inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-fg">
+              <Link href="/pricing" className="mt-5 inline-block font-display text-sm font-semibold text-accent transition-colors hover:text-fg">
                 See pricing →
               </Link>
             </div>
-            <ul className="min-w-0 font-[family-name:var(--font-geist-mono)] text-xs" aria-label="Example payouts">
-              <li className="pb-3 font-label text-[9px] tracking-[0.14em] text-muted uppercase">Example payouts</li>
-              {[
-                { id: "clip 0841", state: "approved, 212K verified views", paid: true },
-                { id: "clip 0842", state: "not approved", paid: false },
-                { id: "clip 0843", state: "approved, 48K verified views", paid: true },
-                { id: "clip 0844", state: "approved, views not verified", paid: false },
-              ].map((r) => (
-                <li key={r.id} className="flex items-center justify-between gap-4 border-t border-line py-4">
-                  <span className="text-muted">{r.id}</span>
-                  <span className="hidden flex-1 text-muted/80 sm:block">{r.state}</span>
-                  <span className={r.paid ? "text-accent [text-shadow:0_0_12px_rgb(var(--glow)/0.6)]" : "text-muted/60"}>{r.paid ? "paid" : "$0"}</span>
+            <ul className="min-w-0 divide-y divide-line border-y border-line">
+              {VERIFY.map((v) => (
+                <li key={v} className="flex gap-3 py-4 leading-relaxed text-fg/85">
+                  <Check />
+                  {v}
                 </li>
               ))}
-              <li className="border-t border-line pt-4 font-sans text-[11px] text-muted">Illustration only. Real payouts follow the rate in your brief.</li>
             </ul>
           </div>
-        </section>
-
-        {/* why it works */}
-        <section id="why" className="rv mx-auto max-w-6xl px-6 pb-24 sm:px-10 lg:px-12">
-          <Eyebrow>Why it works</Eyebrow>
-          <h2 className="mt-4 max-w-3xl text-3xl tracking-tight text-balance sm:text-4xl">
-            Why does this beat posting on your own? <span className="text-muted">Three reasons.</span>
-          </h2>
-          <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-            {PRINCIPLES.map((p, i) => (
-              <li key={p.title}>
-                <p aria-hidden className="font-display text-5xl font-bold tracking-tight text-accent/80 [text-shadow:0_0_28px_rgb(var(--glow)/0.35)]">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-5 text-xl tracking-tight">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* what you get */}
@@ -303,40 +249,6 @@ export default function HowItWorks() {
                 </div>
               ))}
             </dl>
-          </div>
-        </section>
-
-        {/* fit */}
-        <section id="fit" className="rv mx-auto grid max-w-6xl grid-cols-1 gap-14 px-6 pb-24 sm:px-10 md:grid-cols-2 md:gap-16 lg:px-12">
-          <div className="min-w-0">
-            <span aria-hidden className="block h-px bg-gradient-to-r from-accent via-accent/40 to-transparent shadow-[0_0_12px_rgb(var(--glow)/0.6)]" />
-            <Eyebrow>
-              <span className="mt-6 block">Good fit</span>
-            </Eyebrow>
-            <h2 className="mt-3 text-2xl tracking-tight">This is for you if</h2>
-            <ul className="mt-6 space-y-3.5">
-              {FIT.map((f) => (
-                <li key={f} className="flex gap-3 leading-relaxed text-fg/85">
-                  <Check />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="min-w-0">
-            <span aria-hidden className="block h-px bg-line" />
-            <Eyebrow>
-              <span className="mt-6 block">Not a fit</span>
-            </Eyebrow>
-            <h2 className="mt-3 text-2xl tracking-tight text-fg/80">This is not for you if</h2>
-            <ul className="mt-6 space-y-3.5">
-              {NOT_FIT.map((f) => (
-                <li key={f} className="flex gap-3 leading-relaxed text-muted">
-                  <Check muted />
-                  {f}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
