@@ -6,6 +6,7 @@ import { getLocation, type Location } from "@/content/locations";
 import { Cta } from "./cta";
 import { JsonLd, faqJsonLd, serviceJsonLd, breadcrumbJsonLd } from "./json-ld";
 import { MoreLinks } from "./markets-row";
+import { Flag } from "./flag";
 import { Eyebrow, FaqSection, HeaderActions, PageHeader, Rule, SECTION, SectionHead } from "./page-kit";
 
 // Location pages (/clipping-agency/[slug]), in the site style: a header with the market's
@@ -73,8 +74,11 @@ export function LocationPage({ location: l }: { location: Location }) {
             <div className="relative">
               <div aria-hidden className="pointer-events-none absolute -inset-10 hidden bg-[radial-gradient(closest-side,rgb(var(--glow)/0.16),transparent)] lg:block" />
               <div className="relative">
-                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                  <p className="min-w-0 font-label text-[10px] tracking-[0.14em] text-muted uppercase">Short-form audience {l.inName}</p>
+                <div className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <p className="flex min-w-0 items-center gap-3 font-label text-[10px] tracking-[0.14em] text-muted uppercase">
+                    <Flag code={l.slug} className="h-6 w-9" />
+                    Short-form audience {l.inName}
+                  </p>
                   <span className="flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
                     <Mark ok />
                     Targetable

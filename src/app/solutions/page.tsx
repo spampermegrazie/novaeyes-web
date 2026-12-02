@@ -5,6 +5,7 @@ import { verticals } from "@/content/verticals";
 import { locations } from "@/content/locations";
 import { Cta } from "@/components/cta";
 import { ClipPhone } from "@/components/who-we-clip-for";
+import { Flag } from "@/components/flag";
 import { JsonLd, breadcrumbJsonLd, itemListJsonLd, faqJsonLd } from "@/components/json-ld";
 import { FaqSection, PageHeader, SECTION, SectionHead } from "@/components/page-kit";
 
@@ -122,7 +123,10 @@ export default function Solutions() {
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--glow)/0.14),transparent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
-                  <span className="relative font-label text-[9px] tracking-[0.14em] text-muted uppercase">{l.region}</span>
+                  <span className="relative flex items-center gap-3">
+                    <Flag code={l.slug} className="h-5 w-[30px]" />
+                    <span className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">{l.region}</span>
+                  </span>
                   <span className="relative mt-3 flex items-center justify-between gap-2 font-display font-semibold transition-colors group-hover:text-accent">
                     <span>
                       <span className="sr-only">Clipping agency in </span>
