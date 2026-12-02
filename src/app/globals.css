@@ -476,12 +476,3 @@ h2, h3, h4 { font-weight: 600; }
   }
 }
 
-/* Country flags (src/components/flag.tsx): grayscale, true colours only when the card is hovered. */
-.flag-tint {
-  filter: grayscale(1) brightness(0.9) contrast(1.1);
-  transition: filter 0.45s ease;
-}
-.group:hover .flag-tint,
-.group:focus-visible .flag-tint {
-  filter: none;
-}

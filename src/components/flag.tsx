@@ -1,6 +1,5 @@
 // Country flags, drawn as small SVGs (national flags are public domain). Simplified on purpose: at
-// 30x20 the shapes read and the details would only be noise. They render in grayscale
-// (.flag-tint in globals.css) and show their true colours only when their card is hovered.
+// 30x20 the shapes read and the details would only be noise. Always in their true colours.
 
 type Code =
   | "united-states"
@@ -141,7 +140,7 @@ export function Flag({ code, className = "h-5 w-[30px]" }: { code: string; class
       aria-hidden
       className={`relative inline-block shrink-0 overflow-hidden rounded-[5px] border border-white/10 shadow-[0_2px_8px_rgb(0_0_0/0.45)] ${className}`}
     >
-      <svg viewBox="0 0 30 20" preserveAspectRatio="none" className="flag-tint block h-full w-full">
+      <svg viewBox="0 0 30 20" preserveAspectRatio="none" className="flag block h-full w-full">
         <Art code={code as Code} />
       </svg>
       {/* a little gloss, so it sits on the dark UI like the other glass elements */}
