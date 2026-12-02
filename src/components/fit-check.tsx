@@ -1,9 +1,7 @@
-import Link from "next/link";
 import { facts } from "@/content/facts";
-import { ShinyButton } from "./ui/shiny-button";
 
-// Homepage: is NovaEyes a fit? Two columns, read in five seconds. No inputs, no score: a fit on the left,
-// not a fit on the right, one call to action underneath. Everything is plain HTML so search and AI can quote it.
+// Homepage: is NovaEyes a fit? Two columns, read in five seconds. No inputs, no score, no buttons: a fit on
+// the left, not a fit on the right. Everything is plain HTML so search and AI can quote it.
 
 const FIT = ["You own video worth clipping", "You want millions of views", "You want to pay per verified view", `You can spend ${facts.minimumBudgetLabel} or more`];
 
@@ -59,15 +57,6 @@ export function FitCheck() {
       <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
         <Column yes title="A fit if" items={FIT} />
         <Column yes={false} title="Not a fit if" items={NOT_FIT} />
-      </div>
-
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <ShinyButton href="/book" className="px-5 py-2.5 text-sm">
-          Book a 15-minute reach audit
-        </ShinyButton>
-        <Link href="/reach-estimator" className="font-display text-sm font-semibold text-accent transition-colors hover:text-fg">
-          Estimate your reach →
-        </Link>
       </div>
     </section>
   );
