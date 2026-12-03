@@ -9,6 +9,8 @@ import type { NextConfig } from "next";
 const DASHBOARD_ORIGIN = process.env.DASHBOARD_ORIGIN;
 
 const nextConfig: NextConfig = {
+  // Dashboard CSV imports and cover images go through Server Actions (Vercel caps a request at 4.5MB).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
