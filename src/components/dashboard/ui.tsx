@@ -1,6 +1,4 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { RANGES, type RangeId } from "@/lib/dashboard/range";
 
 // Building blocks for dashboard pages, in the website's language: hairline panels, label-font
 // eyebrows, Manrope numbers and the blue accent used sparingly.
@@ -20,30 +18,6 @@ export function PageTitle({ eyebrow, title, muted, aside }: { eyebrow: ReactNode
       </div>
       {aside}
     </div>
-  );
-}
-
-/** Today / 7D / 30D / All, as links so the range survives a refresh and can be shared. */
-export function RangeSwitch({ value, basePath }: { value: RangeId; basePath: string }) {
-  return (
-    <nav aria-label="Time range" className="inline-flex rounded-full border border-line bg-bg-raised/40 p-1">
-      {RANGES.map((r) => {
-        const active = r.id === value;
-        return (
-          <Link
-            key={r.id}
-            href={`${basePath}?range=${r.id}`}
-            scroll={false}
-            aria-current={active ? "true" : undefined}
-            className={`rounded-full px-3.5 py-1.5 font-display text-xs font-semibold transition-colors ${
-              active ? "bg-accent/15 text-fg shadow-[inset_0_0_0_1px_rgb(var(--glow)/0.45)]" : "text-muted hover:text-fg"
-            }`}
-          >
-            {r.label}
-          </Link>
-        );
-      })}
-    </nav>
   );
 }
 

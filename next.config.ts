@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// The client and admin dashboards are the Lovable app, deployed as its own Vercel
-// project. Its routes already live under /app (/app/login, /app/admin, /app/client...),
-// so this site proxies those paths to it and visitors only ever see nova-eyes.com/app.
+// The dashboard is being rebuilt inside this site under /app (login and admin first).
+// Until every screen is rebuilt, /app paths this site doesn't have yet fall back to the
+// old Lovable app, deployed as its own Vercel project.
 // The Vite build loads its JS and CSS from /assets, and the temp-password flow
 // uses /change-password, so both are proxied too.
 // Set DASHBOARD_ORIGIN in Vercel, e.g. https://novaeyes-app.vercel.app (no trailing slash).
@@ -20,13 +20,19 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
-    if (!DASHBOARD_ORIGIN) return [];
-    return [
-      { source: "/app", destination: `${DASHBOARD_ORIGIN}/app` },
-      { source: "/app/:path+", destination: `${DASHBOARD_ORIGIN}/app/:path+` },
-      { source: "/assets/:path+", destination: `${DASHBOARD_ORIGIN}/assets/:path+` },
-      { source: "/change-password", destination: `${DASHBOARD_ORIGIN}/change-password` },
-    ];
+    if (!DASHBOARD_ORIGIN) return { beforeFiles: [], afterFiles: [], fallback: [] };
+    // fallback: only paths this site has no page for (static or dynamic) go to the old app.
+    // As /app pages get rebuilt here they take over automatically. (afterFiles would run
+    // before dynamic routes like /app/admin/client/[id] and send them to the old app.)
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [
+        { source: "/app/:path+", destination: `${DASHBOARD_ORIGIN}/app/:path+` },
+        { source: "/assets/:path+", destination: `${DASHBOARD_ORIGIN}/assets/:path+` },
+        { source: "/change-password", destination: `${DASHBOARD_ORIGIN}/change-password` },
+      ],
+    };
   },
   async redirects() {
     return [
