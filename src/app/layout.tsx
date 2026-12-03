@@ -3,10 +3,6 @@ import { Inter, Manrope, Michroma } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { facts } from "@/content/facts";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { AttributionCapture } from "@/components/attribution-capture";
-import { JsonLd, organizationJsonLd } from "@/components/json-ld";
 
 // Typography: Manrope for headings, nav, buttons and stats. Inter for body text.
 // Labels, eyebrows, section numbers and the logo are meant to be Azonix. Azonix is
@@ -36,13 +32,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable} ${label.variable} ${GeistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <JsonLd data={organizationJsonLd} />
-        <AttributionCapture />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+      {/* Header, footer and site-wide tags live in (site)/layout.tsx; the dashboard at /app has its own shell. */}
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
