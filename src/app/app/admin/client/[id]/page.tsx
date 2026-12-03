@@ -3,15 +3,18 @@ import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { Empty, Label, StatGrid } from "@/components/dashboard/ui";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
+import { ViewsCard } from "@/components/dashboard/views-card";
 import { ViewsChart } from "@/components/dashboard/views-chart";
 import { cpm, getCurrencySymbols, getDaily, getRollup, parseRange, rangeStart, sumRollups } from "@/lib/dashboard/data";
 import { compact, cpmLabel, full, money } from "@/lib/dashboard/format";
 import { requestTime } from "@/lib/dashboard/range";
+import { cumulativeViews } from "@/lib/dashboard/series";
 
 export const metadata: Metadata = { title: "Client overview" };
 export const instant = false;
 
 const RANGE_NOTE: Record<string, string> = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", all: "All time" };
+const CARD_RANGE: Record<string, string> = { today: "last 7 days", "7d": "last 7 days", "30d": "last 30 days", all: "all time" };
 
 export default async function ClientPage({ params, searchParams }: PageProps<"/app/admin/client/[id]">) {
   await connection(); // live numbers: always rendered at request time
@@ -20,7 +23,15 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   const from = rangeStart(range);
   const now = requestTime();
 
-  const [inRange, allTime, daily, symbolFor] = await Promise.all([getRollup({ clientId: id, from }), getRollup({ clientId: id }), getDaily(id, from), getCurrencySymbols()]);
+  // A single day can't draw a line, so on Today the views card shows the last 7 days.
+  const [inRange, allTime, daily, symbolFor, week] = await Promise.all([
+    getRollup({ clientId: id, from }),
+    getRollup({ clientId: id }),
+    getDaily(id, from),
+    getCurrencySymbols(),
+    range === "today" ? getDaily(id, rangeStart("7d")) : Promise.resolve(null),
+  ]);
+  const series = cumulativeViews(week ?? daily, range === "today" ? "7d" : range, now);
 
   const t = sumRollups(inRange);
   const sym = symbolFor(id);
@@ -34,10 +45,11 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
         <RangeSwitch value={range} basePath={`/app/admin/client/${id}`} />
       </div>
 
-      <section aria-label="Totals" className="space-y-4">
+      <section aria-label="Totals" className="space-y-5">
+        <ViewsCard points={series.points} unit={series.unit} rangeLabel={CARD_RANGE[range]} />
         <StatGrid
+          cols="grid-cols-1 min-[480px]:grid-cols-3"
           stats={[
-            { label: "Verified views", value: compact(t.verified), sub: t.verified >= 1000 ? `${full(t.verified)} exactly` : undefined, accent: true },
             { label: "Clips", value: full(t.clips), sub: `${full(t.submissions)} submitted` },
             { label: "Spend", value: money(t.spend, sym) },
             { label: "CPM", value: cpmLabel(cpm(t.spend, t.verified), sym), sub: "Per 1,000 verified views" },
@@ -45,7 +57,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
         />
         {(t.pending > 0 || t.rejected > 0) && (
           <p className="text-xs leading-relaxed text-muted">
-            Not counted above: {compact(t.pending)} views waiting for review and {compact(t.rejected)} views from rejected clips.
+            Verified views only count approved clips. Not counted: {compact(t.pending)} views waiting for review and {compact(t.rejected)} views from rejected clips.
           </p>
         )}
       </section>

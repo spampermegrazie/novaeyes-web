@@ -24,9 +24,9 @@ export function PageTitle({ eyebrow, title, muted, aside }: { eyebrow: ReactNode
 export type Stat = { label: string; value: string; sub?: ReactNode; accent?: boolean };
 
 /** The hairline stat band used across the site: equal cells, 1px gaps. */
-export function StatGrid({ stats }: { stats: Stat[] }) {
+export function StatGrid({ stats, cols = "grid-cols-2 lg:grid-cols-4", className = "" }: { stats: Stat[]; cols?: string; className?: string }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+    <dl className={`grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${cols} ${className}`}>
       {stats.map((s) => (
         <div key={s.label} className="relative min-w-0 bg-bg p-5 sm:p-6">
           {s.accent && <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_70%_at_0%_0%,rgb(var(--glow)/0.12),transparent)]" />}
