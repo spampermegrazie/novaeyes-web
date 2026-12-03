@@ -52,3 +52,22 @@ export async function backend<T>(path: string, { token, method = "GET", body, qu
   }
   return data as T;
 }
+
+/** multipart/form-data upload (images for campaign covers). */
+export async function backendForm<T>(path: string, token: string, form: FormData): Promise<T> {
+  if (!BASE || !ANON) throw new BackendError(503, "The dashboard backend is not configured (BACKEND_URL, BACKEND_ANON_KEY).");
+  const res = await fetch(`${BASE}/functions/v1/${path}`, {
+    method: "POST",
+    headers: { apikey: ANON, Authorization: `Bearer ${token}` },
+    body: form,
+    cache: "no-store",
+  });
+  const data = (await res.json().catch(() => null)) as { error?: string } | null;
+  if (!res.ok || (data && typeof data.error === "string")) throw new BackendError(res.status, data?.error || `Upload failed (${res.status})`);
+  return data as T;
+}
+
+/** The public anon key and project URL, for the one thing the browser does itself: uploading a document to a signed URL. */
+export function publicStorageConfig() {
+  return { url: BASE ?? "", anonKey: ANON ?? "" };
+}

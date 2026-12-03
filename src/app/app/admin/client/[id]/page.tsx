@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
-import { Empty, Label, PageTitle, Pill, StatGrid } from "@/components/dashboard/ui";
+import { Empty, Label, StatGrid } from "@/components/dashboard/ui";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
 import { ViewsChart } from "@/components/dashboard/views-chart";
-import { BackendError } from "@/lib/dashboard/backend";
-import { cpm, getClient, getCurrencySymbols, getDaily, getRollup, parseRange, rangeStart, sumRollups } from "@/lib/dashboard/data";
+import { cpm, getCurrencySymbols, getDaily, getRollup, parseRange, rangeStart, sumRollups } from "@/lib/dashboard/data";
 import { compact, cpmLabel, full, money } from "@/lib/dashboard/format";
 import { requestTime } from "@/lib/dashboard/range";
 
-export const metadata: Metadata = { title: "Client" };
+export const metadata: Metadata = { title: "Client overview" };
 export const instant = false;
 
 const RANGE_NOTE: Record<string, string> = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", all: "All time" };
-
-async function loadClient(id: string) {
-  try {
-    return await getClient(id);
-  } catch (e) {
-    if (e instanceof BackendError && (e.status === 404 || e.status === 403 || e.status === 400)) notFound();
-    throw e;
-  }
-}
 
 export default async function ClientPage({ params, searchParams }: PageProps<"/app/admin/client/[id]">) {
   await connection(); // live numbers: always rendered at request time
@@ -32,8 +20,6 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
   const from = rangeStart(range);
   const now = requestTime();
 
-  const client = await loadClient(id);
-  if (!client) notFound();
   const [inRange, allTime, daily, symbolFor] = await Promise.all([getRollup({ clientId: id, from }), getRollup({ clientId: id }), getDaily(id, from), getCurrencySymbols()]);
 
   const t = sumRollups(inRange);
@@ -43,25 +29,9 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
 
   return (
     <div className="space-y-14">
-      <div>
-        <Link href={`/app/admin?range=${range}`} className="font-display text-sm font-semibold text-muted transition-colors hover:text-fg">
-          ← All clients
-        </Link>
-        <div className="mt-6">
-          <PageTitle
-            eyebrow={RANGE_NOTE[range]}
-            title={`${client.name}.`}
-            muted={client.email ?? undefined}
-            aside={<RangeSwitch value={range} basePath={`/app/admin/client/${id}`} />}
-          />
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Pill on={client.is_active}>{client.is_active ? "Account active" : "Account paused"}</Pill>
-          <Pill on={live > 0}>
-            {live} live campaign{live === 1 ? "" : "s"}
-          </Pill>
-          {client.fetch_videos === false && <Pill>Video downloads off</Pill>}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="font-label text-[10px] tracking-[0.14em] text-muted uppercase">{RANGE_NOTE[range]}</p>
+        <RangeSwitch value={range} basePath={`/app/admin/client/${id}`} />
       </div>
 
       <section aria-label="Totals" className="space-y-4">
