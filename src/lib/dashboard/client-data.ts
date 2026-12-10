@@ -124,3 +124,11 @@ export type OnboardingRequest = {
   submitted_at: string | null;
 };
 export const listOnboarding = (clientId: string) => get<OnboardingRequest[]>("api/onboarding-requests", { client_id: clientId });
+
+export type CampaignFormat = { id: string; campaign_id: string; title: string; description: string | null; image_url: string | null; example_url: string | null; sort_order: number };
+export const listFormats = (campaignId: string) => get<CampaignFormat[]>("api/campaign-formats", { campaign_id: campaignId });
+
+/** The top clips of one campaign (or client) by views, for the campaign page. */
+export function topSubmissions(clientId: string, campaignId: string, limit = 5) {
+  return get<SubmissionPage>("api/dash-submissions", { client_id: clientId, campaign_id: campaignId, status: "approved", sort: "views", limit: String(limit), offset: "0" });
+}

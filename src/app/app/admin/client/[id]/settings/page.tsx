@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { cancelOnboarding, requestOnboarding } from "../actions";
+import { deleteClient } from "@/app/app/admin/actions";
 import { ClientSettings } from "@/components/dashboard/client-settings";
-import { ActionButton, BTN, BTN_DANGER, BTN_PRIMARY } from "@/components/dashboard/forms";
+import { ActionButton } from "@/components/dashboard/forms";
+import { BTN, BTN_DANGER, BTN_PRIMARY } from "@/components/dashboard/styles";
 import { Empty, Pill } from "@/components/dashboard/ui";
 import { listOnboarding } from "@/lib/dashboard/client-data";
 import { getClient, getCurrencySymbols, getRollup } from "@/lib/dashboard/data";
+import { getAccess } from "@/lib/dashboard/session";
 
 export const metadata: Metadata = { title: "Settings" };
 export const instant = false;
@@ -13,7 +16,7 @@ export const instant = false;
 export default async function SettingsPage({ params }: PageProps<"/app/admin/client/[id]/settings">) {
   await connection();
   const { id } = await params;
-  const [client, symbolFor, onboarding, campaigns] = await Promise.all([getClient(id), getCurrencySymbols(), listOnboarding(id), getRollup({ clientId: id })]);
+  const [client, symbolFor, onboarding, campaigns, access] = await Promise.all([getClient(id), getCurrencySymbols(), listOnboarding(id), getRollup({ clientId: id }), getAccess()]);
   const nameOf = new Map(campaigns.map((c) => [c.campaign_id, c.name]));
 
   return (
@@ -87,6 +90,22 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
           )}
         </div>
       </section>
+
+      {access.master && (
+        <section aria-labelledby="danger-h" className="rounded-2xl border border-red-400/25 p-5 sm:p-6">
+          <h2 id="danger-h" className="text-xl tracking-tight">
+            Delete <span className="text-muted">{client.name}</span>
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-muted">
+            Removes the client with every campaign, clip, document, report and portal login. There is no undo. To pause them instead, switch the account off above.
+          </p>
+          <div className="mt-5">
+            <ActionButton action={deleteClient.bind(null, id)} confirm="Delete everything for this client?" className={BTN_DANGER} pendingLabel="Deleting">
+              Delete client
+            </ActionButton>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

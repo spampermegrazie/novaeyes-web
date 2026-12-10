@@ -1,20 +1,26 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
-import { ClientsIcon, OutIcon, SiteIcon } from "@/components/dashboard/icons";
+import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon, OutIcon, SiteIcon } from "@/components/dashboard/icons";
 import { requireAdmin } from "@/lib/dashboard/session";
 import { logout } from "../login/actions";
 
 // Every admin page sits behind the login, so this segment renders per request.
 export const instant = false;
 
-const NAV: NavItem[] = [
-  { href: "/app/admin", label: "Clients", icon: <ClientsIcon />, prefixes: ["/app/admin/client"] },
+const NAV: NavItem[] = [{ href: "/app/admin", label: "Clients", icon: <ClientsIcon />, prefixes: ["/app/admin/client"] }];
+
+// Company-wide areas only the master admin sees (the api refuses them to everyone else too).
+const MASTER_NAV: NavItem[] = [
+  { href: "/app/admin/finance", label: "Finance", icon: <FinanceIcon /> },
+  { href: "/app/admin/admins", label: "Admins", icon: <AdminsIcon /> },
+  { href: "/app/admin/onboarding", label: "Onboarding form", icon: <FormIcon /> },
 ];
 
 export default async function AdminLayout({ children }: LayoutProps<"/app/admin">) {
   const { admin } = await requireAdmin();
   const master = admin.role === "super_admin";
+  const nav = master ? [...NAV, ...MASTER_NAV] : NAV;
 
   return (
     <div className="flex min-h-screen flex-1">
@@ -25,7 +31,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/app/admin"
         </Link>
         <p className="mt-10 px-3 font-label text-[9px] tracking-[0.14em] text-muted uppercase">{master ? "Master admin" : "Admin"}</p>
         <nav aria-label="Dashboard" className="mt-3">
-          <SideNav items={NAV} />
+          <SideNav items={nav} />
         </nav>
 
         <div className="mt-auto space-y-1 border-t border-line pt-4">
@@ -62,7 +68,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/app/admin"
             </form>
           </div>
           <nav aria-label="Dashboard">
-            <TopNav items={NAV} />
+            <TopNav items={nav} />
           </nav>
         </header>
 

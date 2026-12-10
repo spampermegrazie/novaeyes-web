@@ -267,3 +267,45 @@ export async function setCurrency(clientId: string, currency: "USD" | "EUR"): Pr
     return fail(e);
   }
 }
+
+// Content formats (the clip styles a campaign asks clippers for, shown to the client with examples)
+
+export async function saveFormat(campaignId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { token } = await requireAdmin();
+  const id = str(form, "id");
+  const body: Record<string, unknown> = {
+    title: str(form, "title"),
+    description: str(form, "description") || null,
+    example_url: str(form, "example_url") || null,
+    sort_order: Math.round(num(form, "sort_order")),
+  };
+  if (!body.title) return { error: "Give the format a name." };
+  try {
+    const image = form.get("image");
+    if (image instanceof File && image.size > 0) {
+      if (image.size > 3.5 * 1024 * 1024) return { error: "Image is too big. Keep it under 3.5MB." };
+      const fd = new FormData();
+      fd.append("file", image);
+      body.image_url = (await backendForm<{ url: string }>("api/blog-upload", token, fd)).url;
+    } else if (form.get("remove_image") === "on") {
+      body.image_url = null;
+    }
+    if (id) await backend(`api/campaign-formats/${id}`, { token, method: "PATCH", body });
+    else await backend("api/campaign-formats", { token, method: "POST", body: { ...body, campaign_id: campaignId } });
+    refresh();
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteFormat(formatId: string): Promise<ActionState> {
+  const { token } = await requireAdmin();
+  try {
+    await backend(`api/campaign-formats/${formatId}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}

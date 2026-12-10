@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ClientTable, type ClientRow } from "@/components/dashboard/client-table";
+import { AddClient } from "@/components/dashboard/master-forms";
 import { Greeting } from "@/components/dashboard/nav";
 import { PageTitle, StatGrid } from "@/components/dashboard/ui";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
@@ -82,7 +83,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
         <h2 id="clients-h" className="sr-only">
           Clients
         </h2>
-        <ClientTable rows={rows} range={range} />
+        <ClientTable rows={rows} range={range} action={access.master ? <AddClient /> : undefined} />
       </section>
     </div>
   );

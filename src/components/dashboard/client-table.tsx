@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { ago, compact, cpmLabel, money, full } from "@/lib/dashboard/format";
 
 export type ClientRow = {
@@ -21,7 +21,7 @@ export type ClientRow = {
 
 const COLS = "lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,1fr)]";
 
-export function ClientTable({ rows, range }: { rows: ClientRow[]; range: string }) {
+export function ClientTable({ rows, range, action }: { rows: ClientRow[]; range: string; action?: ReactNode }) {
   const [q, setQ] = useState("");
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -44,9 +44,12 @@ export function ClientTable({ rows, range }: { rows: ClientRow[]; range: string 
             className="w-full border-b border-line bg-transparent py-2.5 pl-6 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent"
           />
         </label>
-        <p className="text-xs text-muted">
-          {shown.length} of {rows.length} clients
-        </p>
+        <div className="flex items-center gap-4">
+          <p className="text-xs text-muted">
+            {shown.length} of {rows.length} clients
+          </p>
+          {action}
+        </div>
       </div>
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-line">

@@ -8,7 +8,8 @@ export const full = (n: number) => fullFmt.format(Math.round(n));
 
 export function money(n: number, symbol = "$") {
   const digits = Math.abs(n) < 100 ? 2 : 0;
-  return `${symbol}${n.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+  const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${n < 0 ? "-" : ""}${symbol}${abs}`;
 }
 
 export function cpmLabel(v: number | null, symbol = "$") {

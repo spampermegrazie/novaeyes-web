@@ -1,0 +1,181 @@
+"use server";
+
+import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
+import { backend, BackendError } from "@/lib/dashboard/backend";
+import { getAccess, requireAdmin } from "@/lib/dashboard/session";
+
+// Writes for the master-admin areas: clients, finance, admins, onboarding questions.
+// The api function enforces super-admin rights again on every call.
+
+export type ActionState = { ok?: boolean; error?: string; message?: string; secret?: string };
+
+const fail = (e: unknown): ActionState => ({ error: e instanceof BackendError ? e.message : "Something went wrong. Try again." });
+const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+const money = (f: FormData, k: string) => {
+  const n = Number(str(f, k).replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+};
+
+async function master() {
+  const [{ token }, access] = await Promise.all([requireAdmin(), getAccess()]);
+  if (!access.master) throw new BackendError(403, "Only the master admin can do this.");
+  return token;
+}
+
+function tempPassword() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(14));
+  return Array.from(bytes, (b) => abc[b % abc.length]).join("");
+}
+
+// Clients
+
+export async function createClient(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    const token = await master();
+    const name = str(form, "name");
+    if (!name) return { error: "Give the client a name." };
+    const r = await backend<{ client: { id: string }; accessCode: string }>("api/clients", { token, method: "POST", body: { name, email: str(form, "email") || null } });
+    refresh();
+    return { ok: true, message: `${name} added. They create their login with this access code, shown once:`, secret: r.accessCode };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteClient(clientId: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/clients/${clientId}`, { token, method: "DELETE" });
+  } catch (e) {
+    return fail(e);
+  }
+  redirect("/app/admin");
+}
+
+// Finance
+
+export async function saveFinance(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    const token = await master();
+    const period = str(form, "period");
+    if (!str(form, "client_id")) return { error: "Pick a client." };
+    if (!/^\d{4}-\d{2}$/.test(period)) return { error: "Pick the month." };
+    await backend("api/finances", {
+      token,
+      method: "POST",
+      body: { id: str(form, "id") || undefined, client_id: str(form, "client_id"), period, revenue: money(form, "revenue"), cost: money(form, "cost"), notes: str(form, "notes") || null },
+    });
+    refresh();
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteFinance(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/finances/${id}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// Admins
+
+export async function saveAdmin(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    const token = await master();
+    const id = str(form, "id");
+    const role = str(form, "role") === "super_admin" ? "super_admin" : "admin";
+    const client_ids = form.getAll("client_ids").map(String);
+    const name = str(form, "name");
+    const email = str(form, "email");
+    if (!name || !email) return { error: "Name and email are required." };
+    if (id) {
+      await backend(`api/admin-users/${id}`, { token, method: "PUT", body: { name, email, role, client_ids } });
+      refresh();
+      return { ok: true, message: "Saved. If their access changed, they are signed out and sign in again." };
+    }
+    const password = tempPassword();
+    await backend("api/admin-users", { token, method: "POST", body: { name, email, role, password, client_ids } });
+    refresh();
+    return { ok: true, message: `${name} can now sign in with ${email} and this temporary password, shown once:`, secret: password };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function resetAdminPassword(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    const password = tempPassword();
+    await backend(`api/admin-users/${id}`, { token, method: "PUT", body: { password } });
+    refresh();
+    return { ok: true, message: "New temporary password, shown once:", secret: password };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteAdmin(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/admin-users/${id}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// Onboarding questions (shared by every client's onboarding form)
+
+export async function saveQuestion(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    const token = await master();
+    const id = str(form, "id");
+    const body = {
+      label: str(form, "label"),
+      help: str(form, "help") || null,
+      type: str(form, "type") || "short_text",
+      options: str(form, "options").split("\n").map((s) => s.trim()).filter(Boolean),
+      required: form.get("required") === "on",
+      is_active: form.get("is_active") === "on",
+      sort_order: Number(str(form, "sort_order")) || 0,
+    };
+    if (!body.label) return { error: "Write the question." };
+    if (id) await backend(`api/onboarding-questions/${id}`, { token, method: "PUT", body });
+    else await backend("api/onboarding-questions", { token, method: "POST", body });
+    refresh();
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function moveQuestion(q: { id: string; label: string; help: string | null; type: string; options: string[]; required: boolean; is_active: boolean }, sortOrder: number): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/onboarding-questions/${q.id}`, { token, method: "PUT", body: { ...q, sort_order: sortOrder } });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteQuestion(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/onboarding-questions/${id}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}

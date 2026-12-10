@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { CampaignControls, NewCampaign } from "@/components/dashboard/campaign-controls";
@@ -30,8 +31,10 @@ export default async function CampaignsPage({ params }: PageProps<"/app/admin/cl
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {sorted.map((c) => (
             <div key={c.campaign_id} className="flex min-w-0 flex-col gap-3">
-              <CampaignCard c={c} symbol={sym} />
-              <CampaignControls clientId={id} campaign={c} campaigns={options} />
+              <Link href={`/app/admin/client/${id}/campaigns/${c.campaign_id}`} className="block rounded-2xl transition-opacity hover:opacity-90">
+                <CampaignCard c={c} symbol={sym} />
+              </Link>
+              <CampaignControls clientId={id} campaign={c} campaigns={options} open />
             </div>
           ))}
         </div>

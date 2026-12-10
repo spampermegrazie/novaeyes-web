@@ -21,3 +21,23 @@ export const OutIcon = () => (
     <path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 11 13.5 8l-3-3M13.5 8H6" />
   </svg>
 );
+
+export const FinanceIcon = () => (
+  <svg {...base}>
+    <path d="M2 13.5h12M3.5 11V7.5M6.5 11V4.5M9.5 11V6M12.5 11V2.5" />
+  </svg>
+);
+
+export const AdminsIcon = () => (
+  <svg {...base}>
+    <path d="M8 1.8 13.2 4v3.6c0 3-2.2 5.4-5.2 6.6-3-1.2-5.2-3.6-5.2-6.6V4L8 1.8Z" />
+    <path d="m5.8 8 1.5 1.5 3-3" />
+  </svg>
+);
+
+export const FormIcon = () => (
+  <svg {...base}>
+    <rect x="2.5" y="1.8" width="11" height="12.4" rx="1.5" />
+    <path d="M5 5.5h6M5 8h6M5 10.5h3.5" />
+  </svg>
+);

@@ -1,0 +1,125 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { CampaignCard } from "@/components/dashboard/campaign-card";
+import { CampaignControls } from "@/components/dashboard/campaign-controls";
+import { FormatControls, NewFormat } from "@/components/dashboard/formats";
+import { Empty, StatGrid } from "@/components/dashboard/ui";
+import { VideoCard } from "@/components/dashboard/video-card";
+import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
+import { cpm } from "@/lib/dashboard/cpm";
+import { getClient, getCurrencySymbols, getRollup } from "@/lib/dashboard/data";
+import { compact, cpmLabel, full, money } from "@/lib/dashboard/format";
+
+export const metadata: Metadata = { title: "Campaign" };
+export const instant = false;
+
+export default async function CampaignPage({ params }: PageProps<"/app/admin/client/[id]/campaigns/[campaignId]">) {
+  await connection();
+  const { id, campaignId } = await params;
+  const [campaigns, symbolFor, client] = await Promise.all([getRollup({ clientId: id }), getCurrencySymbols(), getClient(id)]);
+  const c = campaigns.find((x) => x.campaign_id === campaignId);
+  if (!c) notFound();
+
+  const [top, formats] = await Promise.all([c.manual ? Promise.resolve(null) : topSubmissions(id, campaignId, 5), listFormats(campaignId)]);
+  const sym = symbolFor(id);
+  const options = campaigns.map((x) => ({ id: x.campaign_id, name: x.name }));
+  const sortedFormats = [...formats].sort((a, b) => a.sort_order - b.sort_order);
+  const nextOrder = (sortedFormats[sortedFormats.length - 1]?.sort_order ?? -1) + 1;
+
+  return (
+    <div className="space-y-14">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link href={`/app/admin/client/${id}/campaigns`} className="text-sm text-muted transition-colors hover:text-fg">
+          ← All campaigns
+        </Link>
+        <CampaignControls clientId={id} campaign={c} campaigns={options} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <CampaignCard c={c} symbol={sym} />
+        <StatGrid
+          cols="grid-cols-2"
+          className="content-start self-start"
+          stats={[
+            { label: "Verified views", value: compact(c.verified_views), sub: c.goal_views > 0 ? `of ${compact(c.goal_views)} goal` : undefined, accent: true },
+            { label: "Clips", value: full(c.clips), sub: c.manual ? undefined : `${full(c.submissions)} submitted` },
+            { label: "Spend", value: money(c.spend, sym), sub: c.budget > 0 ? `of ${money(c.budget, sym)} budget` : undefined },
+            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: c.target_cpm > 0 ? `target ${cpmLabel(c.target_cpm, sym)}` : undefined },
+            { label: "Waiting for review", value: compact(c.pending_views), sub: "views" },
+            { label: "Rejected", value: compact(c.rejected_views), sub: "views" },
+          ]}
+        />
+      </div>
+
+      <section aria-labelledby="top-h">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="top-h" className="text-2xl tracking-tight">
+            Top clips <span className="text-muted">by views</span>
+          </h2>
+          {!c.manual && (
+            <Link href={`/app/admin/client/${id}/submissions?campaign=${campaignId}&status=approved`} className="text-sm text-muted transition-colors hover:text-fg">
+              All clips →
+            </Link>
+          )}
+        </div>
+        <div className="mt-6">
+          {!top ? (
+            <Empty>This campaign was entered by hand, so there are no individual clips.</Empty>
+          ) : top.items.length === 0 ? (
+            <Empty>No approved clips yet.</Empty>
+          ) : (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {top.items.map((s) => (
+                <VideoCard key={s.id} s={s} symbol={sym} canFetch={client.fetch_videos !== false} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="fmt-h">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="fmt-h" className="text-2xl tracking-tight">
+            Content <span className="text-muted">formats</span>
+          </h2>
+          <NewFormat campaignId={campaignId} nextOrder={nextOrder} />
+        </div>
+        <p className="mt-2 max-w-xl text-sm text-muted">The clip styles this campaign asks for. The client sees them on their dashboard.</p>
+        <div className="mt-6">
+          {sortedFormats.length === 0 ? (
+            <Empty>No formats yet.</Empty>
+          ) : (
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {sortedFormats.map((f) => (
+                <li key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-bg-raised/30">
+                  <div className="aspect-[16/9] overflow-hidden border-b border-line bg-bg">
+                    {f.image_url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={f.image_url} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center font-label text-[9px] tracking-[0.14em] text-muted uppercase">No image</div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col gap-3 p-5">
+                    <h3 className="font-display font-semibold tracking-tight">{f.title}</h3>
+                    {f.description && <p className="text-sm whitespace-pre-line text-muted">{f.description}</p>}
+                    {f.example_url && (
+                      <a href={f.example_url} target="_blank" rel="noopener noreferrer" className="truncate text-sm text-accent hover:underline">
+                        Example clip ↗
+                      </a>
+                    )}
+                    <div className="mt-auto pt-2">
+                      <FormatControls campaignId={campaignId} format={f} />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
