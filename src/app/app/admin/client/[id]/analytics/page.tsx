@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { AutoForm } from "@/components/dashboard/auto-form";
+import { AllPlatformsIcon, AllStatusesIcon, ApprovedIcon, BrandIcon, PendingIcon, RejectedIcon } from "@/components/dashboard/icons";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
-import { Empty, Label } from "@/components/dashboard/ui";
+import { SegmentSwitch, type Segment } from "@/components/dashboard/segment-switch";
+import { Empty } from "@/components/dashboard/ui";
 import { statusLabel } from "@/components/dashboard/status";
-import { getAnalytics } from "@/lib/dashboard/client-data";
+import { siInstagram, siTiktok, siYoutubeshorts } from "simple-icons";
+import { getAnalytics, type AnalyticsFilters } from "@/lib/dashboard/client-data";
 import { getCurrencySymbols, getRollup, parseRange, rangeStart } from "@/lib/dashboard/data";
 import { compact, full, money } from "@/lib/dashboard/format";
 
@@ -13,14 +16,33 @@ export const instant = false;
 
 const PLATFORM: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
 const STATUS_CLS: Record<string, string> = { approved: "bg-accent", submitted: "bg-amber-300/80", rejected: "bg-red-400/70", permanently_rejected: "bg-red-500/50" };
-const RANGE_NOTE: Record<string, string> = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", all: "All time" };
+
+const PLATFORM_OPTIONS: Segment[] = [
+  { id: "", label: "All platforms", icon: <AllPlatformsIcon /> },
+  { id: "tiktok", label: "TikTok", icon: <BrandIcon path={siTiktok.path} /> },
+  { id: "instagram", label: "Instagram", icon: <BrandIcon path={siInstagram.path} /> },
+  { id: "youtube", label: "YouTube", icon: <BrandIcon path={siYoutubeshorts.path} /> },
+];
+
+const STATUS_OPTIONS: Segment[] = [
+  { id: "", label: "All statuses", icon: <AllStatusesIcon /> },
+  { id: "pending", label: "Pending review", icon: <PendingIcon />, tone: "text-amber-300" },
+  { id: "rejected", label: "Rejected", icon: <RejectedIcon />, tone: "text-red-400" },
+  { id: "approved", label: "Approved", icon: <ApprovedIcon />, tone: "text-[#7cb3ff]" },
+];
+
+const pick = <T extends string>(v: unknown, allowed: readonly T[]) => (typeof v === "string" && (allowed as readonly string[]).includes(v) ? (v as T) : undefined);
 
 export default async function AnalyticsPage({ params, searchParams }: PageProps<"/app/admin/client/[id]/analytics">) {
   await connection();
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   const range = parseRange(sp.range, "30d");
   const campaign = typeof sp.campaign === "string" && sp.campaign ? sp.campaign : undefined;
-  const [a, campaigns, symbolFor] = await Promise.all([getAnalytics(id, rangeStart(range), campaign), getRollup({ clientId: id }), getCurrencySymbols()]);
+  const platform = pick(sp.platform, ["tiktok", "instagram", "youtube"] as const);
+  const status = pick(sp.status, ["pending", "rejected", "approved"] as const);
+  const filters: AnalyticsFilters = { campaign, platform, status };
+  const [a, campaigns, symbolFor] = await Promise.all([getAnalytics(id, rangeStart(range), filters), getRollup({ clientId: id }), getCurrencySymbols()]);
+  const statusName = STATUS_OPTIONS.find((o) => o.id === status)?.label.toLowerCase();
   const sym = symbolFor(id);
 
   const platforms = a.platforms.map((p) => ({ ...p, engagement: p.verified_views > 0 ? ((Number(p.likes) + Number(p.comments) + Number(p.shares)) / Number(p.verified_views)) * 100 : null }));
@@ -30,24 +52,34 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
 
   return (
     <div className="space-y-12">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <AutoForm className="flex items-center gap-3">
-          <input type="hidden" name="range" value={range} />
-          <select name="campaign" defaultValue={campaign ?? ""} aria-label="Campaign" className="h-9 rounded-full bg-white/[0.05] px-3.5 text-[13px] ring-1 ring-inset ring-white/[0.05] outline-none focus:ring-accent/60">
-            <option value="">All campaigns</option>
-            {campaigns.map((c) => (
-              <option key={c.campaign_id} value={c.campaign_id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <Label>{RANGE_NOTE[range]}</Label>
-        </AutoForm>
-        <RangeSwitch value={range} basePath={base} query={{ campaign }} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <AutoForm>
+            <input type="hidden" name="range" value={range} />
+            {platform && <input type="hidden" name="platform" value={platform} />}
+            {status && <input type="hidden" name="status" value={status} />}
+            <select
+              name="campaign"
+              defaultValue={campaign ?? ""}
+              aria-label="Campaign"
+              className="h-10 max-w-[14rem] rounded-full bg-white/[0.035] pr-3 pl-4 font-display text-[13px] font-semibold ring-1 ring-inset ring-white/[0.05] outline-none focus:ring-accent/60"
+            >
+              <option value="">All campaigns</option>
+              {campaigns.map((c) => (
+                <option key={c.campaign_id} value={c.campaign_id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </AutoForm>
+          <SegmentSwitch label="Platform" param="platform" value={platform ?? ""} options={PLATFORM_OPTIONS} basePath={base} query={{ range, campaign, status }} />
+          <SegmentSwitch label="Review status" param="status" value={status ?? ""} options={STATUS_OPTIONS} basePath={base} query={{ range, campaign, platform }} />
+        </div>
+        <RangeSwitch value={range} basePath={base} query={{ campaign, platform, status }} />
       </div>
 
       {totalSubs === 0 ? (
-        <Empty>No submissions in this range.</Empty>
+        <Empty>{platform || status ? "No clips match these filters in this range." : "No submissions in this range."}</Empty>
       ) : (
         <>
           <section aria-labelledby="eng-h">
@@ -69,7 +101,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                   {platforms.map((p) => (
                     <tr key={p.platform}>
                       <td className="px-5 py-4 font-display font-semibold">{PLATFORM[p.platform] ?? p.platform}</td>
-                      <td className="px-5 py-4 text-right tabular-nums">{full(Number(p.clips))}</td>
+                      <td className="px-5 py-4 text-right tabular-nums">{full(Number(status ? p.submissions : p.clips))}</td>
                       <td className="px-5 py-4 text-right font-display font-semibold tabular-nums">{compact(Number(p.views))}</td>
                       <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.likes))}</td>
                       <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.comments))}</td>
@@ -81,7 +113,11 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-[13px] text-muted">Views count every submitted clip. Likes, comments, shares and engagement count approved clips only, engagement as a share of their views.</p>
+            <p className="mt-3 text-[13px] text-muted">
+              {status
+                ? `Everything here counts ${statusName} clips only. Engagement is likes, comments and shares as a share of their views.`
+                : "Clips are approved clips. Views count every submitted clip. Likes, comments, shares and engagement count approved clips only, engagement as a share of their views."}
+            </p>
           </section>
 
           <section aria-labelledby="status-h" className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -139,7 +175,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
             </h2>
             {a.top.length === 0 ? (
               <div className="mt-6">
-                <Empty>No approved clips in this range yet.</Empty>
+                <Empty>{status ? `No ${statusName} clips in this range.` : "No approved clips in this range yet."}</Empty>
               </div>
             ) : (
               <ol className="mt-6 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">

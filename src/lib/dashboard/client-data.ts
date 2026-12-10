@@ -74,12 +74,16 @@ export function listSubmissions(clientId: string, f: SubmissionFilters) {
 export type Analytics = {
   platforms: { platform: string; submissions: number; clips: number; views: number; verified_views: number; likes: number; comments: number; shares: number; spend: number }[];
   statuses: { status: string; count: number; views: number }[];
-  top: { id: string; link: string; platform: string; views: number; likes: number; comments: number; shares: number; posted_at: string; campaign_name: string; thumbnail_url: string | null; video_url: string | null }[];
+  top: { id: string; link: string; platform: string; status: string; views: number; likes: number; comments: number; shares: number; posted_at: string; campaign_name: string; thumbnail_url: string | null; video_url: string | null }[];
   daily: { day: string; submissions: number; approved: number; rejected: number; pending: number }[];
 };
 
-export const getAnalytics = (clientId: string, from: string | null, campaignId?: string) =>
-  get<Analytics>("api/dash-analytics", { client_id: clientId, from, campaign_id: campaignId });
+export type AnalyticsStatus = "approved" | "pending" | "rejected";
+export type AnalyticsFilters = { campaign?: string; platform?: "tiktok" | "instagram" | "youtube"; status?: AnalyticsStatus };
+
+/** With a status filter every number counts clips of that status; without it, engagement and top count approved clips. */
+export const getAnalytics = (clientId: string, from: string | null, f: AnalyticsFilters = {}) =>
+  get<Analytics>("api/dash-analytics", { client_id: clientId, from, campaign_id: f.campaign, platform: f.platform, status: f.status });
 
 export type DocumentRow = { id: string; client_id: string; name: string; file_path: string; file_size: number; mime_type: string; created_at: string };
 export const listDocuments = (clientId: string) => get<DocumentRow[]>("api/documents", { client_id: clientId });
