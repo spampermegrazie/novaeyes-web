@@ -1,14 +1,10 @@
 import "server-only";
-import { backend } from "./backend";
-import { requireAdmin } from "./session";
+import { read } from "./session";
 
 // Data for one client's workspace in the admin dashboard. Same rule as data.ts: everything goes
 // through the api function with the admin's session, so scoping is enforced in one place.
 
-async function get<T>(path: string, query?: Record<string, string | undefined | null>) {
-  const { token } = await requireAdmin();
-  return backend<T>(path, { token, query });
-}
+const get = read;
 
 export type Campaign = {
   id: string;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { AccountMenu } from "@/components/dashboard/account-menu";
+import { PendingVeil } from "@/components/dashboard/soft-nav";
 import { GlowPointer } from "@/components/ui/glow-pointer";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
 import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon } from "@/components/dashboard/icons";
@@ -63,7 +64,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/app/admin"
           <div className="mb-10 hidden justify-end lg:flex">
             <AccountMenu media="(min-width: 64rem)" name={admin.name} email={admin.email} role={master ? "Master admin" : "Admin"} links={links} signOut={logout} />
           </div>
-          {children}
+          <PendingVeil>{children}</PendingVeil>
         </main>
       </div>
     </div>

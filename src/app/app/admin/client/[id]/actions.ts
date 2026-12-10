@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
+import { forgetSettings } from "@/lib/dashboard/data";
 import { requireAdmin } from "@/lib/dashboard/session";
 
 // Every write in a client's workspace. Each one re-checks the session; the api function then checks
@@ -261,6 +262,7 @@ export async function setCurrency(clientId: string, currency: "USD" | "EUR"): Pr
   const { token } = await requireAdmin();
   try {
     await backend("api/settings", { token, method: "PUT", body: { key: `display_currency:${clientId}`, value: currency } });
+    forgetSettings();
     refresh();
     return { ok: true };
   } catch (e) {

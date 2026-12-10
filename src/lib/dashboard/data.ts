@@ -1,6 +1,6 @@
 import "server-only";
 import { backend } from "./backend";
-import { requireAdmin } from "./session";
+import { read } from "./session";
 export { RANGES, parseRange, rangeStart, type RangeId } from "./range";
 
 // Read-side data for the admin dashboard. Every call goes through the api function with the admin's
@@ -69,34 +69,44 @@ function normalizeRollup(r: CampaignRollup): CampaignRollup {
 }
 
 export async function listClients() {
-  const { token } = await requireAdmin();
-  return backend<Client[]>("api/clients", { token });
+  return read<Client[]>("api/clients");
 }
 
 export async function getClient(id: string) {
-  const { token } = await requireAdmin();
-  return backend<Client>(`api/clients/${encodeURIComponent(id)}`, { token });
+  return read<Client>(`api/clients/${encodeURIComponent(id)}`);
 }
 
 export async function getRollup(opts: { clientId?: string; from?: string | null } = {}) {
-  const { token } = await requireAdmin();
-  const rows = await backend<CampaignRollup[]>("api/dash-rollup", { token, query: { client_id: opts.clientId, from: opts.from ?? undefined } });
+  const rows = await read<CampaignRollup[]>("api/dash-rollup", { client_id: opts.clientId, from: opts.from ?? undefined });
   return rows.map(normalizeRollup);
 }
 
 export async function getDaily(clientId: string, from: string | null) {
-  const { token } = await requireAdmin();
-  const rows = await backend<DailyRow[]>("api/dash-daily", { token, query: { client_id: clientId, from: from ?? undefined } });
+  const rows = await read<DailyRow[]>("api/dash-daily", { client_id: clientId, from: from ?? undefined });
   return rows.map((r) => ({ ...r, submissions: num(r.submissions), clips: num(r.clips), views: num(r.views), verified_views: num(r.verified_views), spend: num(r.spend) }));
+}
+
+// The app settings (currency per client) change rarely, so each server instance keeps them for a
+// minute instead of asking on every page. Changing a currency clears this right away.
+const SETTINGS_TTL = 60_000;
+let settingsCache: { at: number; value: Record<string, unknown> } | null = null;
+export function forgetSettings() {
+  settingsCache = null;
 }
 
 /** Currency symbol a client's numbers are shown in (no conversion: the setting only picks the symbol). */
 export async function getCurrencySymbols(): Promise<(clientId?: string) => string> {
   let settings: Record<string, unknown> = {};
-  try {
-    settings = await backend<Record<string, unknown>>("api/settings");
-  } catch {
-    settings = {};
+  const now = Date.now();
+  if (settingsCache && now - settingsCache.at < SETTINGS_TTL) {
+    settings = settingsCache.value;
+  } else {
+    try {
+      settings = await backend<Record<string, unknown>>("api/settings");
+      settingsCache = { at: now, value: settings };
+    } catch {
+      settings = settingsCache?.value ?? {};
+    }
   }
   return (clientId) => {
     const raw = (clientId && settings[`display_currency:${clientId}`]) || settings.display_currency;

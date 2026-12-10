@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { AutoForm } from "@/components/dashboard/auto-form";
+import { Metric } from "@/components/dashboard/overview-tiles";
 import { AllPlatformsIcon, AllStatusesIcon, ApprovedIcon, BrandIcon, PendingIcon, RejectedIcon } from "@/components/dashboard/icons";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
 import { SegmentSwitch, type Segment } from "@/components/dashboard/segment-switch";
@@ -8,8 +9,8 @@ import { Empty } from "@/components/dashboard/ui";
 import { statusLabel } from "@/components/dashboard/status";
 import { siInstagram, siTiktok, siYoutubeshorts } from "simple-icons";
 import { getAnalytics, type AnalyticsFilters } from "@/lib/dashboard/client-data";
-import { getCurrencySymbols, getRollup, parseRange, rangeStart } from "@/lib/dashboard/data";
-import { compact, full, money } from "@/lib/dashboard/format";
+import { cpm, getCurrencySymbols, getRollup, parseRange, rangeStart } from "@/lib/dashboard/data";
+import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
 
 export const metadata: Metadata = { title: "Analytics" };
 export const instant = false;
@@ -47,6 +48,16 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
 
   const platforms = a.platforms.map((p) => ({ ...p, engagement: p.verified_views > 0 ? ((Number(p.likes) + Number(p.comments) + Number(p.shares)) / Number(p.verified_views)) * 100 : null }));
   const totalSubs = a.statuses.reduce((s, x) => s + Number(x.count), 0);
+
+  // Headline figures for whatever the filters pick. Without a status filter, clips are approved clips
+  // out of everything submitted; CPM is always spend per 1,000 approved views (only approved clips are
+  // paid), so it has no meaning for pending or rejected clips.
+  const sum = (k: "views" | "verified_views" | "clips" | "submissions" | "spend") => a.platforms.reduce((s, p) => s + Number(p[k]), 0);
+  const views = sum("views");
+  const approvedViews = !status ? sum("verified_views") : status === "approved" ? views : 0;
+  const clips = status ? sum("submissions") : sum("clips");
+  const spend = sum("spend");
+  const cpmValue = status && status !== "approved" ? null : cpm(spend, approvedViews);
   const maxDay = Math.max(1, ...a.daily.map((d) => Number(d.submissions)));
   const base = `/app/admin/client/${id}/analytics`;
 
@@ -82,6 +93,28 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
         <Empty>{platform || status ? "No clips match these filters in this range." : "No submissions in this range."}</Empty>
       ) : (
         <>
+          <section aria-label="Totals" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Metric
+              size="lg"
+              label="Views"
+              value={compact(views)}
+              title={full(views)}
+              sub={status ? `From ${statusName} clips` : views > 0 ? `${compact(approvedViews)} approved, ${pct(approvedViews, views)}%` : "Nothing posted yet"}
+            />
+            <Metric
+              size="lg"
+              label="CPM"
+              value={cpmValue === null && status && status !== "approved" ? "n/a" : cpmLabel(cpmValue, sym)}
+              sub={status && status !== "approved" ? "Only approved clips are paid" : `${money(spend, sym)} spent, per 1,000 approved views`}
+            />
+            <Metric
+              size="lg"
+              label="Clips"
+              value={full(clips)}
+              sub={status ? `All ${statusName} in this range` : `Approved, of ${full(totalSubs)} submitted`}
+            />
+          </section>
+
           <section aria-labelledby="eng-h">
             <h2 id="eng-h" className="text-[1.375rem] tracking-[-0.02em]">
               By platform

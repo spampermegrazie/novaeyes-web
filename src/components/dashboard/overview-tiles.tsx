@@ -35,18 +35,22 @@ function TileLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** One number. With href the whole tile is a link. */
-export function Metric({ label, value, sub, href, title }: { label: string; value: string; sub?: ReactNode; href?: string; title?: string }) {
+/** One number. With href the whole tile is a link. size lg is for a page's headline figures. */
+export function Metric({ label, value, sub, href, title, size = "md" }: { label: string; value: string; sub?: ReactNode; href?: string; title?: string; size?: "md" | "lg" }) {
+  const big = size === "lg";
   const body = (
     <>
       <p className="font-display text-[13px] font-semibold text-muted">{label}</p>
-      <p className="mt-auto pt-6 font-display text-[1.75rem] leading-none font-bold tracking-[-0.035em] tabular-nums sm:text-[2.125rem]" title={title}>
+      <p
+        className={`mt-auto pt-6 font-display leading-none font-bold tabular-nums ${big ? "text-[2.5rem] tracking-[-0.045em] sm:text-[3.25rem]" : "text-[1.75rem] tracking-[-0.035em] sm:text-[2.125rem]"}`}
+        title={title}
+      >
         {value}
       </p>
       {sub && <p className="mt-2 text-[13px] leading-snug text-muted">{sub}</p>}
     </>
   );
-  const cls = `${TILE} flex min-h-40 min-w-0 flex-col p-5 sm:p-6`;
+  const cls = `${TILE} flex ${big ? "min-h-44 p-6 sm:p-7" : "min-h-40 p-5 sm:p-6"} min-w-0 flex-col`;
   return href ? (
     <Link href={href} className={`${cls} transition-colors hover:bg-white/[0.055]`}>
       {body}

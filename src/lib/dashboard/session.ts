@@ -32,6 +32,23 @@ export async function requireAdmin(): Promise<{ admin: Admin; token: string }> {
   return { admin, token };
 }
 
+/**
+ * Reads skip the separate admin check and go straight to the api with the session token: the api checks
+ * the session on every call anyway (and scopes what it returns), so a page's data starts loading at once,
+ * alongside the check the layout does, instead of after it. No token, or a session the api turns down,
+ * sends to the login page.
+ */
+export async function read<T>(path: string, query?: Record<string, string | undefined | null>): Promise<T> {
+  const token = await getAdminToken();
+  if (!token) redirect("/app/login");
+  try {
+    return await backend<T>(path, { token, query });
+  } catch (e) {
+    if (e instanceof BackendError && e.status === 401) redirect("/app/login");
+    throw e;
+  }
+}
+
 /** Master admins see everything. Limited admins only the clients ticked for them. */
 export const getAccess = cache(async (): Promise<Access> => {
   const { admin, token } = await requireAdmin();
