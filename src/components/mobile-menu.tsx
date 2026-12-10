@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { nav, verticalLinks } from "@/content/facts";
 import { ShinyButton } from "./ui/shiny-button";
+import { AccountLink } from "./account-link";
 
 // Phones and tablets (hidden from lg up): a menu button that opens a panel under the header with the
 // main links, the services and the two actions. The panel hangs off the header (absolute, not
@@ -113,10 +114,7 @@ export function MobileMenu() {
               <ShinyButton href="/book" className="w-full py-3.5 text-center text-sm">
                 Book a 15-minute reach audit
               </ShinyButton>
-              {/* Dashboard lives in another zone, so a plain anchor, not <Link>. */}
-              <a href="/app" className="rounded-xl border border-line px-6 py-3.5 text-center font-display text-sm font-semibold text-muted hover:text-fg">
-                Client login
-              </a>
+              <AccountLink className="rounded-xl border border-line px-6 py-3.5 text-center font-display text-sm font-semibold text-muted hover:text-fg" />
             </div>
           </motion.div>
         )}

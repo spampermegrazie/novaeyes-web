@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { backend, BackendError } from "@/lib/dashboard/backend";
 import { ADMIN_COOKIE, getAdminToken } from "@/lib/dashboard/session";
 import { CLIENT_COOKIE, getClientToken } from "@/lib/portal/session";
+import { flagCookie, SIGNED_IN_FLAG } from "@/lib/signed-in-flag";
 
 export type LoginState = { error?: string; identifier?: string };
 
@@ -32,6 +33,7 @@ export async function adminLogin(_prev: LoginState, form: FormData): Promise<Log
     // Without stay signed in, the cookie ends with the browser session (the server session lasts 24h).
     ...(remember ? { expires: new Date(res.expiresAt) } : {}),
   });
+  (await cookies()).set(flagCookie(remember ? new Date(res.expiresAt) : undefined));
   redirect("/app/admin");
 }
 
@@ -44,7 +46,9 @@ export async function logout() {
       // The session is dropped on our side either way.
     }
   }
-  (await cookies()).delete({ name: ADMIN_COOKIE, path: "/app" });
+  const jar = await cookies();
+  jar.delete({ name: ADMIN_COOKIE, path: "/app" });
+  if (!jar.has(CLIENT_COOKIE)) jar.delete({ name: SIGNED_IN_FLAG, path: "/" });
   redirect("/app/login?as=team");
 }
 
@@ -74,6 +78,7 @@ export async function clientLogin(_prev: LoginState, form: FormData): Promise<Lo
     path: "/app",
     ...(remember ? { expires: new Date(res.expiresAt) } : {}),
   });
+  (await cookies()).set(flagCookie(remember ? new Date(res.expiresAt) : undefined));
   redirect(res.mustChangePassword ? "/app/client/account?first=1" : "/app/client");
 }
 
@@ -86,7 +91,9 @@ export async function clientLogout() {
       // The session is dropped on our side either way.
     }
   }
-  (await cookies()).delete({ name: CLIENT_COOKIE, path: "/app" });
+  const jar = await cookies();
+  jar.delete({ name: CLIENT_COOKIE, path: "/app" });
+  if (!jar.has(ADMIN_COOKIE)) jar.delete({ name: SIGNED_IN_FLAG, path: "/" });
   redirect("/app/login");
 }
 
@@ -131,5 +138,6 @@ export async function clientSignup(_prev: SignupState, form: FormData): Promise<
     path: "/app",
     expires: new Date(res.expiresAt),
   });
+  (await cookies()).set(flagCookie(new Date(res.expiresAt)));
   redirect("/app/client");
 }

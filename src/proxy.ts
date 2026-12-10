@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { publicCampaigns } from "@/content/campaigns";
+import { flagCookie, SIGNED_IN_FLAG } from "@/lib/signed-in-flag";
 
 // Unknown case study slugs get a real 404 status instead of a streamed
 // not-found page with a 200, so search engines don't log soft 404s.
@@ -12,7 +13,10 @@ function pass(request: NextRequest, portal: boolean) {
   const headers = new Headers(request.headers);
   if (portal) headers.set("x-ne-portal", "client");
   else headers.delete("x-ne-portal");
-  return NextResponse.next({ request: { headers } });
+  const res = NextResponse.next({ request: { headers } });
+  // Sessions from before the website header knew about sign-in get its flag here (see lib/signed-in-flag.ts).
+  if (!request.cookies.has(SIGNED_IN_FLAG)) res.cookies.set(flagCookie());
+  return res;
 }
 
 export function proxy(request: NextRequest) {
