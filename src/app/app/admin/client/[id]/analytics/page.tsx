@@ -33,7 +33,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
       <div className="flex flex-wrap items-center justify-between gap-4">
         <AutoForm className="flex items-center gap-3">
           <input type="hidden" name="range" value={range} />
-          <select name="campaign" defaultValue={campaign ?? ""} aria-label="Campaign" className="rounded-full border border-line bg-bg-raised px-3 py-1.5 text-xs outline-none focus:border-accent">
+          <select name="campaign" defaultValue={campaign ?? ""} aria-label="Campaign" className="h-9 rounded-full bg-white/[0.05] px-3.5 text-[13px] ring-1 ring-inset ring-white/[0.05] outline-none focus:ring-accent/60">
             <option value="">All campaigns</option>
             {campaigns.map((c) => (
               <option key={c.campaign_id} value={c.campaign_id}>
@@ -51,26 +51,26 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
       ) : (
         <>
           <section aria-labelledby="eng-h">
-            <h2 id="eng-h" className="text-2xl tracking-tight">
-              By platform <span className="text-muted">approved clips</span>
+            <h2 id="eng-h" className="text-[1.375rem] tracking-[-0.02em]">
+              By platform
             </h2>
-            <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+            <div className="mt-6 overflow-x-auto rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
               <table className="w-full min-w-[640px] text-sm">
-                <thead className="bg-bg-raised/40 font-label text-[9px] tracking-[0.14em] text-muted uppercase">
+                <thead className="font-display text-[12px] font-semibold text-muted">
                   <tr>
-                    {["Platform", "Clips", "Verified views", "Likes", "Comments", "Shares", "Engagement", "Spend"].map((h, i) => (
-                      <th key={h} className={`px-5 py-3 font-normal ${i ? "text-right" : "text-left"}`}>
+                    {["Platform", "Clips", "Views", "Likes", "Comments", "Shares", "Engagement", "Spend"].map((h, i) => (
+                      <th key={h} className={`px-5 pt-5 pb-3 font-semibold ${i ? "text-right" : "text-left"}`}>
                         {h}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line">
+                <tbody className="divide-y divide-white/[0.05]">
                   {platforms.map((p) => (
                     <tr key={p.platform}>
                       <td className="px-5 py-4 font-display font-semibold">{PLATFORM[p.platform] ?? p.platform}</td>
                       <td className="px-5 py-4 text-right tabular-nums">{full(Number(p.clips))}</td>
-                      <td className="px-5 py-4 text-right font-display font-semibold tabular-nums">{compact(Number(p.verified_views))}</td>
+                      <td className="px-5 py-4 text-right font-display font-semibold tabular-nums">{compact(Number(p.views))}</td>
                       <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.likes))}</td>
                       <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.comments))}</td>
                       <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.shares))}</td>
@@ -81,15 +81,15 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-muted">Engagement is likes, comments and shares as a share of verified views.</p>
+            <p className="mt-3 text-[13px] text-muted">Views count every submitted clip. Likes, comments, shares and engagement count approved clips only, engagement as a share of their views.</p>
           </section>
 
-          <section aria-labelledby="status-h" className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div className="bg-bg p-5 sm:p-6">
-              <h2 id="status-h" className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">
+          <section aria-labelledby="status-h" className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-6 sm:p-7">
+              <h2 id="status-h" className="font-display text-[12px] font-semibold text-muted">
                 Review status
               </h2>
-              <div className="mt-6 flex h-2 overflow-hidden rounded-full bg-line">
+              <div className="mt-6 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
                 {a.statuses.map((s) => (
                   <div key={s.status} className={STATUS_CLS[s.status] ?? "bg-muted"} style={{ width: `${(Number(s.count) / totalSubs) * 100}%` }} />
                 ))}
@@ -109,8 +109,8 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                 ))}
               </ul>
             </div>
-            <div className="min-w-0 bg-bg p-5 sm:p-6">
-              <p className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">Clips submitted per day</p>
+            <div className="min-w-0 rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-6 sm:p-7">
+              <p className="font-display text-[12px] font-semibold text-muted">Clips submitted per day</p>
               <div className="mt-6 flex h-44 items-end gap-[3px]" role="img" aria-label="Clips submitted per day by review status">
                 {a.daily.map((d) => (
                   <div
@@ -134,19 +134,19 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
           </section>
 
           <section aria-labelledby="top-h">
-            <h2 id="top-h" className="text-2xl tracking-tight">
-              Top clips <span className="text-muted">by views</span>
+            <h2 id="top-h" className="text-[1.375rem] tracking-[-0.02em]">
+              Top clips by views
             </h2>
             {a.top.length === 0 ? (
               <div className="mt-6">
                 <Empty>No approved clips in this range yet.</Empty>
               </div>
             ) : (
-              <ol className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
+              <ol className="mt-6 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
                 {a.top.map((t, i) => (
                   <li key={t.id} className="flex items-center gap-4 px-5 py-3.5">
                     <span className="w-5 shrink-0 font-display text-sm text-muted tabular-nums">{i + 1}</span>
-                    <span className="h-14 w-10 shrink-0 overflow-hidden rounded-md border border-line bg-bg-raised">
+                    <span className="h-14 w-10 shrink-0 overflow-hidden rounded-md bg-white/[0.05]">
                       {t.thumbnail_url && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={t.thumbnail_url} alt="" loading="lazy" className="h-full w-full object-cover" />

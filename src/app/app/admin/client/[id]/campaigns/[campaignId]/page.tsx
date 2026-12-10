@@ -10,7 +10,7 @@ import { VideoCard } from "@/components/dashboard/video-card";
 import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
 import { cpm } from "@/lib/dashboard/cpm";
 import { getClient, getCurrencySymbols, getRollup } from "@/lib/dashboard/data";
-import { compact, cpmLabel, full, money } from "@/lib/dashboard/format";
+import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
 
 export const metadata: Metadata = { title: "Campaign" };
 export const instant = false;
@@ -29,7 +29,7 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
   const nextOrder = (sortedFormats[sortedFormats.length - 1]?.sort_order ?? -1) + 1;
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href={`/app/admin/client/${id}/campaigns`} className="text-sm text-muted transition-colors hover:text-fg">
           ← All campaigns
@@ -43,20 +43,20 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
           cols="grid-cols-2"
           className="content-start self-start"
           stats={[
-            { label: "Verified views", value: compact(c.verified_views), sub: c.goal_views > 0 ? `of ${compact(c.goal_views)} goal` : undefined, accent: true },
+            { label: "Views", value: compact(c.views), sub: c.goal_views > 0 ? `${pct(c.views, c.goal_views)}% of the ${compact(c.goal_views)} goal` : `${compact(c.verified_views)} approved`, accent: true },
             { label: "Clips", value: full(c.clips), sub: c.manual ? undefined : `${full(c.submissions)} submitted` },
             { label: "Spend", value: money(c.spend, sym), sub: c.budget > 0 ? `of ${money(c.budget, sym)} budget` : undefined },
-            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: c.target_cpm > 0 ? `target ${cpmLabel(c.target_cpm, sym)}` : undefined },
-            { label: "Waiting for review", value: compact(c.pending_views), sub: "views" },
-            { label: "Rejected", value: compact(c.rejected_views), sub: "views" },
+            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: c.target_cpm > 0 ? `Per 1,000 approved views, target ${cpmLabel(c.target_cpm, sym)}` : "Per 1,000 approved views" },
+            { label: "In review", value: compact(c.pending_views), sub: "Views waiting for approval" },
+            { label: "Rejected", value: compact(c.rejected_views), sub: "Views from rejected clips" },
           ]}
         />
       </div>
 
       <section aria-labelledby="top-h">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="top-h" className="text-2xl tracking-tight">
-            Top clips <span className="text-muted">by views</span>
+          <h2 id="top-h" className="text-[1.375rem] tracking-[-0.02em]">
+            Top clips by views
           </h2>
           {!c.manual && (
             <Link href={`/app/admin/client/${id}/submissions?campaign=${campaignId}&status=approved`} className="text-sm text-muted transition-colors hover:text-fg">
@@ -81,8 +81,8 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
 
       <section aria-labelledby="fmt-h">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="fmt-h" className="text-2xl tracking-tight">
-            Content <span className="text-muted">formats</span>
+          <h2 id="fmt-h" className="text-[1.375rem] tracking-[-0.02em]">
+            Content formats
           </h2>
           <NewFormat campaignId={campaignId} nextOrder={nextOrder} />
         </div>
@@ -93,13 +93,13 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
           ) : (
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {sortedFormats.map((f) => (
-                <li key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-bg-raised/30">
-                  <div className="aspect-[16/9] overflow-hidden border-b border-line bg-bg">
+                <li key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+                  <div className="aspect-[16/9] overflow-hidden border-b border-white/[0.05] bg-bg">
                     {f.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={f.image_url} alt="" loading="lazy" className="h-full w-full object-cover" />
                     ) : (
-                      <div className="flex h-full items-center justify-center font-label text-[9px] tracking-[0.14em] text-muted uppercase">No image</div>
+                      <div className="flex h-full items-center justify-center font-display text-[12px] font-semibold text-muted">No image</div>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col gap-3 p-5">

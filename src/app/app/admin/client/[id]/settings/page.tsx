@@ -20,9 +20,9 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
   const nameOf = new Map(campaigns.map((c) => [c.campaign_id, c.name]));
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-12">
       <section aria-labelledby="acc-h">
-        <h2 id="acc-h" className="text-2xl tracking-tight">
+        <h2 id="acc-h" className="text-[1.375rem] tracking-[-0.02em]">
           Account
         </h2>
         <div className="mt-6">
@@ -32,8 +32,8 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
 
       <section aria-labelledby="onb-h">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 id="onb-h" className="text-2xl tracking-tight">
-            Onboarding <span className="text-muted">forms</span>
+          <h2 id="onb-h" className="text-[1.375rem] tracking-[-0.02em]">
+            Onboarding forms
           </h2>
           <ActionButton action={requestOnboarding.bind(null, id, null)} className={BTN_PRIMARY} pendingLabel="Sending">
             Send onboarding form
@@ -47,7 +47,7 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
               {onboarding.map((o) => {
                 const done = o.status === "submitted" || !!o.submitted_at;
                 return (
-                  <li key={o.id} className="rounded-2xl border border-line bg-bg-raised/30 p-5 sm:p-6">
+                  <li key={o.id} className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <span>
                         <span className="block font-display font-semibold">{o.campaign_id ? (nameOf.get(o.campaign_id) ?? "Campaign") : "General onboarding"}</span>
@@ -92,9 +92,9 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
       </section>
 
       {access.master && (
-        <section aria-labelledby="danger-h" className="rounded-2xl border border-red-400/25 p-5 sm:p-6">
-          <h2 id="danger-h" className="text-xl tracking-tight">
-            Delete <span className="text-muted">{client.name}</span>
+        <section aria-labelledby="danger-h" className="rounded-[1.75rem] bg-red-500/[0.04] p-6 ring-1 ring-inset ring-red-400/20 sm:p-7">
+          <h2 id="danger-h" className="text-[1.25rem] tracking-[-0.02em]">
+            Delete {client.name}
           </h2>
           <p className="mt-2 max-w-xl text-sm text-muted">
             Removes the client with every campaign, clip, document, report and portal login. There is no undo. To pause them instead, switch the account off above.

@@ -17,8 +17,8 @@ export default async function AdminsPage() {
 
   return (
     <div className="space-y-12">
-      <PageTitle eyebrow="Master admin" title="Admins." muted="Who can sign in to this dashboard, and which clients they see." aside={<NewAdmin clients={opts} />} />
-      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+      <PageTitle title="Admins" muted="Who can sign in to this dashboard, and which clients they see." aside={<NewAdmin clients={opts} />} />
+      <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
         {admins.map((a) => {
           const master = a.role === "super_admin";
           return (

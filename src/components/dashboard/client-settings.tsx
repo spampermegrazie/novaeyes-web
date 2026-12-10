@@ -17,9 +17,9 @@ function Switch({ on, onChange, label, hint, disabled }: { on: boolean; onChange
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange(!on)}
-        className={`relative mt-1 h-6 w-11 shrink-0 rounded-full border transition-colors disabled:opacity-60 ${on ? "border-accent/60 bg-accent/30" : "border-line bg-bg"}`}
+        className={`relative mt-1 h-[1.625rem] w-[2.75rem] shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 ${on ? "bg-accent" : "bg-white/[0.14]"}`}
       >
-        <span className={`absolute top-0.5 left-0.5 h-4.5 w-4.5 rounded-full transition-[translate,background-color] ${on ? "translate-x-5 bg-fg" : "bg-muted"}`} />
+        <span className={`absolute top-0.5 left-0.5 h-[1.375rem] w-[1.375rem] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.4)] transition-[translate] ${on ? "translate-x-[1.125rem]" : ""}`} />
       </button>
     </div>
   );
@@ -39,7 +39,7 @@ export function ClientSettings({ clientId, isActive, fetchVideos, currency }: { 
     });
 
   return (
-    <div className="divide-y divide-line rounded-2xl border border-line px-5 sm:px-6">
+    <div className="divide-y divide-white/[0.05] rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] px-5 sm:px-6">
       <Switch
         label="Account active"
         hint="Paused clients can't sign in to their portal. Nothing is deleted."
@@ -59,7 +59,7 @@ export function ClientSettings({ clientId, isActive, fetchVideos, currency }: { 
           <span className="block font-display font-semibold">Currency symbol</span>
           <span className="mt-1 block text-sm text-muted">Only changes the symbol shown to this client. Amounts are not converted.</span>
         </span>
-        <div className="inline-flex shrink-0 rounded-full border border-line p-1 text-xs">
+        <div className="inline-flex shrink-0 rounded-full bg-white/[0.035] p-1 text-[13px] ring-1 ring-inset ring-white/[0.05]">
           {(["USD", "EUR"] as const).map((c) => (
             <button
               key={c}

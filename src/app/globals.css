@@ -476,3 +476,10 @@ h2, h3, h4 { font-weight: 600; }
   }
 }
 
+
+/* Dashboard views tile: the line draws in once, left to right, when the page opens. */
+.vh-reveal svg { animation: vh-reveal 1.1s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+@keyframes vh-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}

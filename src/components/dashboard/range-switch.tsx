@@ -17,7 +17,7 @@ export function RangeSwitch({ value, basePath, query = {} }: { value: RangeId; b
   };
   const [pending, setPending] = useState<RangeId | null>(null);
   return (
-    <nav aria-label="Time range" aria-busy={pending ? true : undefined} className="inline-flex rounded-full border border-line bg-bg-raised/40 p-1">
+    <nav aria-label="Time range" aria-busy={pending ? true : undefined} className="inline-flex rounded-full bg-white/[0.035] p-1 ring-1 ring-inset ring-white/[0.05]">
       {RANGES.map((r) => {
         const active = (pending ?? value) === r.id;
         return (
@@ -26,8 +26,8 @@ export function RangeSwitch({ value, basePath, query = {} }: { value: RangeId; b
             href={href(r.id)}
             onClick={() => r.id !== value && setPending(r.id)}
             aria-current={r.id === value ? "true" : undefined}
-            className={`rounded-full px-3.5 py-1.5 font-display text-xs font-semibold transition-colors ${
-              active ? "bg-accent/15 text-fg shadow-[inset_0_0_0_1px_rgb(var(--glow)/0.45)]" : "text-muted hover:text-fg"
+            className={`rounded-full px-3.5 py-1.5 font-display text-[13px] font-semibold transition-colors ${
+              active ? "bg-white/[0.11] text-fg shadow-[0_1px_2px_rgb(0_0_0/0.3)]" : "text-muted hover:text-fg"
             } ${pending === r.id ? "animate-pulse" : ""}`}
           >
             {r.label}

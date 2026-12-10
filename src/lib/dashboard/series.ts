@@ -1,9 +1,9 @@
 import type { RangeId } from "./range";
 
-// Turns daily rows into the running total of verified views, bucketed by day, week or month,
-// for the views card. 7D and 30D keep empty days so a quiet day shows as a flat stretch.
+// Turns daily rows into the running total of views (every submitted clip), bucketed by day, week or
+// month, for the views tile. 7D and 30D keep empty days so a quiet day shows as a flat stretch.
 
-type Row = { day: string; verified_views: number };
+type Row = { day: string; views: number };
 export type Unit = "day" | "week" | "month";
 
 function key(day: string, unit: Unit) {
@@ -32,14 +32,14 @@ export function cumulativeViews(rows: Row[], range: RangeId, now: number) {
   }
   for (const r of rows) {
     const k = key(r.day, unit);
-    sums.set(k, (sums.get(k) ?? 0) + Number(r.verified_views || 0));
+    sums.set(k, (sums.get(k) ?? 0) + Number(r.views || 0));
   }
   let total = 0;
   const points = [...sums.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => {
       total += v;
-      return { label: label(k, unit), value: total };
+      return { label: label(k, unit), value: total, add: v };
     });
   return { points, unit, total };
 }

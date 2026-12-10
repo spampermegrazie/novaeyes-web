@@ -12,7 +12,7 @@ const PLATFORM: Record<string, string> = { tiktok: "TikTok", instagram: "Instagr
 export function VideoCard({ s, symbol, canFetch = true }: { s: Submission; symbol: string; canFetch?: boolean }) {
   const ready = !!s.video_url;
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-bg-raised/30">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
       <div className="relative aspect-[9/16] bg-bg">
         {ready ? (
           <video src={s.video_url!} poster={s.thumbnail_url ?? undefined} controls preload="none" playsInline className="h-full w-full object-cover" />
@@ -27,7 +27,7 @@ export function VideoCard({ s, symbol, canFetch = true }: { s: Submission; symbo
             </p>
             {canFetch && s.video_key && (s.video_status === "failed" || !s.video_status) && (
               <span className="relative">
-                <ActionButton action={retryVideo.bind(null, s.video_key)} pendingLabel="Queuing" className="rounded-full border border-line bg-bg/80 px-3 py-1.5 font-display text-[11px] font-semibold backdrop-blur hover:border-muted/60">
+                <ActionButton action={retryVideo.bind(null, s.video_key)} pendingLabel="Queuing" className="rounded-full bg-white/[0.1] px-3 py-1.5 font-display text-[12px] font-semibold backdrop-blur hover:bg-white/[0.15]">
                   Retry download
                 </ActionButton>
               </span>

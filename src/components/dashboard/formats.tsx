@@ -34,7 +34,7 @@ function FormatForm({ campaignId, values, nextOrder, onDone }: { campaignId: str
         </Field>
       </div>
       <Field label="Cover image" hint="Optional. Under 3.5MB.">
-        <input name="image" type="file" accept="image/*" className="block w-full text-sm text-muted file:mr-4 file:rounded-full file:border file:border-line file:bg-transparent file:px-4 file:py-1.5 file:text-xs file:text-fg" />
+        <input name="image" type="file" accept="image/*" className="block w-full text-sm text-muted file:mr-4 file:rounded-full file:border-0 file:bg-white/[0.07] file:px-4 file:py-1.5 file:text-xs file:text-fg" />
       </Field>
       {values?.image_url && (
         <label className="flex items-center gap-3 text-sm text-muted">

@@ -42,7 +42,7 @@ export function CampaignForm({ action, values = {}, onDone }: { action: FormActi
           name="cover"
           type="file"
           accept="image/*"
-          className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border file:border-line file:bg-transparent file:px-3 file:py-1.5 file:font-display file:text-xs file:font-semibold file:text-fg"
+          className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/[0.07] file:px-3 file:py-1.5 file:font-display file:text-xs file:font-semibold file:text-fg"
         />
       </Field>
       <Toggle name="is_active" defaultChecked={values.is_active ?? true} label="Live" />
@@ -79,7 +79,7 @@ export function CsvForm({ action, campaigns, campaignId }: { action: FormAction;
           type="file"
           accept=".csv,text/csv"
           required
-          className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border file:border-line file:bg-transparent file:px-3 file:py-1.5 file:font-display file:text-xs file:font-semibold file:text-fg"
+          className="mt-2 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-white/[0.07] file:px-3 file:py-1.5 file:font-display file:text-xs file:font-semibold file:text-fg"
         />
       </Field>
       <Notice state={state} />

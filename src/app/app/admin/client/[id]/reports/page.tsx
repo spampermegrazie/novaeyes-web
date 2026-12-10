@@ -25,10 +25,10 @@ export default async function ReportsPage({ params }: PageProps<"/app/admin/clie
       ) : (
         <ul className="space-y-4">
           {reports.map((r) => (
-            <li key={r.id} className="rounded-2xl border border-line bg-bg-raised/30 p-5 sm:p-6">
+            <li key={r.id} className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">
+                  <p className="font-display text-[12px] font-semibold text-muted">
                     {d(r.period_start)} to {d(r.period_end)}
                   </p>
                   <h2 className="mt-2 text-lg font-semibold tracking-tight">{r.title}</h2>

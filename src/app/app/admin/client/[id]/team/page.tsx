@@ -21,7 +21,7 @@ export default async function TeamPage({ params }: PageProps<"/app/admin/client/
       {users.length === 0 ? (
         <Empty>No client users yet.</Empty>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
           {users.map((u) => (
             <li key={u.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
               <span className="min-w-0">

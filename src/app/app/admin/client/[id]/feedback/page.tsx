@@ -26,12 +26,12 @@ export default async function FeedbackPage({ params }: PageProps<"/app/admin/cli
       {rows.length === 0 ? (
         <Empty>No feedback from this client yet.</Empty>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
           {rows.map((r) => (
             <li key={r.id} className="flex gap-5 px-5 py-4">
               <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-display font-bold tabular-nums ${
-                  r.score >= 8 ? "border-accent/50 bg-accent/10" : r.score >= 6 ? "border-line" : "border-red-500/40 bg-red-500/10 text-red-300"
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display font-bold tabular-nums ${
+                  r.score >= 8 ? "bg-accent/15" : r.score >= 6 ? "bg-white/[0.07]" : "bg-red-500/10 text-red-300"
                 }`}
               >
                 {r.score}

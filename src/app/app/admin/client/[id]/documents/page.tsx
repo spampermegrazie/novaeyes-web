@@ -28,7 +28,7 @@ export default async function DocumentsPage({ params }: PageProps<"/app/admin/cl
       {docs.length === 0 ? (
         <Empty>No documents shared with this client yet.</Empty>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
           {docs.map((d) => (
             <li key={d.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
               <span className="min-w-0">

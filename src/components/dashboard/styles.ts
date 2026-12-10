@@ -1,11 +1,15 @@
-// Class strings for dashboard inputs and buttons. Kept out of the client files so server pages can use them too.
+// Class strings for dashboard surfaces, inputs and buttons. Kept out of the client files so server
+// pages can use them too. One surface (the tile), quiet filled buttons, the site's underline inputs.
+
+/** The one surface: a softly raised tile, no hairline grid. */
+export const TILE = "rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]";
 
 export const INPUT =
-  "w-full border-b border-line bg-transparent py-2.5 text-sm outline-none transition-colors placeholder:text-muted/60 focus:border-accent disabled:opacity-50";
+  "w-full border-b border-white/10 bg-transparent py-2.5 text-[15px] outline-none transition-colors placeholder:text-muted/60 focus:border-accent disabled:opacity-50";
 
-export const BTN =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-line px-4 py-2 font-display text-xs font-semibold text-fg transition-[border-color,background-color,color] hover:border-muted/60 hover:bg-white/[0.03] disabled:cursor-wait disabled:opacity-60";
-export const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-accent/60 bg-accent/15 px-4 py-2 font-display text-xs font-semibold text-fg shadow-[0_0_20px_rgb(var(--glow)/0.2)] transition-[background-color,box-shadow] hover:bg-accent/25 hover:shadow-[0_0_26px_rgb(var(--glow)/0.35)] disabled:cursor-wait disabled:opacity-60";
-export const BTN_DANGER =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-red-500/30 px-4 py-2 font-display text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/10 disabled:cursor-wait disabled:opacity-60";
+const BTN_BASE =
+  "inline-flex h-9 items-center justify-center gap-2 rounded-full px-4 font-display text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-60";
+
+export const BTN = `${BTN_BASE} bg-white/[0.07] text-fg hover:bg-white/[0.11]`;
+export const BTN_PRIMARY = `${BTN_BASE} bg-accent text-white hover:bg-[#5491f7]`;
+export const BTN_DANGER = `${BTN_BASE} bg-red-500/10 text-red-300 hover:bg-red-500/[0.16]`;

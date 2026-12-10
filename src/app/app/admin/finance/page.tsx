@@ -23,8 +23,8 @@ export default async function FinancePage() {
   const months = [...new Set(rows.map((r) => r.period))].sort().reverse();
 
   return (
-    <div className="space-y-14">
-      <PageTitle eyebrow="Master admin" title="Finance." muted="Revenue and cost per client, by month." aside={<NewFinance clients={opts} />} />
+    <div className="space-y-12">
+      <PageTitle title="Finance" muted="Revenue and cost per client, month by month." aside={<NewFinance clients={opts} />} />
       <StatGrid
         stats={[
           { label: "Revenue", value: money(revenue), accent: true },
@@ -43,13 +43,13 @@ export default async function FinancePage() {
           return (
             <section key={m} aria-label={month(m)}>
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="text-xl tracking-tight">{month(m)}</h2>
-                <p className="text-sm text-muted tabular-nums">
-                  {money(rev)} in · {money(cst)} out · <span className="font-display font-semibold text-fg">{money(rev - cst)}</span>
+                <h2 className="text-[1.25rem] tracking-[-0.02em]">{month(m)}</h2>
+                <p className="text-[14px] text-muted tabular-nums">
+                  {money(rev)} in, {money(cst)} out, <span className="font-display font-semibold text-fg">{money(rev - cst)}</span> profit
                   {rev > 0 && <span> ({pct(rev - cst, rev)}%)</span>}
                 </p>
               </div>
-              <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line">
+              <ul className="mt-4 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
                 {list.map((r) => {
                   const profit = num(r.revenue) - num(r.cost);
                   return (

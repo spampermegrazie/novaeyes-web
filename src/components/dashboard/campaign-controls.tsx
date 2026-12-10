@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { deleteCampaign, requestOnboarding, saveCampaign, uploadCsv } from "@/app/app/admin/client/[id]/actions";
 import type { CampaignRollup } from "@/lib/dashboard/data";
 import { CampaignForm, CsvForm } from "./campaign-forms";
@@ -24,14 +23,9 @@ export function NewCampaign({ clientId, campaigns }: { clientId: string; campaig
 }
 
 /** Edit, import, onboarding and delete for one campaign, under its card. */
-export function CampaignControls({ clientId, campaign: c, campaigns, open = false }: { clientId: string; campaign: CampaignRollup; campaigns: Option[]; open?: boolean }) {
+export function CampaignControls({ clientId, campaign: c, campaigns }: { clientId: string; campaign: CampaignRollup; campaigns: Option[] }) {
   return (
     <div className="flex flex-wrap items-start gap-2">
-      {open && (
-        <Link href={`/app/admin/client/${clientId}/campaigns/${c.campaign_id}`} className={BTN_PRIMARY}>
-          Open
-        </Link>
-      )}
       <Modal trigger="Edit" title={`Edit ${c.name}`}>
         {(close) => (
           <CampaignForm

@@ -39,7 +39,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
       active: c.is_active,
       campaigns: all.length,
       liveCampaigns: all.filter((r) => r.is_active).length,
-      verified: t.verified,
+      views: t.views,
       clips: t.clips,
       spend: t.spend,
       cpm: cpm(t.spend, t.verified),
@@ -47,7 +47,7 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
       symbol: symbolFor(c.id),
     };
   });
-  rows.sort((a, b) => b.verified - a.verified || a.name.localeCompare(b.name));
+  rows.sort((a, b) => b.views - a.views || a.name.localeCompare(b.name));
 
   // Company totals mix currencies only by symbol; spend is summed as recorded.
   const total = sumRollups(inRange);
@@ -55,9 +55,8 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
   const firstName = admin.name.split(" ")[0] || admin.name;
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-8">
       <PageTitle
-        eyebrow={access.master ? "All clients" : "Your clients"}
         title={<Greeting name={firstName} />}
         muted={`${clients.length} client${clients.length === 1 ? "" : "s"}, ${RANGE_NOTE[range]}.`}
         aside={<RangeSwitch value={range} basePath="/app/admin" />}
@@ -67,14 +66,14 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
         <StatGrid
           stats={[
             {
-              label: "Verified views",
-              value: compact(total.verified),
-              sub: total.pending > 0 ? `${compact(total.pending)} more waiting for review` : `${full(total.verified)} exactly`,
+              label: "Views",
+              value: compact(total.views),
+              sub: `${compact(total.verified)} approved`,
               accent: true,
             },
             { label: "Clips", value: full(total.clips), sub: `${full(total.submissions)} submitted` },
-            { label: "Spend", value: money(total.spend, sym), sub: "Paid to clippers, incl. fees" },
-            { label: "CPM", value: cpmLabel(cpm(total.spend, total.verified), sym), sub: "Per 1,000 verified views" },
+            { label: "Spend", value: money(total.spend, sym), sub: "Paid to clippers, with fees" },
+            { label: "CPM", value: cpmLabel(cpm(total.spend, total.verified), sym), sub: "Per 1,000 approved views" },
           ]}
         />
       </section>

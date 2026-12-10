@@ -155,7 +155,7 @@ function AdminForm({ clients, values = {}, onDone }: { clients: Client[]; values
         </select>
       </Field>
       <fieldset>
-        <legend className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">Client access</legend>
+        <legend className="font-display text-[12px] font-semibold text-muted">Client access</legend>
         <div className="mt-3 grid max-h-56 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
           {clients.map((c) => (
             <label key={c.id} className="flex cursor-pointer items-center gap-2 text-sm">

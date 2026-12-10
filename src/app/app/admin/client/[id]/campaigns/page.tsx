@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
-import { CampaignControls, NewCampaign } from "@/components/dashboard/campaign-controls";
+import { NewCampaign } from "@/components/dashboard/campaign-controls";
 import { Empty } from "@/components/dashboard/ui";
 import { getCurrencySymbols, getRollup } from "@/lib/dashboard/data";
 
@@ -28,14 +28,16 @@ export default async function CampaignsPage({ params }: PageProps<"/app/admin/cl
       {sorted.length === 0 ? (
         <Empty>No campaigns yet. Create the first one, then import its submissions export.</Empty>
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {sorted.map((c) => (
-            <div key={c.campaign_id} className="flex min-w-0 flex-col gap-3">
-              <Link href={`/app/admin/client/${id}/campaigns/${c.campaign_id}`} className="block rounded-2xl transition-opacity hover:opacity-90">
-                <CampaignCard c={c} symbol={sym} />
-              </Link>
-              <CampaignControls clientId={id} campaign={c} campaigns={options} open />
-            </div>
+            <Link
+              key={c.campaign_id}
+              href={`/app/admin/client/${id}/campaigns/${c.campaign_id}`}
+              aria-label={`Open ${c.name}`}
+              className="block min-w-0 rounded-[1.75rem] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              <CampaignCard c={c} symbol={sym} />
+            </Link>
           ))}
         </div>
       )}

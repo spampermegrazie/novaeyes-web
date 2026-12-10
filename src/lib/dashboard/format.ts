@@ -7,7 +7,7 @@ export const compact = (n: number) => compactFmt.format(n);
 export const full = (n: number) => fullFmt.format(Math.round(n));
 
 export function money(n: number, symbol = "$") {
-  const digits = Math.abs(n) < 100 ? 2 : 0;
+  const digits = Math.abs(n) < 100 && !Number.isInteger(n) ? 2 : 0;
   const abs = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
   return `${n < 0 ? "-" : ""}${symbol}${abs}`;
 }

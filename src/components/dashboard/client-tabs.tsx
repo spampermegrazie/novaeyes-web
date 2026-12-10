@@ -15,13 +15,13 @@ const TABS = [
   { slug: "settings", label: "Settings" },
 ];
 
-/** The sections of one client's workspace, as underlined tabs that scroll sideways on a phone. */
+/** The sections of one client's workspace, as a row of soft pills that scrolls sideways on a phone. */
 export function ClientTabs({ clientId }: { clientId: string }) {
   const path = usePathname();
   const base = `/app/admin/client/${clientId}`;
   return (
-    <nav aria-label="Client sections" className="-mx-6 overflow-x-auto border-b border-line px-6 [scrollbar-width:none] sm:mx-0 sm:px-0">
-      <ul className="flex min-w-max gap-6">
+    <nav aria-label="Client sections" className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <ul className="flex min-w-max gap-1 rounded-full bg-white/[0.035] p-1 ring-1 ring-inset ring-white/[0.05] sm:w-fit">
         {TABS.map((t) => {
           const href = t.slug ? `${base}/${t.slug}` : base;
           const active = t.slug ? path.startsWith(href) : path === base;
@@ -30,10 +30,11 @@ export function ClientTabs({ clientId }: { clientId: string }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative block py-3 font-display text-sm font-semibold transition-colors ${active ? "text-fg" : "text-muted hover:text-fg"}`}
+                className={`block rounded-full px-4 py-1.5 font-display text-[13px] font-semibold transition-colors ${
+                  active ? "bg-white/[0.11] text-fg shadow-[0_1px_2px_rgb(0_0_0/0.3)]" : "text-muted hover:text-fg"
+                }`}
               >
                 {t.label}
-                {active && <span aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--glow)/0.8)]" />}
               </Link>
             </li>
           );

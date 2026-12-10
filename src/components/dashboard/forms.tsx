@@ -12,20 +12,20 @@ export { BTN, BTN_DANGER, BTN_PRIMARY, INPUT };
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block min-w-0">
-      <span className="font-label text-[9px] tracking-[0.14em] text-muted uppercase">{label}</span>
+      <span className="font-display text-[12px] font-semibold text-muted">{label}</span>
       {children}
-      {hint && <span className="mt-1.5 block text-xs text-muted">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-[13px] text-muted">{hint}</span>}
     </label>
   );
 }
 
 export function Toggle({ name, defaultChecked, label }: { name: string; defaultChecked?: boolean; label: string }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 text-sm select-none">
+    <label className="flex cursor-pointer items-center gap-3 text-[14px] select-none">
       <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
       <span
         aria-hidden
-        className="relative h-5 w-9 shrink-0 rounded-full border border-line bg-bg transition-colors peer-checked:border-accent/60 peer-checked:bg-accent/30 peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50 after:absolute after:top-0.5 after:left-0.5 after:h-3.5 after:w-3.5 after:rounded-full after:bg-muted after:transition-[translate,background-color] peer-checked:after:translate-x-4 peer-checked:after:bg-fg"
+        className="relative h-[1.375rem] w-[2.375rem] shrink-0 rounded-full bg-white/[0.14] transition-colors peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg after:absolute after:top-0.5 after:left-0.5 after:h-[1.125rem] after:w-[1.125rem] after:rounded-full after:bg-white after:shadow-[0_1px_3px_rgb(0_0_0/0.4)] after:transition-[translate] peer-checked:after:translate-x-4"
       />
       {label}
     </label>
@@ -37,7 +37,7 @@ export function Notice({ state }: { state: { ok?: boolean; error?: string; messa
   return (
     <div
       role={state.error ? "alert" : "status"}
-      className={`rounded-xl border px-4 py-3 text-sm ${state.error ? "border-red-500/30 bg-red-500/10 text-red-300" : "border-accent/30 bg-accent/10 text-fg"}`}
+      className={`rounded-2xl px-4 py-3 text-[14px] ${state.error ? "bg-red-500/10 text-red-300" : "bg-accent/10 text-fg"}`}
     >
       {state.error ?? state.message}
       {state.secret && <SecretValue value={state.secret} />}
@@ -49,7 +49,7 @@ function SecretValue({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <span className="mt-2 flex items-center gap-3">
-      <code className="rounded-lg border border-line bg-bg px-3 py-1.5 font-mono text-sm select-all">{value}</code>
+      <code className="rounded-lg bg-black/40 px-3 py-1.5 font-mono text-sm select-all">{value}</code>
       <button
         type="button"
         onClick={() => navigator.clipboard?.writeText(value).then(() => setCopied(true))}
@@ -90,13 +90,13 @@ export function Modal({
         ref={ref}
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === ref.current && setOpen(false)}
-        className="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-2xl border border-line bg-bg-raised p-0 text-fg shadow-[0_30px_80px_rgb(0_0_0/0.6)] backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-[1.75rem] bg-[#17171e] p-0 text-fg ring-1 ring-white/[0.08] shadow-[0_30px_80px_rgb(0_0_0/0.6)] backdrop:bg-black/60 backdrop:backdrop-blur-md"
       >
         {open && (
           <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
-              <h2 className="text-xl tracking-tight">{title}</h2>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-muted transition-colors hover:text-fg">
+              <h2 className="text-[1.375rem] tracking-[-0.02em]">{title}</h2>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="-mt-1 -mr-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.07] text-muted transition-colors hover:text-fg">
                 <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
                   <path d="M4 4l8 8M12 4l-8 8" />
                 </svg>

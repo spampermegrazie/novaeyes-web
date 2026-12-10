@@ -26,7 +26,7 @@ const PLATFORMS = [
   { id: "instagram", label: "Instagram" },
   { id: "youtube", label: "YouTube" },
 ];
-const SELECT = "rounded-full border border-line bg-bg-raised px-3 py-1.5 text-xs outline-none focus:border-accent";
+const SELECT = "h-9 rounded-full bg-white/[0.05] px-3.5 text-[13px] ring-1 ring-inset ring-white/[0.05] outline-none focus:ring-accent/60";
 
 const many = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? v.split(",") : []).filter(Boolean);
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -95,7 +95,7 @@ export default async function SubmissionsPage({ params, searchParams }: PageProp
           {[...STATUSES.map((s) => ({ ...s, name: "status", on: f.status!.includes(s.id) })), ...PLATFORMS.map((p) => ({ ...p, name: "platform", on: f.platform!.includes(p.id) }))].map((c) => (
             <label key={c.name + c.id} className="cursor-pointer">
               <input type="checkbox" name={c.name} value={c.id} defaultChecked={c.on} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line px-3 py-1 text-xs text-muted transition-colors peer-checked:border-accent/50 peer-checked:bg-accent/12 peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50">
+              <span className="inline-block rounded-full bg-white/[0.05] px-3.5 py-1.5 font-display text-[13px] font-semibold text-muted transition-colors peer-checked:bg-white/[0.12] peer-checked:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50">
                 {c.label}
               </span>
             </label>
@@ -103,7 +103,7 @@ export default async function SubmissionsPage({ params, searchParams }: PageProp
         </div>
       </AutoForm>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-line py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.05] py-3">
         <p className="text-sm text-muted">
           <span className="font-display font-semibold text-fg">{full(data.total)}</span> submissions
           {unavailable > 0 && (
@@ -119,7 +119,7 @@ export default async function SubmissionsPage({ params, searchParams }: PageProp
               Retry all unavailable
             </ActionButton>
           )}
-          <div className="inline-flex rounded-full border border-line p-1 text-xs">
+          <div className="inline-flex rounded-full bg-white/[0.035] p-1 text-[13px] ring-1 ring-inset ring-white/[0.05]">
             {(["grid", "list"] as const).map((v) => (
               <Link
                 key={v}
@@ -142,8 +142,8 @@ export default async function SubmissionsPage({ params, searchParams }: PageProp
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-line">
-          <ul className="divide-y divide-line">
+        <div className="overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+          <ul className="divide-y divide-white/[0.05]">
             {data.items.map((s) => (
               <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 px-5 py-3.5 text-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_repeat(3,minmax(0,0.7fr))]">
                 <a href={s.link} target="_blank" rel="noreferrer" className="min-w-0 truncate transition-colors hover:text-accent">
