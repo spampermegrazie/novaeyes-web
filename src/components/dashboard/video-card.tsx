@@ -12,7 +12,7 @@ const PLATFORM: Record<string, string> = { tiktok: "TikTok", instagram: "Instagr
 export function VideoCard({ s, symbol, canFetch = true }: { s: Submission; symbol: string; canFetch?: boolean }) {
   const ready = !!s.video_url;
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
       <div className="relative aspect-[9/16] bg-bg">
         {ready ? (
           <video src={s.video_url!} poster={s.thumbnail_url ?? undefined} controls preload="none" playsInline className="h-full w-full object-cover" />

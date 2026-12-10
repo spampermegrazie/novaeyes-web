@@ -54,7 +54,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
             <h2 id="eng-h" className="text-[1.375rem] tracking-[-0.02em]">
               By platform
             </h2>
-            <div className="mt-6 overflow-x-auto rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+            <div className="mt-6 overflow-x-auto rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
               <table className="w-full min-w-[640px] text-sm">
                 <thead className="font-display text-[12px] font-semibold text-muted">
                   <tr>
@@ -85,7 +85,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
           </section>
 
           <section aria-labelledby="status-h" className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-6 sm:p-7">
+            <div className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-6 sm:p-7">
               <h2 id="status-h" className="font-display text-[12px] font-semibold text-muted">
                 Review status
               </h2>
@@ -109,7 +109,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                 ))}
               </ul>
             </div>
-            <div className="min-w-0 rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-6 sm:p-7">
+            <div className="min-w-0 rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-6 sm:p-7">
               <p className="font-display text-[12px] font-semibold text-muted">Clips submitted per day</p>
               <div className="mt-6 flex h-44 items-end gap-[3px]" role="img" aria-label="Clips submitted per day by review status">
                 {a.daily.map((d) => (
@@ -142,7 +142,7 @@ export default async function AnalyticsPage({ params, searchParams }: PageProps<
                 <Empty>No approved clips in this range yet.</Empty>
               </div>
             ) : (
-              <ol className="mt-6 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+              <ol className="mt-6 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
                 {a.top.map((t, i) => (
                   <li key={t.id} className="flex items-center gap-4 px-5 py-3.5">
                     <span className="w-5 shrink-0 font-display text-sm text-muted tabular-nums">{i + 1}</span>

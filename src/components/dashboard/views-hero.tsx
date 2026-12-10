@@ -2,14 +2,13 @@
 
 import { useEffect, useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { compact, full } from "@/lib/dashboard/format";
-import type { Unit } from "@/lib/dashboard/series";
 
 // The overview's lead tile, in the spirit of the old market card: a dark card lit from the left by
 // a blue glow that lives behind the past part of the line, so the light travels with the marker.
 // The line is white up to the marker and a quiet grey after it; a ring rides the line with a small
 // change chip above it and a dashed guide below it. Digits roll like an odometer. It keeps the grid's
-// tile shape, and under the figure shows what the views are made of: approved, in review, rejected.
-// Hover or drag along the line (or use the arrow keys) to read any day.
+// tile shape, and under the figure shows what the views are made of: approved, pending review, rejected.
+// Hover or drag along the line (or use the arrow keys) to read any day: the corner shows its date.
 
 type Point = { label: string; value: number; add: number };
 type Mix = { approved: number; review: number; rejected: number };
@@ -100,7 +99,6 @@ const pctText = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v) >= 100 ? Ma
  */
 export function ViewsHero({
   points,
-  unit,
   rangeLabel,
   mix,
   total,
@@ -108,7 +106,6 @@ export function ViewsHero({
   className = "",
 }: {
   points: Point[];
-  unit: Unit;
   rangeLabel: string;
   mix: Mix;
   total: number;
@@ -139,7 +136,6 @@ export function ViewsHero({
   const delta = empty ? null : change(points, i);
   const down = delta !== null && delta < 0;
   const ring = down ? DOWN : UP;
-  const before = unit === "day" ? "the day before" : unit === "week" ? "the week before" : "the month before";
 
   const figure = compact(at === null ? total : shown.value);
 
@@ -157,28 +153,18 @@ export function ViewsHero({
   const mixTotal = mix.approved + mix.review + mix.rejected;
   const parts = [
     { label: "Approved", value: mix.approved, cls: "bg-[#7cb3ff]" },
-    { label: "In review", value: mix.review, cls: "bg-white/45" },
+    { label: "Pending review", value: mix.review, cls: "bg-white/45" },
     { label: "Rejected", value: mix.rejected, cls: "bg-white/[0.16]" },
   ];
 
-  let caption: ReactNode;
-  if (total <= 0 && at === null) caption = "No views in this range yet.";
-  else if (empty) caption = "Entered by hand, so there is no day-by-day line.";
-  else if (delta !== null)
-    caption = (
-      <>
-        {shown.label}:{" "}
-        <span className="font-semibold text-fg">
-          {pctText(delta)} {Math.round(delta * 10) === 0 ? "no change" : down ? "decrease" : "increase"}
-        </span>{" "}
-        on {before}
-        {at === null && handEntered > 0 ? `, plus ${compact(handEntered)} entered by hand` : ""}.
-      </>
-    );
-  else caption = `${compact(shown.add)} views on ${shown.label}.`;
+  // A note under the figure only when something needs saying; the change itself sits on the chip.
+  let note: ReactNode = null;
+  if (total <= 0 && at === null) note = "No views in this range yet.";
+  else if (empty) note = "Entered by hand, so there is no day-by-day line.";
+  else if (at === null && handEntered > 0) note = `Includes ${compact(handEntered)} entered by hand, not on the line.`;
 
   return (
-    <section aria-label="Views" className={`relative isolate flex min-h-[23rem] min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#101017] ${intro ? "vh-intro" : ""} ${className}`}>
+    <section aria-label="Views" className={`glow-tile relative isolate flex min-h-[23rem] min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#101017] ${intro ? "vh-intro" : ""} ${className}`}>
       {/* light: the glow behind the past part of the line, a rim on the left edge, sheen, corner grid and grain */}
       <div
         aria-hidden
@@ -206,7 +192,7 @@ export function ViewsHero({
       <div className="relative px-6 pt-6 sm:px-7 sm:pt-7">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-fg/80">Views</h2>
-          <p className="text-[13px] text-fg/55">{rangeLabel}</p>
+          <p className="text-[13px] text-fg/55 tabular-nums">{at === null ? rangeLabel : shown.label}</p>
         </div>
         <p className="mt-3 font-display text-[3.5rem] leading-none font-semibold tracking-[-0.045em] tabular-nums sm:text-[4.25rem]" title={full(at === null ? total : shown.value)}>
           <Rolling text={figure} />
@@ -214,7 +200,7 @@ export function ViewsHero({
             {figure} views
           </span>
         </p>
-        <p className="mt-3 min-h-5 max-w-sm text-[14px] leading-snug text-fg/60">{caption}</p>
+        {note && <p className="mt-3 max-w-sm text-[14px] leading-snug text-fg/60">{note}</p>}
 
         {mixTotal > 0 && (
           <div className="mt-5 max-w-sm">

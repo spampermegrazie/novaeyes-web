@@ -25,7 +25,7 @@ export default async function OnboardingQuestionsPage() {
       ) : (
         <ol className="space-y-3">
           {qs.map((q, i) => (
-            <li key={q.id} className={`rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-5 ${q.is_active ? "bg-bg-raised/30" : "opacity-60"}`}>
+            <li key={q.id} className={`rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-5 ${q.is_active ? "bg-bg-raised/30" : "opacity-60"}`}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <span className="min-w-0">
                   <span className="font-display text-[12px] font-semibold text-muted">

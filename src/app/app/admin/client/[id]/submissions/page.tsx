@@ -17,7 +17,7 @@ export const instant = false;
 
 const STATUSES = [
   { id: "approved", label: "Approved" },
-  { id: "submitted", label: "Pending" },
+  { id: "submitted", label: "Pending review" },
   { id: "rejected", label: "Rejected" },
   { id: "permanently_rejected", label: "Rejected for good" },
 ];
@@ -142,7 +142,7 @@ export default async function SubmissionsPage({ params, searchParams }: PageProp
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+        <div className="overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
           <ul className="divide-y divide-white/[0.05]">
             {data.items.map((s) => (
               <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 px-5 py-3.5 text-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_repeat(3,minmax(0,0.7fr))]">

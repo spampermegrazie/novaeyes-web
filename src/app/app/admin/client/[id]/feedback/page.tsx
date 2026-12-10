@@ -26,7 +26,7 @@ export default async function FeedbackPage({ params }: PageProps<"/app/admin/cli
       {rows.length === 0 ? (
         <Empty>No feedback from this client yet.</Empty>
       ) : (
-        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+        <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
           {rows.map((r) => (
             <li key={r.id} className="flex gap-5 px-5 py-4">
               <span

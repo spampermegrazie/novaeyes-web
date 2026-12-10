@@ -49,7 +49,7 @@ export default async function FinancePage() {
                   {rev > 0 && <span> ({pct(rev - cst, rev)}%)</span>}
                 </p>
               </div>
-              <ul className="mt-4 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+              <ul className="mt-4 divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
                 {list.map((r) => {
                   const profit = num(r.revenue) - num(r.cost);
                   return (

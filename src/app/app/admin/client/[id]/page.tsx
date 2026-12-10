@@ -52,7 +52,6 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
         <ViewsHero
           className="col-span-2 lg:row-span-2"
           points={points}
-          unit={series.unit}
           rangeLabel={RANGE_LABEL[range]}
           total={t.views}
           handEntered={handEntered}
@@ -71,7 +70,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
           sub={t.submissions > 0 ? `${pct(t.clips, t.submissions)}% of ${compact(t.submissions)} submitted` : "None submitted"}
         />
         <Metric
-          label="In review"
+          label="Pending review"
           value={compact(t.pending)}
           sub={t.pending > 0 ? "Views waiting for approval" : "Nothing waiting"}
           href={t.pending > 0 ? `${base}/submissions?status=submitted` : undefined}

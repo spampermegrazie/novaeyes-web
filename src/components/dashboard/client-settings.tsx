@@ -39,7 +39,7 @@ export function ClientSettings({ clientId, isActive, fetchVideos, currency }: { 
     });
 
   return (
-    <div className="divide-y divide-white/[0.05] rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] px-5 sm:px-6">
+    <div className="divide-y divide-white/[0.05] rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile px-5 sm:px-6">
       <Switch
         label="Account active"
         hint="Paused clients can't sign in to their portal. Nothing is deleted."

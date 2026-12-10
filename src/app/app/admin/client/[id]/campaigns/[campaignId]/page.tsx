@@ -47,7 +47,7 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
             { label: "Clips", value: full(c.clips), sub: c.manual ? undefined : `${full(c.submissions)} submitted` },
             { label: "Spend", value: money(c.spend, sym), sub: c.budget > 0 ? `of ${money(c.budget, sym)} budget` : undefined },
             { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: c.target_cpm > 0 ? `Per 1,000 approved views, target ${cpmLabel(c.target_cpm, sym)}` : "Per 1,000 approved views" },
-            { label: "In review", value: compact(c.pending_views), sub: "Views waiting for approval" },
+            { label: "Pending review", value: compact(c.pending_views), sub: "Views waiting for approval" },
             { label: "Rejected", value: compact(c.rejected_views), sub: "Views from rejected clips" },
           ]}
         />
@@ -93,7 +93,7 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
           ) : (
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {sortedFormats.map((f) => (
-                <li key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05]">
+                <li key={f.id} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
                   <div className="aspect-[16/9] overflow-hidden border-b border-white/[0.05] bg-bg">
                     {f.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element

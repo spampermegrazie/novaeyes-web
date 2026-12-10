@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { AccountMenu } from "@/components/dashboard/account-menu";
+import { GlowPointer } from "@/components/ui/glow-pointer";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
 import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon } from "@/components/dashboard/icons";
 import { requireAdmin } from "@/lib/dashboard/session";
@@ -26,6 +27,8 @@ export default async function AdminLayout({ children }: LayoutProps<"/app/admin"
 
   return (
     <div className="flex min-h-screen flex-1">
+      {/* lights the edge of every tile where the pointer is */}
+      <GlowPointer />
       {/* desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col px-4 py-7 lg:flex">
         <Link href="/app/admin" aria-label="Dashboard home" className="px-3 text-fg">

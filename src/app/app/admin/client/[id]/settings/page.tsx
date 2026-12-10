@@ -47,7 +47,7 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
               {onboarding.map((o) => {
                 const done = o.status === "submitted" || !!o.submitted_at;
                 return (
-                  <li key={o.id} className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] p-5 sm:p-6">
+                  <li key={o.id} className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-5 sm:p-6">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <span>
                         <span className="block font-display font-semibold">{o.campaign_id ? (nameOf.get(o.campaign_id) ?? "Campaign") : "General onboarding"}</span>

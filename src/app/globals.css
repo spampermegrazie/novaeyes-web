@@ -490,3 +490,53 @@ h2, h3, h4 { font-weight: 600; }
 @keyframes vh-glow { from { opacity: 0; } }
 .vh-intro .vh-chip { animation: vh-chip 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s backwards; }
 @keyframes vh-chip { from { opacity: 0; scale: 0.6; } }
+
+/*
+  Glow tiles: the edge of a tile lights up where the pointer is, with a soft spotlight inside.
+  Every dashboard tile carries .glow-tile (TILE in src/components/dashboard/styles.ts), and so does
+  GlowCard (src/components/ui/spotlight-card.tsx). The pointer position comes from one shared
+  listener (src/components/ui/glow-pointer.tsx). Colour: --glow-base hue, shifted by up to
+  --glow-spread across the window. Off on touch screens.
+*/
+@layer components {
+  .glow-tile {
+    --glow-base: 217;
+    --glow-spread: 30;
+    --glow-size: 300px;
+    --glow-border: 2px;
+    --glow-hue: calc(var(--glow-base) + var(--glow-xp, 0) * var(--glow-spread));
+    --glow-at: calc(var(--glow-x, -9999) * 1px) calc(var(--glow-y, -9999) * 1px);
+    position: relative;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .glow-tile {
+      background-image: radial-gradient(var(--glow-size) var(--glow-size) at var(--glow-at), hsl(var(--glow-hue) 100% 70% / 0.08), transparent);
+      background-attachment: fixed;
+    }
+    .glow-tile::before,
+    .glow-tile::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border: var(--glow-border) solid transparent;
+      border-radius: inherit;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      -webkit-mask: linear-gradient(transparent, transparent), linear-gradient(#fff, #fff);
+      -webkit-mask-clip: padding-box, border-box;
+      -webkit-mask-composite: source-in;
+      mask: linear-gradient(transparent, transparent), linear-gradient(#fff, #fff);
+      mask-clip: padding-box, border-box;
+      mask-composite: intersect;
+    }
+    .glow-tile::before {
+      background-image: radial-gradient(calc(var(--glow-size) * 0.75) calc(var(--glow-size) * 0.75) at var(--glow-at), hsl(var(--glow-hue) 100% 60% / 1), transparent 100%);
+      filter: brightness(2);
+    }
+    .glow-tile::after {
+      background-image: radial-gradient(calc(var(--glow-size) * 0.5) calc(var(--glow-size) * 0.5) at var(--glow-at), hsl(0 0% 100% / 0.9), transparent 100%);
+    }
+  }
+}

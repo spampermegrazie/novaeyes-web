@@ -59,7 +59,7 @@ export function CampaignCard({ c, symbol }: { c: CampaignRollup; symbol: string 
         {!c.manual && c.views > c.verified_views && (
           <p className="mt-2 text-[13px] text-muted">
             {compact(c.verified_views)} approved
-            {c.pending_views > 0 ? `, ${compact(c.pending_views)} in review` : ""}
+            {c.pending_views > 0 ? `, ${compact(c.pending_views)} pending review` : ""}
             {c.rejected_views > 0 ? `, ${compact(c.rejected_views)} rejected` : ""}
           </p>
         )}
