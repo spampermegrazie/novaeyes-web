@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { backend, BackendError } from "./backend";
 
@@ -39,7 +39,11 @@ export async function requireAdmin(): Promise<{ admin: Admin; token: string }> {
  * sends to the login page.
  */
 export async function read<T>(path: string, query?: Record<string, string | undefined | null>): Promise<T> {
-  const token = await getAdminToken();
+  // Under /app/client the proxy marks the request as the client portal: read with the client's own
+  // session, which the api limits to that client. Everywhere else, the admin session.
+  const portal = (await headers()).get("x-ne-portal") === "client";
+  const jar = await cookies();
+  const token = jar.get(portal ? "ne_client" : ADMIN_COOKIE)?.value;
   if (!token) redirect("/app/login");
   try {
     return await backend<T>(path, { token, query });

@@ -4,8 +4,16 @@ import { Logo } from "@/components/brand";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Sign in" };
+export const instant = false;
 
-export default function LoginPage() {
+const MODES = [
+  { id: "client", label: "Client", href: "/app/login" },
+  { id: "team", label: "NovaEyes team", href: "/app/login?as=team" },
+] as const;
+
+export default async function LoginPage({ searchParams }: PageProps<"/app/login">) {
+  const mode = (await searchParams).as === "team" ? "team" : "client";
+
   return (
     <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden">
       <div
@@ -20,14 +28,24 @@ export default function LoginPage() {
 
       <main className="relative flex flex-1 items-center justify-center px-6 pb-24">
         <div className="w-full max-w-sm">
-          <p className="font-label text-[10px] tracking-[0.14em] text-muted uppercase">Dashboard</p>
-          <h1 className="mt-4 text-4xl tracking-tight">
-            Sign in. <span className="text-muted">Admin access.</span>
-          </h1>
-          <LoginForm />
-          <p className="mt-10 text-xs leading-relaxed text-muted">
-            Client? Your portal moves here next. Until then, sign in where you always do.
-          </p>
+          <nav aria-label="Who is signing in" className="inline-flex rounded-full bg-white/[0.035] p-1 ring-1 ring-inset ring-white/[0.05]">
+            {MODES.map((m) => (
+              <Link
+                key={m.id}
+                href={m.href}
+                replace
+                aria-current={mode === m.id ? "page" : undefined}
+                className={`rounded-full px-4 py-1.5 font-display text-[13px] font-semibold transition-colors ${
+                  mode === m.id ? "bg-white/[0.11] text-fg shadow-[0_1px_2px_rgb(0_0_0/0.3)]" : "text-muted hover:text-fg"
+                }`}
+              >
+                {m.label}
+              </Link>
+            ))}
+          </nav>
+          <h1 className="mt-8 text-[2.5rem] leading-tight tracking-[-0.03em]">Sign in</h1>
+          <p className="mt-2 text-[15px] text-muted">{mode === "team" ? "The NovaEyes admin dashboard." : "Your campaigns, clips and results."}</p>
+          <LoginForm key={mode} mode={mode} />
         </div>
       </main>
     </div>

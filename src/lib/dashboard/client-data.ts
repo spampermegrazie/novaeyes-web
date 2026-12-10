@@ -116,7 +116,7 @@ export type OnboardingRequest = {
   client_id: string;
   campaign_id: string | null;
   status: string;
-  questions: { id?: string; label: string; type?: string }[];
+  questions: { id?: string; label: string; type?: string; help?: string | null; options?: string[]; required?: boolean }[];
   answers: Record<string, unknown>;
   submitted_by_name: string | null;
   submitted_by_email: string | null;

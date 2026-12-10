@@ -88,3 +88,53 @@ export const BrandIcon = ({ path }: { path: string }) => (
     <path d={path} fill="currentColor" />
   </svg>
 );
+
+// Client portal navigation.
+
+export const HomeIcon = () => (
+  <svg {...base}>
+    <path d="M2.5 7.2 8 2.8l5.5 4.4V13a.8.8 0 0 1-.8.8H9.8V10H6.2v3.8H3.3a.8.8 0 0 1-.8-.8Z" />
+  </svg>
+);
+
+export const CampaignIcon = () => (
+  <svg {...base}>
+    <path d="M2.5 6.3v3.4a.8.8 0 0 0 .8.8h1.6l5.8 2.8V2.7L4.9 5.5H3.3a.8.8 0 0 0-.8.8Z" />
+    <path d="M12.8 5.8a3 3 0 0 1 0 4.4" />
+  </svg>
+);
+
+export const ClipsIcon = () => (
+  <svg {...base}>
+    <rect x="3.5" y="1.8" width="9" height="12.4" rx="2" />
+    <path d="m6.8 6 2.7 2-2.7 2Z" />
+  </svg>
+);
+
+export const AnalyticsIcon = () => (
+  <svg {...base}>
+    <path d="M2.5 13.5h11" />
+    <path d="M4.5 11V8.5M8 11V4.5M11.5 11V7" />
+  </svg>
+);
+
+export const DocumentIcon = () => (
+  <svg {...base}>
+    <path d="M4 1.8h5.2L12.5 5v8.2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.8a1 1 0 0 1 1-1Z" />
+    <path d="M9 1.8V5h3.5" />
+  </svg>
+);
+
+export const ReportIcon = () => (
+  <svg {...base}>
+    <rect x="2.5" y="2" width="11" height="12" rx="1.6" />
+    <path d="M5.2 5.5h5.6M5.2 8h5.6M5.2 10.5h3.4" />
+  </svg>
+);
+
+export const KeyIcon = () => (
+  <svg {...base}>
+    <circle cx="5.5" cy="10.5" r="3" />
+    <path d="m7.7 8.3 5.3-5.3M11 5l1.6 1.6M9.4 6.6 11 8.2" />
+  </svg>
+);

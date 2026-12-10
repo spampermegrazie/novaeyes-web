@@ -222,11 +222,12 @@ export function TopClips({ clips, allHref, className = "" }: { clips: Submission
 }
 
 /** Campaigns as quiet rows: views against the goal, spend against the budget, CPM. */
-export function CampaignRows({ campaigns, symbol, clientId, className = "" }: { campaigns: CampaignRollup[]; symbol: string; clientId: string; className?: string }) {
+/** base: where this client's pages live (the admin workspace or the client portal). */
+export function CampaignRows({ campaigns, symbol, base, className = "" }: { campaigns: CampaignRollup[]; symbol: string; base: string; className?: string }) {
   const live = campaigns.filter((c) => c.is_active).length;
   return (
     <section className={`${TILE} min-w-0 p-6 sm:p-7 ${className}`}>
-      <TileHead title="Campaigns" aside={<TileLink href={`/app/admin/client/${clientId}/campaigns`}>All campaigns</TileLink>} />
+      <TileHead title="Campaigns" aside={<TileLink href={`${base}/campaigns`}>All campaigns</TileLink>} />
       <p className="mt-1 text-[13px] text-muted">
         {campaigns.length} in total, {live} live. All time.
       </p>
@@ -240,7 +241,7 @@ export function CampaignRows({ campaigns, symbol, clientId, className = "" }: { 
             return (
               <li key={c.campaign_id} className="border-t border-white/[0.05] first:border-t-0">
                 <Link
-                  href={`/app/admin/client/${clientId}/campaigns/${c.campaign_id}`}
+                  href={`${base}/campaigns/${c.campaign_id}`}
                   className="-mx-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-2xl px-3 py-3.5 transition-colors hover:bg-white/[0.03] md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.6fr)]"
                 >
                   <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white/[0.06]">

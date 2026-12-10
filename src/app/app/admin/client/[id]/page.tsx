@@ -80,7 +80,7 @@ export default async function ClientPage({ params, searchParams }: PageProps<"/a
         <PlatformSplit className="col-span-2" rows={daily} />
         <TopClips className="col-span-2 lg:col-span-4" clips={top.items} allHref={`${base}/submissions?status=approved`} />
 
-        <CampaignRows className="col-span-2 lg:col-span-4" campaigns={campaigns} symbol={sym} clientId={id} />
+        <CampaignRows className="col-span-2 lg:col-span-4" campaigns={campaigns} symbol={sym} base={base} />
       </div>
     </div>
   );
