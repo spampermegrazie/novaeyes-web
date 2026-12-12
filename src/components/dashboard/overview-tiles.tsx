@@ -37,7 +37,23 @@ function TileLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /** One number. With href the whole tile is a link. size lg is for a page's headline figures. */
-export function Metric({ label, value, sub, href, title, size = "md" }: { label: string; value: string; sub?: ReactNode; href?: string; title?: string; size?: "md" | "lg" }) {
+export function Metric({
+  label,
+  value,
+  sub,
+  href,
+  title,
+  size = "md",
+  className = "",
+}: {
+  label: string;
+  value: string;
+  sub?: ReactNode;
+  href?: string;
+  title?: string;
+  size?: "md" | "lg";
+  className?: string;
+}) {
   const big = size === "lg";
   const body = (
     <>
@@ -51,7 +67,7 @@ export function Metric({ label, value, sub, href, title, size = "md" }: { label:
       {sub && <p className="mt-2 text-[13px] leading-snug text-muted">{sub}</p>}
     </>
   );
-  const cls = `${TILE} flex ${big ? "min-h-44 p-6 sm:p-7" : "min-h-40 p-5 sm:p-6"} min-w-0 flex-col`;
+  const cls = `${TILE} flex ${big ? "min-h-44 p-6 sm:p-7" : "min-h-40 p-5 sm:p-6"} min-w-0 flex-col ${className}`;
   return href ? (
     <Link href={href} className={`${cls} transition-colors hover:bg-white/[0.055]`}>
       {body}
@@ -235,7 +251,22 @@ function RowLink({ href, className, children }: { href?: string; className: stri
 }
 
 /** Without base (a shared view) the rows link nowhere; with money off they leave out spend and CPM. */
-export function CampaignRows({ campaigns, symbol, base, money: showMoney = true, className = "" }: { campaigns: CampaignRollup[]; symbol: string; base?: string; money?: boolean; className?: string }) {
+export function CampaignRows({
+  campaigns,
+  symbol,
+  base,
+  money: showMoney = true,
+  goals = true,
+  className = "",
+}: {
+  campaigns: CampaignRollup[];
+  symbol: string;
+  base?: string;
+  money?: boolean;
+  /** Off (a shared view without goals): views only, no goal or progress bar. */
+  goals?: boolean;
+  className?: string;
+}) {
   const live = campaigns.filter((c) => c.is_active).length;
   const grid = showMoney ? "md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.6fr)]" : "md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.6fr)]";
   return (
@@ -282,11 +313,13 @@ export function CampaignRows({ campaigns, symbol, base, money: showMoney = true,
                       <span className="font-display font-semibold tabular-nums" title={full(c.views)}>
                         <Odometer value={compact(c.views)} /> <span className="font-sans font-normal text-muted">views</span>
                       </span>
-                      <span className="text-muted tabular-nums">{goal !== null ? <Odometer value={`${goal}% of ${compact(c.goal_views)}`} /> : "No goal"}</span>
+                      {goals && <span className="text-muted tabular-nums">{goal !== null ? <Odometer value={`${goal}% of ${compact(c.goal_views)}`} /> : "No goal"}</span>}
                     </span>
-                    <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
-                      <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(goal ?? 0, 100)}%` }} />
-                    </span>
+                    {goals && (
+                      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                        <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(goal ?? 0, 100)}%` }} />
+                      </span>
+                    )}
                   </span>
                   {showMoney && (
                   <span className="col-span-2 flex gap-8 md:contents">

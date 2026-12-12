@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { backend, BackendError } from "@/lib/dashboard/backend";
 import { requireClient } from "@/lib/portal/session";
 import { siteOrigin, type ShareLink } from "@/lib/dashboard/share";
+import { settingsFromForm } from "@/lib/dashboard/share-form";
 
 // Writes from the client portal. Every call goes with the client's own session; the api only lets it
 // touch that client's team, forms and feedback.
@@ -105,11 +106,9 @@ export async function sendFeedback(score: number, comment: string | null, referr
 export async function createShareLink(_prev: PortalState, form: FormData): Promise<PortalState> {
   const { token } = await requireClient();
   try {
-    const r = await backend<ShareLink>("api/share-links", {
-      token,
-      method: "POST",
-      body: { label: str(form, "label") || undefined, days: Number(str(form, "days")) || 30, show_money: form.get("show_money") === "on" },
-    });
+    const f = settingsFromForm(form);
+    if (f.error) return { error: f.error };
+    const r = await backend<ShareLink>("api/share-links", { token, method: "POST", body: { label: f.label, days: f.days ?? 30, settings: f.settings } });
     refresh();
     return { ok: true, message: "Link ready. Anyone with it sees your dashboard, read only, without signing in:", secret: `${await siteOrigin()}/app/share/${r.token}` };
   } catch (e) {
@@ -123,6 +122,19 @@ export async function revokeShareLink(id: string): Promise<PortalState> {
     await backend(`api/share-links/${id}`, { token, method: "DELETE" });
     refresh();
     return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function updateShareLink(id: string, _prev: PortalState, form: FormData): Promise<PortalState> {
+  const { token } = await requireClient();
+  const f = settingsFromForm(form);
+  if (f.error) return { error: f.error };
+  try {
+    await backend(`api/share-links/${id}`, { token, method: "PATCH", body: { label: f.label, settings: f.settings, ...(f.days ? { days: f.days } : {}) } });
+    refresh();
+    return { ok: true, message: "Saved. The link shows the new choices from now on." };
   } catch (e) {
     return fail(e);
   }

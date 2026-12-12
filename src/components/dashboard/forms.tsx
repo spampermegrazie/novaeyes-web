@@ -66,11 +66,14 @@ export function Modal({
   trigger,
   triggerClass = BTN,
   title,
+  wide = false,
   children,
 }: {
   trigger: ReactNode;
   triggerClass?: string;
   title: string;
+  /** A wider sheet, for long forms. */
+  wide?: boolean;
   children: (close: () => void) => ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -90,7 +93,7 @@ export function Modal({
         ref={ref}
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === ref.current && setOpen(false)}
-        className="m-auto w-[min(34rem,calc(100vw-2rem))] max-w-none rounded-[1.75rem] bg-[#17171e] p-0 text-fg ring-1 ring-white/[0.08] shadow-[0_30px_80px_rgb(0_0_0/0.6)] backdrop:bg-black/60 backdrop:backdrop-blur-md"
+        className={`m-auto ${wide ? "w-[min(46rem,calc(100vw-2rem))]" : "w-[min(34rem,calc(100vw-2rem))]"} max-w-none rounded-[1.75rem] bg-[#17171e] p-0 text-fg ring-1 ring-white/[0.08] shadow-[0_30px_80px_rgb(0_0_0/0.6)] backdrop:bg-black/60 backdrop:backdrop-blur-md`}
       >
         {open && (
           <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-8">

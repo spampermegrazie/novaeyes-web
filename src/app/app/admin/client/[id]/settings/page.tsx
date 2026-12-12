@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { cancelOnboarding, createShareLink, requestOnboarding, revokeShareLink } from "../actions";
+import { cancelOnboarding, createShareLink, requestOnboarding, revokeShareLink, updateShareLink } from "../actions";
 import { ShareLinks } from "@/components/dashboard/share-links";
 import { requestTime } from "@/lib/dashboard/range";
 import { listShareLinks, siteOrigin } from "@/lib/dashboard/share";
@@ -46,7 +46,17 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
           Share links
         </h2>
         <div className="mt-6">
-          <ShareLinks links={links} origin={origin} now={requestTime()} create={createShareLink.bind(null, id)} revoke={revokeShareLink} subject={`${client.name}’s dashboard`} />
+          <ShareLinks
+            links={links}
+            campaigns={campaigns.map((c) => ({ id: c.campaign_id, name: c.name, is_active: c.is_active }))}
+            origin={origin}
+            now={requestTime()}
+            create={createShareLink.bind(null, id)}
+            update={updateShareLink}
+            revoke={revokeShareLink}
+            subject={`${client.name}’s dashboard`}
+            defaultTitle={client.name}
+          />
         </div>
       </section>
 

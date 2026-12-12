@@ -55,7 +55,7 @@ export type DailyRow = {
 
 const num = (v: unknown) => (typeof v === "number" ? v : Number(v ?? 0)) || 0;
 
-function normalizeRollup(r: CampaignRollup): CampaignRollup {
+export function normalizeRollup(r: CampaignRollup): CampaignRollup {
   return {
     ...r,
     budget: num(r.budget),

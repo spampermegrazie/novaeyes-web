@@ -5,6 +5,7 @@ import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
 import { forgetSettings } from "@/lib/dashboard/data";
 import { requireAdmin } from "@/lib/dashboard/session";
 import { siteOrigin, type ShareLink } from "@/lib/dashboard/share";
+import { settingsFromForm } from "@/lib/dashboard/share-form";
 
 // Every write in a client's workspace. Each one re-checks the session; the api function then checks
 // that this admin may touch this client. After a change the page re-renders with fresh numbers.
@@ -318,11 +319,9 @@ export async function deleteFormat(formatId: string): Promise<ActionState> {
 export async function createShareLink(clientId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
   const { token } = await requireAdmin();
   try {
-    const r = await backend<ShareLink>("api/share-links", {
-      token,
-      method: "POST",
-      body: { client_id: clientId, label: str(form, "label") || undefined, days: Number(str(form, "days")) || 30, show_money: form.get("show_money") === "on" },
-    });
+    const f = settingsFromForm(form);
+    if (f.error) return { error: f.error };
+    const r = await backend<ShareLink>("api/share-links", { token, method: "POST", body: { client_id: clientId, label: f.label, days: f.days ?? 30, settings: f.settings } });
     refresh();
     return { ok: true, message: "Link ready. Anyone with it sees this client's dashboard, read only, without signing in:", secret: `${await siteOrigin()}/app/share/${r.token}` };
   } catch (e) {
@@ -336,6 +335,19 @@ export async function revokeShareLink(id: string): Promise<ActionState> {
     await backend(`api/share-links/${id}`, { token, method: "DELETE" });
     refresh();
     return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function updateShareLink(id: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { token } = await requireAdmin();
+  const f = settingsFromForm(form);
+  if (f.error) return { error: f.error };
+  try {
+    await backend(`api/share-links/${id}`, { token, method: "PATCH", body: { label: f.label, settings: f.settings, ...(f.days ? { days: f.days } : {}) } });
+    refresh();
+    return { ok: true, message: "Saved. The link shows the new choices from now on." };
   } catch (e) {
     return fail(e);
   }
