@@ -9,6 +9,7 @@ import { listSubmissions, PAGE_SIZE, type SubmissionFilters } from "@/lib/dashbo
 import { getClient, getCurrencySymbols, getRollup } from "@/lib/dashboard/data";
 import { compact, full, money } from "@/lib/dashboard/format";
 import { getAccess } from "@/lib/dashboard/session";
+import { Odometer } from "@/components/ui/odometer";
 
 
 const STATUSES = [
@@ -112,7 +113,7 @@ export async function ClipsView({ clientId, sp, base, portal = false }: { client
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.05] py-3">
         <p className="text-sm text-muted">
-          <span className="font-display font-semibold text-fg">{full(data.total)}</span> {portal ? (data.total === 1 ? "clip" : "clips") : "submissions"}
+          <Odometer value={full(data.total)} className="font-display font-semibold text-fg" /> {portal ? (data.total === 1 ? "clip" : "clips") : "submissions"}
           {!portal && unavailable > 0 && (
             <span>
               {" "}
@@ -161,7 +162,7 @@ export async function ClipsView({ clientId, sp, base, portal = false }: { client
                   {statusLabel(s.status)}
                 </span>
                 <span className="hidden truncate text-xs text-muted sm:block">{s.campaign_name}</span>
-                <span className="font-display font-semibold tabular-nums sm:text-right">{compact(s.views)}</span>
+                <span className="font-display font-semibold tabular-nums sm:text-right"><Odometer value={compact(s.views)} /></span>
                 <span className="hidden text-right text-xs text-muted tabular-nums sm:block">
                   {portal ? new Date(s.posted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : s.paid > 0 ? money(s.paid, sym) : "No payout"}
                 </span>

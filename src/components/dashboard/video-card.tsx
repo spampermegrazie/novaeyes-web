@@ -6,6 +6,7 @@ import { compact, money } from "@/lib/dashboard/format";
 import { siInstagram, siTiktok, siYoutubeshorts } from "simple-icons";
 import { ActionButton } from "./forms";
 import { StatusDot, statusLabel } from "./status";
+import { Odometer } from "@/components/ui/odometer";
 
 const PLATFORM: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
 const LOGO: Record<string, string> = { tiktok: siTiktok.path, instagram: siInstagram.path, youtube: siYoutubeshorts.path };
@@ -53,7 +54,7 @@ export function VideoCard({ s, symbol, canFetch = true, portal = false }: { s: S
       </div>
       <div className="space-y-2 p-3.5">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="font-display text-lg font-bold tabular-nums">{compact(s.views)}</span>
+          <Odometer value={compact(s.views)} className="font-display text-lg font-bold" />
           <a href={s.link} target="_blank" rel="noreferrer" className="text-[11px] text-muted transition-colors hover:text-accent">
             {PLATFORM[s.platform] ?? s.platform} ↗
           </a>
@@ -61,7 +62,7 @@ export function VideoCard({ s, symbol, canFetch = true, portal = false }: { s: S
         <p className="flex items-center gap-1.5 text-[11px] text-muted">
           <StatusDot status={s.status} />
           {statusLabel(s.status)}
-          {!portal && s.paid > 0 && <span className="ml-auto tabular-nums">{money(s.paid, symbol)}</span>}
+          {!portal && s.paid > 0 && <Odometer value={money(s.paid, symbol)} className="ml-auto" />}
         </p>
         <p className="truncate text-[11px] text-muted/80" title={s.campaign_name}>
           {s.campaign_name} · {new Date(s.posted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { ago, compact, cpmLabel, money, full } from "@/lib/dashboard/format";
 import { TILE } from "./styles";
+import { Odometer } from "@/components/ui/odometer";
 
 export type ClientRow = {
   id: string;
@@ -100,7 +101,7 @@ function Cell({ label, value, title, muted = false, desktopOnly = false }: { lab
   return (
     <span className={`min-w-0 lg:text-right ${desktopOnly ? "hidden lg:block" : ""}`} title={title}>
       <span className="block text-[12px] text-muted lg:hidden">{label}</span>
-      <span className={`mt-0.5 block truncate tabular-nums lg:mt-0 ${muted ? "text-[14px] text-muted" : "font-display text-[15px] font-semibold"}`}>{value}</span>
+      <span className={`mt-0.5 block truncate tabular-nums lg:mt-0 ${muted ? "text-[14px] text-muted" : "font-display text-[15px] font-semibold"}`}>{muted ? value : <Odometer value={value} />}</span>
     </span>
   );
 }

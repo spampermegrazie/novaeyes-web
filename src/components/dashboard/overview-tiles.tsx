@@ -8,6 +8,7 @@ import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
 import { cpm as cpmOf } from "@/lib/dashboard/cpm";
 import type { RangeId } from "@/lib/dashboard/range";
 import { TILE } from "./styles";
+import { Odometer } from "@/components/ui/odometer";
 
 // The smaller tiles of the client overview. Server-rendered; the views tile is in views-hero.tsx.
 
@@ -45,7 +46,7 @@ export function Metric({ label, value, sub, href, title, size = "md" }: { label:
         className={`mt-auto pt-6 font-display leading-none font-bold tabular-nums ${big ? "text-[2.5rem] tracking-[-0.045em] sm:text-[3.25rem]" : "text-[1.75rem] tracking-[-0.035em] sm:text-[2.125rem]"}`}
         title={title}
       >
-        {value}
+        <Odometer value={value} />
       </p>
       {sub && <p className="mt-2 text-[13px] leading-snug text-muted">{sub}</p>}
     </>
@@ -102,7 +103,7 @@ export function DailyViews({ rows, range, now, className = "" }: { rows: DailyRo
 
   return (
     <section className={`${TILE} min-w-0 p-6 sm:p-7 ${className}`}>
-      <TileHead title={`Views per ${by}`} aside={total > 0 ? `Best ${compact(max)}` : undefined} />
+      <TileHead title={`Views per ${by}`} aside={total > 0 ? <>Best <Odometer value={compact(max)} /></> : undefined} />
       {total === 0 ? (
         <p className="flex h-32 items-center text-[14px] text-muted">Nothing posted in this range.</p>
       ) : (
@@ -154,8 +155,8 @@ export function PlatformSplit({ rows, className = "" }: { rows: DailyRow[]; clas
                   <span className="flex items-baseline justify-between gap-3 text-[14px]">
                     <span>{p.label}</span>
                     <span className="tabular-nums">
-                      <span className="font-display font-semibold">{compact(p.views)}</span>
-                      <span className="ml-2 text-[13px] text-muted">{share}%</span>
+                      <Odometer value={compact(p.views)} className="font-display font-semibold" />
+                      <Odometer value={`${share}%`} className="ml-2 text-[13px] text-muted" />
                     </span>
                   </span>
                   <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
@@ -205,7 +206,7 @@ export function TopClips({ clips, allHref, className = "" }: { clips: Submission
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
                 <span className="absolute top-2.5 left-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 font-display text-[11px] font-bold backdrop-blur-md">{i + 1}</span>
                 <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-                  <span className="font-display text-[15px] leading-none font-bold tabular-nums sm:text-[1.125rem]">{compact(s.views)}</span>
+                  <Odometer value={compact(s.views)} className="font-display text-[15px] leading-none font-bold sm:text-[1.125rem]" />
                   {PLATFORM_ICON[s.platform] && (
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 opacity-80" aria-label={s.platform}>
                       <path d={PLATFORM_ICON[s.platform]} fill="currentColor" />
@@ -267,9 +268,9 @@ export function CampaignRows({ campaigns, symbol, base, className = "" }: { camp
                   <span className="col-span-2 min-w-0 md:col-span-1">
                     <span className="flex items-baseline justify-between gap-3 text-[13px]">
                       <span className="font-display font-semibold tabular-nums" title={full(c.views)}>
-                        {compact(c.views)} <span className="font-sans font-normal text-muted">views</span>
+                        <Odometer value={compact(c.views)} /> <span className="font-sans font-normal text-muted">views</span>
                       </span>
-                      <span className="text-muted tabular-nums">{goal !== null ? `${goal}% of ${compact(c.goal_views)}` : "No goal"}</span>
+                      <span className="text-muted tabular-nums">{goal !== null ? <Odometer value={`${goal}% of ${compact(c.goal_views)}`} /> : "No goal"}</span>
                     </span>
                     <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
                       <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(goal ?? 0, 100)}%` }} />
@@ -278,13 +279,13 @@ export function CampaignRows({ campaigns, symbol, base, className = "" }: { camp
                   <span className="col-span-2 flex gap-8 md:contents">
                     <span className="text-[13px] md:text-right">
                       <span className="block text-muted md:hidden">Spend</span>
-                      <span className="font-display font-semibold tabular-nums">{money(c.spend, symbol)}</span>
-                      {c.budget > 0 && <span className="block text-muted tabular-nums">of {money(c.budget, symbol)}</span>}
+                      <Odometer value={money(c.spend, symbol)} className="font-display font-semibold" />
+                      {c.budget > 0 && <span className="block text-muted tabular-nums">of <Odometer value={money(c.budget, symbol)} /></span>}
                     </span>
                     <span className="text-[13px] md:text-right">
                       <span className="block text-muted md:hidden">CPM</span>
-                      <span className="font-display font-semibold tabular-nums">{cpmLabel(cpm, symbol)}</span>
-                      {c.target_cpm > 0 && <span className="block text-muted tabular-nums">target {cpmLabel(c.target_cpm, symbol)}</span>}
+                      <Odometer value={cpmLabel(cpm, symbol)} className="font-display font-semibold" />
+                      {c.target_cpm > 0 && <span className="block text-muted tabular-nums">target <Odometer value={cpmLabel(c.target_cpm, symbol)} /></span>}
                     </span>
                   </span>
                 </Link>

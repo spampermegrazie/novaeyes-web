@@ -4,6 +4,7 @@ import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand";
 import { TILE } from "./styles";
 import { Meter, Pill } from "./ui";
+import { Odometer } from "@/components/ui/odometer";
 
 // One campaign, all-time: views against the goal, spend against the budget, CPM against the target.
 // CPM stays on approved views: that is what the spend pays for.
@@ -51,7 +52,7 @@ export function CampaignCard({ c, symbol }: { c: CampaignRollup; symbol: string 
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 text-[13px]">
           <span className="text-muted">
-            CPM <span className="font-display text-[15px] font-semibold text-fg tabular-nums">{cpmLabel(cpm, symbol)}</span>
+            CPM <Odometer value={cpmLabel(cpm, symbol)} className="font-display text-[15px] font-semibold text-fg" />
             {c.target_cpm > 0 && <span>, target {cpmLabel(c.target_cpm, symbol)}</span>}
           </span>
           {efficient !== null && <Pill on={efficient}>{efficient ? "On target" : "Above target"}</Pill>}
@@ -73,7 +74,7 @@ function Line({ label, value, note }: { label: string; value: string; note: stri
     <div className="flex items-baseline justify-between gap-3 text-[13px]">
       <span className="text-muted">{label}</span>
       <span>
-        <span className="font-display font-semibold tabular-nums">{value}</span>
+        <Odometer value={value} className="font-display font-semibold" />
         <span className="ml-2 text-muted">{note}</span>
       </span>
     </div>

@@ -9,6 +9,10 @@ import { siInstagram, siTiktok, siYoutubeshorts } from "simple-icons";
 import { getAnalytics, type AnalyticsFilters } from "@/lib/dashboard/client-data";
 import { cpm, getCurrencySymbols, getRollup, parseRange, rangeStart } from "@/lib/dashboard/data";
 import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
+import { Odometer } from "@/components/ui/odometer";
+import { TrendChart } from "@/components/dashboard/trend-chart";
+import { analyticsCharts } from "@/lib/dashboard/charts";
+import { requestTime } from "@/lib/dashboard/range";
 
 
 const PLATFORM: Record<string, string> = { tiktok: "TikTok", instagram: "Instagram", youtube: "YouTube" };
@@ -58,7 +62,8 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
   const clips = status ? sum("submissions") : sum("clips");
   const spend = sum("spend");
   const cpmValue = status && status !== "approved" ? null : cpm(spend, approvedViews);
-  const maxDay = Math.max(1, ...a.daily.map((d) => Number(d.submissions)));
+  const from = rangeStart(range);
+  const charts = analyticsCharts(a.daily, from, requestTime(), status);
 
   return (
     <div className="space-y-12">
@@ -114,6 +119,23 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
             />
           </section>
 
+          <section aria-label="Trends" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            {charts.map((c, i) => (
+              <TrendChart
+                key={c.id}
+                title={c.title}
+                format={c.format}
+                symbol={sym}
+                segments={c.segments}
+                points={c.points}
+                headline={c.headline}
+                empty={c.empty}
+                className={i === 0 ? "lg:col-span-2" : ""}
+                tall={i === 0}
+              />
+            ))}
+          </section>
+
           <section aria-labelledby="eng-h">
             <h2 id="eng-h" className="text-[1.375rem] tracking-[-0.02em]">
               By platform
@@ -133,13 +155,13 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
                   {platforms.map((p) => (
                     <tr key={p.platform}>
                       <td className="px-5 py-4 font-display font-semibold">{PLATFORM[p.platform] ?? p.platform}</td>
-                      <td className="px-5 py-4 text-right tabular-nums">{full(Number(status ? p.submissions : p.clips))}</td>
-                      <td className="px-5 py-4 text-right font-display font-semibold tabular-nums">{compact(Number(p.views))}</td>
-                      <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.likes))}</td>
-                      <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.comments))}</td>
-                      <td className="px-5 py-4 text-right text-muted tabular-nums">{compact(Number(p.shares))}</td>
-                      <td className="px-5 py-4 text-right tabular-nums">{p.engagement === null ? "n/a" : `${p.engagement.toFixed(1)}%`}</td>
-                      <td className="px-5 py-4 text-right tabular-nums">{money(Number(p.spend), sym)}</td>
+                      <td className="px-5 py-4 text-right tabular-nums"><Odometer value={full(Number(status ? p.submissions : p.clips))} /></td>
+                      <td className="px-5 py-4 text-right font-display font-semibold tabular-nums"><Odometer value={compact(Number(p.views))} /></td>
+                      <td className="px-5 py-4 text-right text-muted tabular-nums"><Odometer value={compact(Number(p.likes))} /></td>
+                      <td className="px-5 py-4 text-right text-muted tabular-nums"><Odometer value={compact(Number(p.comments))} /></td>
+                      <td className="px-5 py-4 text-right text-muted tabular-nums"><Odometer value={compact(Number(p.shares))} /></td>
+                      <td className="px-5 py-4 text-right tabular-nums">{p.engagement === null ? "n/a" : <Odometer value={`${p.engagement.toFixed(1)}%`} />}</td>
+                      <td className="px-5 py-4 text-right tabular-nums"><Odometer value={money(Number(p.spend), sym)} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -152,53 +174,40 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
             </p>
           </section>
 
-          <section aria-labelledby="status-h" className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div className="rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-6 sm:p-7">
-              <h2 id="status-h" className="font-display text-[12px] font-semibold text-muted">
+          <section aria-labelledby="status-h" className="rounded-[1.75rem] bg-white/[0.035] p-6 ring-1 ring-white/[0.05] ring-inset glow-tile sm:p-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="status-h" className="font-display text-[15px] font-semibold tracking-[-0.01em]">
                 Review status
               </h2>
-              <div className="mt-6 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
-                {a.statuses.map((s) => (
-                  <div key={s.status} className={STATUS_CLS[s.status] ?? "bg-muted"} style={{ width: `${(Number(s.count) / totalSubs) * 100}%` }} />
-                ))}
-              </div>
-              <ul className="mt-6 space-y-3 text-sm">
-                {a.statuses.map((s) => (
-                  <li key={s.status} className="flex items-baseline justify-between gap-3">
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden className={`h-2 w-2 rounded-full ${STATUS_CLS[s.status] ?? "bg-muted"}`} />
-                      {statusLabel(s.status)}
-                    </span>
-                    <span className="tabular-nums">
-                      <span className="font-display font-semibold">{full(Number(s.count))}</span>
-                      <span className="ml-2 text-xs text-muted">{compact(Number(s.views))} views</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-[13px] text-muted">
+                <Odometer value={full(totalSubs)} /> clips submitted
+              </p>
             </div>
-            <div className="min-w-0 rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-6 sm:p-7">
-              <p className="font-display text-[12px] font-semibold text-muted">Clips submitted per day</p>
-              <div className="mt-6 flex h-44 items-end gap-[3px]" role="img" aria-label="Clips submitted per day by review status">
-                {a.daily.map((d) => (
-                  <div
-                    key={d.day}
-                    title={`${d.day}: ${d.submissions} submitted, ${d.approved} approved, ${d.pending} pending, ${d.rejected} rejected`}
-                    className="flex h-full min-w-0 flex-1 flex-col-reverse"
-                  >
-                    <div className="flex flex-col-reverse overflow-hidden rounded-t-[3px]" style={{ height: `${(Number(d.submissions) / maxDay) * 100}%` }}>
-                      <div className="bg-accent" style={{ height: `${(Number(d.approved) / Number(d.submissions)) * 100}%` }} />
-                      <div className="bg-amber-300/80" style={{ height: `${(Number(d.pending) / Number(d.submissions)) * 100}%` }} />
-                      <div className="bg-red-400/70" style={{ height: `${(Number(d.rejected) / Number(d.submissions)) * 100}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-3 flex justify-between text-[11px] text-muted tabular-nums">
-                <span>{a.daily[0]?.day}</span>
-                <span>{a.daily[a.daily.length - 1]?.day}</span>
-              </div>
+            <div className="mt-5 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+              {a.statuses.map((s) => (
+                <div
+                  key={s.status}
+                  className={`${STATUS_CLS[s.status] ?? "bg-muted"} transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                  style={{ width: `${(Number(s.count) / totalSubs) * 100}%` }}
+                />
+              ))}
             </div>
+            <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+              {a.statuses.map((s) => (
+                <li key={s.status} className="flex items-baseline justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    <span aria-hidden className={`h-2 w-2 rounded-full ${STATUS_CLS[s.status] ?? "bg-muted"}`} />
+                    {statusLabel(s.status)}
+                  </span>
+                  <span className="tabular-nums">
+                    <Odometer value={full(Number(s.count))} className="font-display font-semibold" />
+                    <span className="ml-2 text-xs text-muted">
+                      <Odometer value={compact(Number(s.views))} /> views
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section aria-labelledby="top-h">
@@ -228,7 +237,7 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
                         {PLATFORM[t.platform] ?? t.platform} · {t.campaign_name} · {compact(Number(t.likes))} likes
                       </span>
                     </span>
-                    <span className="shrink-0 font-display font-semibold tabular-nums">{compact(Number(t.views))}</span>
+                    <Odometer value={compact(Number(t.views))} className="shrink-0 font-display font-semibold" />
                   </li>
                 ))}
               </ol>

@@ -71,7 +71,8 @@ export type Analytics = {
   platforms: { platform: string; submissions: number; clips: number; views: number; verified_views: number; likes: number; comments: number; shares: number; spend: number }[];
   statuses: { status: string; count: number; views: number }[];
   top: { id: string; link: string; platform: string; status: string; views: number; likes: number; comments: number; shares: number; posted_at: string; campaign_name: string; thumbnail_url: string | null; video_url: string | null }[];
-  daily: { day: string; submissions: number; approved: number; rejected: number; pending: number }[];
+  /** One row per day with clips: counts by review status, views (all and approved), spend and engagement. */
+  daily: { day: string; submissions: number; approved: number; rejected: number; pending: number; views?: number; approved_views?: number; spend?: number; engagement?: number }[];
 };
 
 export type AnalyticsStatus = "approved" | "pending" | "rejected";

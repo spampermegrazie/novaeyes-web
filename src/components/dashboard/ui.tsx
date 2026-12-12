@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { TILE } from "./styles";
+import { Odometer } from "@/components/ui/odometer";
 
 // Building blocks for dashboard pages, in the website's type: Manrope for titles, numbers and labels,
 // Inter for text. One surface (the tile), sentence-case labels, the blue accent kept for data.
@@ -56,7 +57,9 @@ export function StatGrid({ stats, cols = "grid-cols-2 lg:grid-cols-4", className
       {stats.map((s) => (
         <div key={s.label} className={`${TILE} min-w-0 p-5 sm:p-6`}>
           <dt className="font-display text-[13px] font-semibold text-muted">{s.label}</dt>
-          <dd className={`mt-2 font-display text-[1.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums sm:text-[2rem] ${s.accent ? "text-fg" : ""}`}>{s.value}</dd>
+          <dd className={`mt-2 font-display text-[1.75rem] leading-none font-bold tracking-[-0.03em] tabular-nums sm:text-[2rem] ${s.accent ? "text-fg" : ""}`}>
+            <Odometer value={s.value} />
+          </dd>
           {s.sub && <dd className="mt-2.5 text-[13px] leading-snug text-muted">{s.sub}</dd>}
         </div>
       ))}
@@ -73,8 +76,12 @@ export function Meter({ label, value, of, pctValue, tone = "accent" }: { label: 
       <div className="flex items-baseline justify-between gap-3 text-[13px]">
         <span className="text-muted">{label}</span>
         <span className="tabular-nums">
-          <span className="font-display font-semibold text-fg">{value}</span>
-          {of && <span className="text-muted"> of {of}</span>}
+          <Odometer value={value} className="font-display font-semibold text-fg" />
+          {of && (
+            <span className="text-muted">
+              {" "}of <Odometer value={of} />
+            </span>
+          )}
         </span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]" role="img" aria-label={pctValue === null ? label : `${label}: ${pctValue}%`}>

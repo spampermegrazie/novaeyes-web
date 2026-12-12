@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { smoothPath } from "@/lib/dashboard/smooth";
+import { Odometer } from "@/components/ui/odometer";
 import { compact, full } from "@/lib/dashboard/format";
 
 // The overview's lead tile, in the spirit of the old market card: a dark card lit from the left by
@@ -21,67 +23,7 @@ const UP = "#7cb3ff";
 const DOWN = "#f87171";
 
 /** Monotone cubic through the points: smooth, never overshoots, so a running total never seems to dip. */
-function smooth(xs: number[], ys: number[]) {
-  const n = xs.length;
-  if (n < 2) return "";
-  const d = xs.slice(1).map((x, i) => (ys[i + 1] - ys[i]) / (x - xs[i]));
-  const m = xs.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2));
-  for (let i = 0; i < n - 1; i++) {
-    if (d[i] === 0) {
-      m[i] = 0;
-      m[i + 1] = 0;
-      continue;
-    }
-    const a = m[i] / d[i];
-    const b = m[i + 1] / d[i];
-    const h = a * a + b * b;
-    if (h > 9) {
-      const t = 3 / Math.sqrt(h);
-      m[i] = t * a * d[i];
-      m[i + 1] = t * b * d[i];
-    }
-  }
-  let path = `M${xs[0]},${ys[0]}`;
-  for (let i = 0; i < n - 1; i++) {
-    const dx = (xs[i + 1] - xs[i]) / 3;
-    path += ` C${xs[i] + dx},${ys[i] + m[i] * dx} ${xs[i + 1] - dx},${ys[i + 1] - m[i + 1] * dx} ${xs[i + 1]},${ys[i + 1]}`;
-  }
-  return path;
-}
-
-/** Digits on little reels: they roll up from zero when the card opens and roll to each new value. */
-function Rolling({ text }: { text: string }) {
-  const chars = text.split("");
-  return (
-    <span aria-hidden className="inline-flex">
-      {chars.map((ch, i) => {
-        const fromRight = chars.length - i;
-        if (!/\d/.test(ch)) {
-          return (
-            <span key={`c${fromRight}${ch}`} className="inline-block">
-              {ch}
-            </span>
-          );
-        }
-        return (
-          <span key={`d${fromRight}`} className="relative inline-block h-[1em] overflow-hidden">
-            <span className="invisible">0</span>
-            <span
-              className="vh-reel absolute top-0 left-0 flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translateY(${-Number(ch)}em)`, animationDelay: `${0.2 + fromRight * 0.06}s` }}
-            >
-              {"0123456789".split("").map((n) => (
-                <span key={n} className="block h-[1em]">
-                  {n}
-                </span>
-              ))}
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
-}
+const smooth = (xs: number[], ys: number[]) => (xs.length < 2 ? "" : smoothPath(xs, ys));
 
 /** Change of point i against the one before, in percent. null when there is nothing to compare. */
 function change(points: Point[], i: number) {
@@ -195,10 +137,7 @@ export function ViewsHero({
           <p className="text-[13px] text-fg/55 tabular-nums">{at === null ? rangeLabel : shown.label}</p>
         </div>
         <p className="mt-3 font-display text-[3.5rem] leading-none font-semibold tracking-[-0.045em] tabular-nums sm:text-[4.25rem]" title={full(at === null ? total : shown.value)}>
-          <Rolling text={figure} />
-          <span className="sr-only" aria-live="polite">
-            {figure} views
-          </span>
+          <Odometer value={figure} />
         </p>
         {note && <p className="mt-3 max-w-sm text-[14px] leading-snug text-fg/60">{note}</p>}
 
@@ -212,7 +151,7 @@ export function ViewsHero({
                 <li key={p.label} className="flex items-center gap-1.5">
                   <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${p.cls}`} />
                   <span className="text-fg/55">{p.label}</span>
-                  <span className="font-display font-semibold tabular-nums">{compact(p.value)}</span>
+                  <Odometer value={compact(p.value)} className="font-display font-semibold" />
                 </li>
               ))}
             </ul>
@@ -283,7 +222,7 @@ export function ViewsHero({
                 transform: my < 32 ? "translate(calc(-100% - 16px), -50%)" : "translate(-50%, calc(-100% - 16px))",
               }}
             >
-              {pctText(delta)}
+              <Odometer value={pctText(delta)} intro={false} fast />
             </span>
           )}
         </div>
