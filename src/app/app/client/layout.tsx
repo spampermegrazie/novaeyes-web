@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { AccountMenu } from "@/components/dashboard/account-menu";
-import { AnalyticsIcon, CampaignIcon, ClientsIcon, ClipsIcon, DocumentIcon, FormIcon, HomeIcon, KeyIcon, ReportIcon } from "@/components/dashboard/icons";
+import { AnalyticsIcon, CampaignIcon, ClientsIcon, ClipsIcon, DocumentIcon, FormIcon, HomeIcon, KeyIcon, ReportIcon, ShareIcon } from "@/components/dashboard/icons";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
 import { PendingVeil } from "@/components/dashboard/soft-nav";
 import { CheckIn } from "@/components/portal/checkin";
@@ -24,6 +24,7 @@ const MORE: NavItem[] = [
   { href: "/app/client/documents", label: "Documents", icon: <DocumentIcon /> },
   { href: "/app/client/reports", label: "Reports", icon: <ReportIcon /> },
   { href: "/app/client/team", label: "Team", icon: <ClientsIcon /> },
+  { href: "/app/client/share", label: "Share", icon: <ShareIcon /> },
 ];
 const ONBOARDING: NavItem = { href: "/app/client/onboarding", label: "Onboarding", icon: <FormIcon /> };
 const ACCOUNT = { href: "/app/client/account", label: "Account", icon: <KeyIcon /> };

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { targetOf } from "@/lib/dashboard/cpm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { TILE } from "@/components/dashboard/styles";
-import { Empty, StatGrid } from "@/components/dashboard/ui";
+import { Empty, StatGrid, TargetNote } from "@/components/dashboard/ui";
 import { VideoCard } from "@/components/dashboard/video-card";
 import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
 import { cpm } from "@/lib/dashboard/cpm";
@@ -48,7 +49,7 @@ export default async function PortalCampaign({ params }: PageProps<"/app/client/
             { label: "Views", value: compact(c.views), sub: c.goal_views > 0 ? `${pct(c.views, c.goal_views)}% of the ${compact(c.goal_views)} goal` : `${compact(c.verified_views)} approved`, accent: true },
             { label: "Clips", value: full(c.clips), sub: c.manual ? undefined : `Approved, of ${full(c.submissions)} submitted` },
             { label: "Spend", value: money(c.spend, sym), sub: c.budget > 0 ? `of ${money(c.budget, sym)} budget` : undefined },
-            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: "Per 1,000 approved views" },
+            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: <TargetNote cpm={cpm(c.spend, c.verified_views)} target={targetOf(c)} symbol={sym} /> },
           ]}
         />
       </div>

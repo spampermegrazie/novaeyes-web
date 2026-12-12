@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
 import { forgetSettings } from "@/lib/dashboard/data";
 import { requireAdmin } from "@/lib/dashboard/session";
+import { siteOrigin, type ShareLink } from "@/lib/dashboard/share";
 
 // Every write in a client's workspace. Each one re-checks the session; the api function then checks
 // that this admin may touch this client. After a change the page re-renders with fresh numbers.
@@ -305,6 +306,34 @@ export async function deleteFormat(formatId: string): Promise<ActionState> {
   const { token } = await requireAdmin();
   try {
     await backend(`api/campaign-formats/${formatId}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// Share links: read-only views of this client's dashboard
+
+export async function createShareLink(clientId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { token } = await requireAdmin();
+  try {
+    const r = await backend<ShareLink>("api/share-links", {
+      token,
+      method: "POST",
+      body: { client_id: clientId, label: str(form, "label") || undefined, days: Number(str(form, "days")) || 30, show_money: form.get("show_money") === "on" },
+    });
+    refresh();
+    return { ok: true, message: "Link ready. Anyone with it sees this client's dashboard, read only, without signing in:", secret: `${await siteOrigin()}/app/share/${r.token}` };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function revokeShareLink(id: string): Promise<ActionState> {
+  const { token } = await requireAdmin();
+  try {
+    await backend(`api/share-links/${id}`, { token, method: "DELETE" });
     refresh();
     return { ok: true };
   } catch (e) {

@@ -1,16 +1,16 @@
 import type { CampaignRollup } from "@/lib/dashboard/data";
-import { cpm as cpmOf } from "@/lib/dashboard/cpm";
+import { cpm as cpmOf, targetOf } from "@/lib/dashboard/cpm";
 import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
 import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand";
 import { TILE } from "./styles";
-import { Meter, Pill } from "./ui";
+import { Meter, Pill, TargetNote } from "./ui";
 import { Odometer } from "@/components/ui/odometer";
 
 // One campaign, all-time: views against the goal, spend against the budget, CPM against the target.
 // CPM stays on approved views: that is what the spend pays for.
 export function CampaignCard({ c, symbol }: { c: CampaignRollup; symbol: string }) {
   const cpm = cpmOf(c.spend, c.verified_views);
-  const efficient = cpm !== null && c.target_cpm > 0 ? cpm <= c.target_cpm : null;
+  const target = targetOf(c);
 
   return (
     <article className={`${TILE} flex h-full min-w-0 flex-col overflow-hidden`}>
@@ -50,12 +50,15 @@ export function CampaignCard({ c, symbol }: { c: CampaignRollup; symbol: string 
           {c.goal_clips > 0 && <Meter label="Clips" value={full(c.clips)} of={full(c.goal_clips)} pctValue={pct(c.clips, c.goal_clips)} tone="muted" />}
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 text-[13px]">
+        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-5 text-[13px]">
           <span className="text-muted">
             CPM <Odometer value={cpmLabel(cpm, symbol)} className="font-display text-[15px] font-semibold text-fg" />
-            {c.target_cpm > 0 && <span>, target {cpmLabel(c.target_cpm, symbol)}</span>}
           </span>
-          {efficient !== null && <Pill on={efficient}>{efficient ? "On target" : "Above target"}</Pill>}
+          {target > 0 && (
+            <span className="text-muted">
+              <TargetNote cpm={cpm} target={target} symbol={symbol} />
+            </span>
+          )}
         </div>
         {!c.manual && c.views > c.verified_views && (
           <p className="mt-2 text-[13px] text-muted">

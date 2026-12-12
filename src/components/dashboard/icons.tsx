@@ -138,3 +138,10 @@ export const KeyIcon = () => (
     <path d="m7.7 8.3 5.3-5.3M11 5l1.6 1.6M9.4 6.6 11 8.2" />
   </svg>
 );
+
+export const ShareIcon = () => (
+  <svg {...base}>
+    <path d="M6.6 9.4a3 3 0 0 0 4.2 0l2.2-2.2a3 3 0 0 0-4.2-4.2l-.9.9" />
+    <path d="M9.4 6.6a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l.9-.9" />
+  </svg>
+);

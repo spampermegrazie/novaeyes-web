@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { TILE } from "./styles";
 import { Odometer } from "@/components/ui/odometer";
+import { vsTarget } from "@/lib/dashboard/cpm";
+import { cpmLabel } from "@/lib/dashboard/format";
 
 // Building blocks for dashboard pages, in the website's type: Manrope for titles, numbers and labels,
 // Inter for text. One surface (the tile), sentence-case labels, the blue accent kept for data.
@@ -106,4 +108,38 @@ export function Pill({ children, on = false, overlay = false }: { children: Reac
 
 export function Empty({ children }: { children: ReactNode }) {
   return <p className={`${TILE} px-6 py-12 text-center text-[15px] text-muted`}>{children}</p>;
+}
+
+/**
+ * CPM against its target, for under a CPM figure: how far under or over, in blue when under (good) and
+ * amber when over. Without a target it says what CPM is.
+ */
+export function TargetNote({ cpm, target, symbol }: { cpm: number | null; target: number | null; symbol: string }) {
+  if (!target || target <= 0) return <>Per 1,000 approved views</>;
+  const v = vsTarget(cpm, target);
+  if (!v)
+    return (
+      <>
+        Target <Odometer value={cpmLabel(target, symbol)} />
+      </>
+    );
+  const p = Math.round(Math.abs(v.diff));
+  const tone = v.under ? "text-accent" : "text-amber-300";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-1.5">
+      <span className={`inline-flex items-center gap-1.5 font-semibold ${tone}`}>
+        <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${v.under ? "bg-accent" : "bg-amber-300"}`} />
+        {p === 0 ? (
+          "On target"
+        ) : (
+          <span>
+            <Odometer value={`${p}%`} /> {v.under ? "under" : "over"}
+          </span>
+        )}
+      </span>
+      <span>
+        the <Odometer value={cpmLabel(target, symbol)} /> target
+      </span>
+    </span>
+  );
 }

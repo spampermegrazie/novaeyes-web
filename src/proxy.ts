@@ -11,6 +11,7 @@ const NOT_FOUND_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-
 /** Passes the request on, marking whether it belongs to the client portal (reads then use the client session). */
 function pass(request: NextRequest, portal: boolean) {
   const headers = new Headers(request.headers);
+  headers.delete("x-ne-share");
   if (portal) headers.set("x-ne-portal", "client");
   else headers.delete("x-ne-portal");
   const res = NextResponse.next({ request: { headers } });
@@ -32,6 +33,20 @@ export function proxy(request: NextRequest) {
     return pass(request, true);
   }
 
+  // A shared view: the token in the path is what the page reads with (see lib/dashboard/session.ts).
+  if (path.startsWith("/app/share/")) {
+    const headers = new Headers(request.headers);
+    headers.delete("x-ne-portal");
+    const token = path.split("/")[3] ?? "";
+    if (/^shr_[A-Za-z0-9_-]{20,}$/.test(token)) headers.set("x-ne-share", token);
+    else headers.delete("x-ne-share");
+    const res = NextResponse.next({ request: { headers } });
+    res.headers.set("referrer-policy", "no-referrer");
+    res.headers.set("x-robots-tag", "noindex, nofollow");
+    return res;
+  }
+
+  if (!path.startsWith("/case-studies/")) return NextResponse.next();
   const slug = path.split("/")[2];
   if (slug && !known.has(slug)) {
     // A direct response: a rewrite to the not-found page streams a 200 on first hit.
@@ -44,5 +59,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/case-studies/:slug", "/app/admin", "/app/admin/:path*", "/app/client", "/app/client/:path*"],
+  matcher: ["/case-studies/:slug", "/app/admin", "/app/admin/:path*", "/app/client", "/app/client/:path*", "/app/share/:path*"],
 };

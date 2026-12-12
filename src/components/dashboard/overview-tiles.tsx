@@ -5,7 +5,7 @@ import { MARK_PATH, MARK_VIEWBOX } from "@/components/brand";
 import type { Submission } from "@/lib/dashboard/client-data";
 import type { CampaignRollup, DailyRow } from "@/lib/dashboard/data";
 import { compact, cpmLabel, full, money, pct } from "@/lib/dashboard/format";
-import { cpm as cpmOf } from "@/lib/dashboard/cpm";
+import { cpm as cpmOf, targetOf } from "@/lib/dashboard/cpm";
 import type { RangeId } from "@/lib/dashboard/range";
 import { TILE } from "./styles";
 import { Odometer } from "@/components/ui/odometer";
@@ -175,10 +175,10 @@ export function PlatformSplit({ rows, className = "" }: { rows: DailyRow[]; clas
 const PLATFORM_ICON: Record<string, string> = { tiktok: siTiktok.path, instagram: siInstagram.path, youtube: siYoutubeshorts.path };
 
 /** The best approved clips, as small vertical frames that open the post. */
-export function TopClips({ clips, allHref, className = "" }: { clips: Submission[]; allHref: string; className?: string }) {
+export function TopClips({ clips, allHref, className = "" }: { clips: Submission[]; allHref?: string; className?: string }) {
   return (
     <section className={`${TILE} flex min-w-0 flex-col p-6 sm:p-7 ${className}`}>
-      <TileHead title="Top clips" aside={<TileLink href={allHref}>All clips</TileLink>} />
+      <TileHead title="Top clips" aside={allHref ? <TileLink href={allHref}>All clips</TileLink> : undefined} />
       {clips.length === 0 ? (
         <p className="mt-4 text-[14px] text-muted">No approved clips yet.</p>
       ) : (
@@ -224,11 +224,23 @@ export function TopClips({ clips, allHref, className = "" }: { clips: Submission
 
 /** Campaigns as quiet rows: views against the goal, spend against the budget, CPM. */
 /** base: where this client's pages live (the admin workspace or the client portal). */
-export function CampaignRows({ campaigns, symbol, base, className = "" }: { campaigns: CampaignRollup[]; symbol: string; base: string; className?: string }) {
+function RowLink({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
+  return href ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+}
+
+/** Without base (a shared view) the rows link nowhere; with money off they leave out spend and CPM. */
+export function CampaignRows({ campaigns, symbol, base, money: showMoney = true, className = "" }: { campaigns: CampaignRollup[]; symbol: string; base?: string; money?: boolean; className?: string }) {
   const live = campaigns.filter((c) => c.is_active).length;
+  const grid = showMoney ? "md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.6fr)]" : "md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.6fr)]";
   return (
     <section className={`${TILE} min-w-0 p-6 sm:p-7 ${className}`}>
-      <TileHead title="Campaigns" aside={<TileLink href={`${base}/campaigns`}>All campaigns</TileLink>} />
+      <TileHead title="Campaigns" aside={base ? <TileLink href={`${base}/campaigns`}>All campaigns</TileLink> : undefined} />
       <p className="mt-1 text-[13px] text-muted">
         {campaigns.length} in total, {live} live. All time.
       </p>
@@ -241,9 +253,9 @@ export function CampaignRows({ campaigns, symbol, base, className = "" }: { camp
             const goal = c.goal_views > 0 ? pct(c.views, c.goal_views) : null;
             return (
               <li key={c.campaign_id} className="border-t border-white/[0.05] first:border-t-0">
-                <Link
-                  href={`${base}/campaigns/${c.campaign_id}`}
-                  className="-mx-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-2xl px-3 py-3.5 transition-colors hover:bg-white/[0.03] md:grid-cols-[auto_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.6fr)]"
+                <RowLink
+                  href={base ? `${base}/campaigns/${c.campaign_id}` : undefined}
+                  className={`-mx-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-2xl px-3 py-3.5 transition-colors ${base ? "hover:bg-white/[0.03]" : ""} ${grid}`}
                 >
                   <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white/[0.06]">
                     {c.thumbnail_url ? (
@@ -276,6 +288,7 @@ export function CampaignRows({ campaigns, symbol, base, className = "" }: { camp
                       <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(goal ?? 0, 100)}%` }} />
                     </span>
                   </span>
+                  {showMoney && (
                   <span className="col-span-2 flex gap-8 md:contents">
                     <span className="text-[13px] md:text-right">
                       <span className="block text-muted md:hidden">Spend</span>
@@ -285,10 +298,15 @@ export function CampaignRows({ campaigns, symbol, base, className = "" }: { camp
                     <span className="text-[13px] md:text-right">
                       <span className="block text-muted md:hidden">CPM</span>
                       <Odometer value={cpmLabel(cpm, symbol)} className="font-display font-semibold" />
-                      {c.target_cpm > 0 && <span className="block text-muted tabular-nums">target <Odometer value={cpmLabel(c.target_cpm, symbol)} /></span>}
+                      {targetOf(c) > 0 && (
+                          <span className={`block tabular-nums ${cpm !== null && cpm > targetOf(c) ? "text-amber-300" : "text-muted"}`}>
+                            target <Odometer value={cpmLabel(targetOf(c), symbol)} />
+                          </span>
+                        )}
                     </span>
                   </span>
-                </Link>
+                  )}
+                </RowLink>
               </li>
             );
           })}

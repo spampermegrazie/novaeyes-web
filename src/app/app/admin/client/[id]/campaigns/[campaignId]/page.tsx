@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { targetOf } from "@/lib/dashboard/cpm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { CampaignControls } from "@/components/dashboard/campaign-controls";
 import { FormatControls, NewFormat } from "@/components/dashboard/formats";
-import { Empty, StatGrid } from "@/components/dashboard/ui";
+import { Empty, StatGrid, TargetNote } from "@/components/dashboard/ui";
 import { VideoCard } from "@/components/dashboard/video-card";
 import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
 import { cpm } from "@/lib/dashboard/cpm";
@@ -46,7 +47,7 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
             { label: "Views", value: compact(c.views), sub: c.goal_views > 0 ? `${pct(c.views, c.goal_views)}% of the ${compact(c.goal_views)} goal` : `${compact(c.verified_views)} approved`, accent: true },
             { label: "Clips", value: full(c.clips), sub: c.manual ? undefined : `${full(c.submissions)} submitted` },
             { label: "Spend", value: money(c.spend, sym), sub: c.budget > 0 ? `of ${money(c.budget, sym)} budget` : undefined },
-            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: c.target_cpm > 0 ? `Per 1,000 approved views, target ${cpmLabel(c.target_cpm, sym)}` : "Per 1,000 approved views" },
+            { label: "CPM", value: cpmLabel(cpm(c.spend, c.verified_views), sym), sub: <TargetNote cpm={cpm(c.spend, c.verified_views)} target={targetOf(c)} symbol={sym} /> },
             { label: "Pending review", value: compact(c.pending_views), sub: "Views waiting for approval" },
             { label: "Rejected", value: compact(c.rejected_views), sub: "Views from rejected clips" },
           ]}

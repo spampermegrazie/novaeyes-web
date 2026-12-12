@@ -179,3 +179,19 @@ export async function deleteQuestion(id: string): Promise<ActionState> {
     return fail(e);
   }
 }
+
+// What a client paid for a campaign (margin, Finance). Empty clears it.
+
+export async function saveClientPaid(campaignId: string, value: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    const clean = value.replace(/[^0-9.]/g, "");
+    const amount = clean === "" ? null : Number(clean);
+    if (amount !== null && !Number.isFinite(amount)) return { error: "Enter an amount, like 4900." };
+    await backend(`api/campaigns/${campaignId}`, { token, method: "PATCH", body: { client_paid: amount } });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}

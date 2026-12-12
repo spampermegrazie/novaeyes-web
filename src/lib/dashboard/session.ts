@@ -41,7 +41,18 @@ export async function requireAdmin(): Promise<{ admin: Admin; token: string }> {
 export async function read<T>(path: string, query?: Record<string, string | undefined | null>): Promise<T> {
   // Under /app/client the proxy marks the request as the client portal: read with the client's own
   // session, which the api limits to that client. Everywhere else, the admin session.
-  const portal = (await headers()).get("x-ne-portal") === "client";
+  // A shared view (/app/share/<token>): the proxy passes the link's token, which the api only lets read.
+  const h = await headers();
+  const shared = h.get("x-ne-share");
+  if (shared) {
+    try {
+      return await backend<T>(path, { token: shared, query });
+    } catch (e) {
+      if (e instanceof BackendError && (e.status === 401 || e.status === 404)) redirect("/app/share");
+      throw e;
+    }
+  }
+  const portal = h.get("x-ne-portal") === "client";
   const jar = await cookies();
   const token = jar.get(portal ? "ne_client" : ADMIN_COOKIE)?.value;
   if (!token) redirect("/app/login");

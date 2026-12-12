@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import { Greeting } from "@/components/dashboard/nav";
 import { CampaignRows, DailyViews, Metric, PlatformSplit, TopClips } from "@/components/dashboard/overview-tiles";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
+import { TargetNote } from "@/components/dashboard/ui";
+import { blendedTarget } from "@/lib/dashboard/cpm";
 import { TILE } from "@/components/dashboard/styles";
 import { ViewsHero } from "@/components/dashboard/views-hero";
 import { listOnboarding, listReports, topSubmissions } from "@/lib/dashboard/client-data";
@@ -87,7 +89,7 @@ export default async function PortalHome({ searchParams }: PageProps<"/app/clien
           mix={{ approved: t.verified, review: t.pending, rejected: t.rejected }}
         />
         <Metric label="Spend" value={money(t.spend, sym)} sub={budget > 0 ? `${pct(allSpend, budget)}% of your live budgets used` : RANGE_LABEL[range]} />
-        <Metric label="CPM" value={cpmLabel(cpm(t.spend, t.verified), sym)} sub="Per 1,000 approved views" />
+        <Metric label="CPM" value={cpmLabel(cpm(t.spend, t.verified), sym)} sub={<TargetNote cpm={cpm(t.spend, t.verified)} target={blendedTarget(inRange)} symbol={sym} />} />
         <Metric
           label="Clips"
           value={full(t.clips)}

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { cancelOnboarding, requestOnboarding } from "../actions";
+import { cancelOnboarding, createShareLink, requestOnboarding, revokeShareLink } from "../actions";
+import { ShareLinks } from "@/components/dashboard/share-links";
+import { requestTime } from "@/lib/dashboard/range";
+import { listShareLinks, siteOrigin } from "@/lib/dashboard/share";
 import { deleteClient } from "@/app/app/admin/actions";
 import { ClientSettings } from "@/components/dashboard/client-settings";
 import { ActionButton } from "@/components/dashboard/forms";
@@ -16,7 +19,15 @@ export const instant = false;
 export default async function SettingsPage({ params }: PageProps<"/app/admin/client/[id]/settings">) {
   await connection();
   const { id } = await params;
-  const [client, symbolFor, onboarding, campaigns, access] = await Promise.all([getClient(id), getCurrencySymbols(), listOnboarding(id), getRollup({ clientId: id }), getAccess()]);
+  const [client, symbolFor, onboarding, campaigns, access, links, origin] = await Promise.all([
+    getClient(id),
+    getCurrencySymbols(),
+    listOnboarding(id),
+    getRollup({ clientId: id }),
+    getAccess(),
+    listShareLinks(id),
+    siteOrigin(),
+  ]);
   const nameOf = new Map(campaigns.map((c) => [c.campaign_id, c.name]));
 
   return (
@@ -27,6 +38,15 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
         </h2>
         <div className="mt-6">
           <ClientSettings clientId={id} isActive={client.is_active} fetchVideos={client.fetch_videos !== false} currency={symbolFor(id) === "€" ? "EUR" : "USD"} />
+        </div>
+      </section>
+
+      <section aria-labelledby="share-h">
+        <h2 id="share-h" className="text-[1.375rem] tracking-[-0.02em]">
+          Share links
+        </h2>
+        <div className="mt-6">
+          <ShareLinks links={links} origin={origin} now={requestTime()} create={createShareLink.bind(null, id)} revoke={revokeShareLink} subject={`${client.name}’s dashboard`} />
         </div>
       </section>
 

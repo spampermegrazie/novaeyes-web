@@ -37,6 +37,10 @@ export type CampaignRollup = {
   last_posted_at: string | null;
   /** Totals were entered by hand (no clip-level data), so they only exist for all time. */
   manual: boolean;
+  /** The client's CPM goal, used when the campaign has no target of its own. */
+  goal_cpm: number;
+  /** What the client paid for this campaign. Only master admins ever get it; null when not entered. */
+  client_paid?: number | null;
 };
 
 export type DailyRow = {
@@ -58,6 +62,8 @@ function normalizeRollup(r: CampaignRollup): CampaignRollup {
     goal_views: num(r.goal_views),
     goal_clips: num(r.goal_clips),
     target_cpm: num(r.target_cpm),
+    goal_cpm: num(r.goal_cpm),
+    client_paid: r.client_paid === null || r.client_paid === undefined ? null : num(r.client_paid),
     submissions: num(r.submissions),
     clips: num(r.clips),
     views: num(r.views),
