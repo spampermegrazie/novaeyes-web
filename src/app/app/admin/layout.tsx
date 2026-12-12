@@ -4,14 +4,17 @@ import { AccountMenu } from "@/components/dashboard/account-menu";
 import { PendingVeil } from "@/components/dashboard/soft-nav";
 import { GlowPointer } from "@/components/ui/glow-pointer";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
-import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon } from "@/components/dashboard/icons";
+import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon, CreatorsIcon } from "@/components/dashboard/icons";
 import { requireAdmin } from "@/lib/dashboard/session";
 import { logout } from "../login/actions";
 
 // Every admin page sits behind the login, so this segment renders per request.
 export const instant = false;
 
-const NAV: NavItem[] = [{ href: "/app/admin", label: "Clients", icon: <ClientsIcon />, prefixes: ["/app/admin/client"] }];
+const NAV: NavItem[] = [
+  { href: "/app/admin", label: "Clients", icon: <ClientsIcon />, prefixes: ["/app/admin/client"] },
+  { href: "/app/admin/creators", label: "Creators", icon: <CreatorsIcon />, prefixes: ["/app/admin/creators/"] },
+];
 
 // Company-wide areas only the master admin sees (the api refuses them to everyone else too).
 const MASTER_NAV: NavItem[] = [

@@ -145,3 +145,11 @@ export const ShareIcon = () => (
     <path d="M9.4 6.6a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l.9-.9" />
   </svg>
 );
+
+export const CreatorsIcon = () => (
+  <svg {...base}>
+    <rect x="2.5" y="3" width="7" height="10" rx="1.6" />
+    <path d="m5.2 6.3 2.3 1.7-2.3 1.7Z" />
+    <path d="M12 5v6M14 6.5v3" />
+  </svg>
+);

@@ -294,3 +294,50 @@ export function analyticsCharts(rows: Row[], from: string | null, now: number, s
 
   return [views, clips, spend, cpm, engagement];
 }
+
+/** One creator's charts: views and clips (approved and the rest), day by day from their first clip. */
+export function creatorCharts(daily: { day: string; clips: number; approved: number; views: number }[], now: number): ChartSpec[] {
+  const rows = daily.map((d) => ({ day: d.day, submissions: d.clips, approved: d.approved, rejected: 0, pending: d.clips - d.approved, views: d.views }));
+  const { days, week } = chartDays(rows as Row[], null, now);
+  const per = week ? "Average per week" : "Average per day";
+  const count = Math.max(1, days.length);
+  const labels = days.map((d) => label(d.key, week));
+  const vCum = running(days.map((d) => [d.views]));
+  const cDaily = days.map((d) => [d.approved, Math.max(0, d.submissions - d.approved)]);
+  const cCum = running(cDaily);
+  const total = (k: "views" | "submissions") => days.reduce((s, d) => s + d[k], 0);
+  return [
+    {
+      id: "views",
+      title: "Views",
+      format: "compact",
+      segments: [{ label: "Views", color: "#7cb3ff" }],
+      points: days.map((d, i) => ({
+        label: labels[i],
+        daily: [d.views],
+        cumulative: vCum[i],
+        details: { daily: [["Views", d.views], ["Clips posted", d.submissions, "int"]], cumulative: [["Views so far", vCum[i][0]]] },
+      })),
+      headline: { cumulative: { label: "On every clip they posted", value: total("views") }, daily: { label: per, value: total("views") / count } },
+    },
+    {
+      id: "clips",
+      title: "Clips",
+      format: "int",
+      segments: [
+        { label: "Approved", color: "#7cb3ff" },
+        { label: "Pending or rejected", color: "rgba(255,255,255,0.3)" },
+      ],
+      points: days.map((d, i) => ({
+        label: labels[i],
+        daily: cDaily[i],
+        cumulative: cCum[i],
+        details: {
+          daily: [["Approved", d.approved, "int"], ["Pending or rejected", Math.max(0, d.submissions - d.approved), "int"], ["Submitted", d.submissions, "int"]],
+          cumulative: [["Approved so far", cCum[i][0], "int"], ["Pending or rejected", cCum[i][1], "int"]],
+        },
+      })),
+      headline: { cumulative: { label: "Submitted", value: total("submissions") }, daily: { label: per, value: total("submissions") / count } },
+    },
+  ];
+}

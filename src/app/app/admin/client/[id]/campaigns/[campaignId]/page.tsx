@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CreatorTable } from "@/components/dashboard/creator-table";
+import { getCreators } from "@/lib/dashboard/creators";
 import { targetOf } from "@/lib/dashboard/cpm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +25,11 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
   const c = campaigns.find((x) => x.campaign_id === campaignId);
   if (!c) notFound();
 
-  const [top, formats] = await Promise.all([c.manual ? Promise.resolve(null) : topSubmissions(id, campaignId, 5), listFormats(campaignId)]);
+  const [top, formats, clippers] = await Promise.all([
+    c.manual ? Promise.resolve(null) : topSubmissions(id, campaignId, 5),
+    listFormats(campaignId),
+    getCreators({ clientId: id, campaignId }),
+  ]);
   const sym = symbolFor(id);
   const options = campaigns.map((x) => ({ id: x.campaign_id, name: x.name }));
   const sortedFormats = [...formats].sort((a, b) => a.sort_order - b.sort_order);
@@ -79,6 +85,25 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
           )}
         </div>
       </section>
+
+      {clippers.length > 0 && (
+        <section aria-labelledby="clip-h" className="space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <h2 id="clip-h" className="text-[1.375rem] tracking-[-0.02em]">
+                Clippers
+              </h2>
+              <p className="mt-1 text-[14px] text-muted">
+                {clippers.length} creator{clippers.length === 1 ? "" : "s"} on this campaign, most approved views first.
+              </p>
+            </div>
+            <Link href={`/app/admin/client/${id}/creators?campaign=${campaignId}`} className="font-display text-[13px] font-semibold text-accent transition-colors hover:text-fg">
+              All clippers and review times
+            </Link>
+          </div>
+          <CreatorTable rows={clippers} symbol={sym} query={`?client=${id}&campaign=${campaignId}`} limit={10} />
+        </section>
+      )}
 
       <section aria-labelledby="fmt-h">
         <div className="flex flex-wrap items-center justify-between gap-4">

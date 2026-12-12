@@ -8,6 +8,7 @@ const TABS = [
   { slug: "campaigns", label: "Campaigns" },
   { slug: "submissions", label: "Submissions" },
   { slug: "analytics", label: "Analytics" },
+  { slug: "creators", label: "Creators" },
   { slug: "documents", label: "Documents" },
   { slug: "reports", label: "Reports" },
   { slug: "team", label: "Team" },
