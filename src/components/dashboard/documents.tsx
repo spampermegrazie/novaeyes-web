@@ -54,7 +54,7 @@ export function DocumentUpload({ clientId, anonKey }: { clientId: string; anonKe
 export function DocumentActions({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
   return (
-    <span className="flex flex-wrap items-center justify-end gap-2">
+    <span className="flex flex-wrap items-center justify-start gap-2 sm:justify-end">
       <button
         type="button"
         className={BTN}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackLink } from "@/components/dashboard/ui";
 import { notFound } from "next/navigation";
 import { ClientTabs } from "@/components/dashboard/client-tabs";
 import { BTN } from "@/components/dashboard/styles";
@@ -24,12 +24,7 @@ export default async function ClientLayout({ children, params }: LayoutProps<"/a
 
   return (
     <div>
-      <Link href="/app/admin" className="inline-flex items-center gap-1.5 font-display text-[14px] font-semibold text-muted transition-colors hover:text-fg">
-        <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M10 3.5 5.5 8l4.5 4.5" />
-        </svg>
-        Clients
-      </Link>
+      <BackLink href="/app/admin">Clients</BackLink>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="min-w-0">
           <h1 className="text-[2rem] leading-tight tracking-[-0.03em] break-words sm:text-[2.5rem]">{client.name}</h1>

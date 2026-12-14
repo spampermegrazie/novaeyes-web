@@ -20,8 +20,8 @@ export default async function PortalTeam() {
       <PageTitle title="Team" muted={`Everyone at ${session.name} who can sign in here.`} aside={<AddTeammate />} />
       <ul className={`${TILE} divide-y divide-white/[0.05] overflow-hidden`}>
         {team.map((u) => (
-          <li key={u.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
-            <span className="flex min-w-0 items-center gap-4">
+          <li key={u.id} className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+            <span className="flex min-w-0 flex-1 items-center gap-4">
               <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.07] font-display text-[15px] font-bold">
                 {(u.display_name || u.username || "?").trim().charAt(0).toUpperCase()}
               </span>
@@ -34,7 +34,11 @@ export default async function PortalTeam() {
                 <span className="block truncate text-[13px] text-muted">{u.email || u.username}</span>
               </span>
             </span>
-            {u.id !== me && <RemoveTeammate id={u.id} />}
+            {u.id !== me && (
+              <span className="shrink-0">
+                <RemoveTeammate id={u.id} />
+              </span>
+            )}
           </li>
         ))}
         {team.length === 0 && <li className="px-6 py-12 text-center text-[15px] text-muted">Only you so far.</li>}

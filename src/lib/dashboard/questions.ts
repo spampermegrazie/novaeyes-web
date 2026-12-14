@@ -10,4 +10,4 @@ export const QUESTION_TYPES = [
   { id: "date", label: "Date" },
 ];
 
-export const typeLabel = (t: string) => QUESTION_TYPES.find((x) => x.id === t)?.label ?? t;
+export const typeLabel = (t: string) => QUESTION_TYPES.find((x) => x.id === t)?.label ?? t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());

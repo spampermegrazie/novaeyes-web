@@ -186,7 +186,7 @@ export function NewAdmin({ clients }: { clients: Client[] }) {
 
 export function AdminControls({ clients, admin, self }: { clients: Client[]; admin: AdminValues & { id: string }; self: boolean }) {
   return (
-    <span className="flex flex-wrap items-start justify-end gap-2">
+    <span className="flex flex-wrap items-start justify-start gap-2 sm:justify-end">
       <Modal trigger="Edit" triggerClass={BTN} title={`Edit ${admin.name}`}>
         {(close) => <AdminForm clients={clients} values={admin} onDone={close} />}
       </Modal>
@@ -258,7 +258,7 @@ type Q = { id: string; label: string; help: string | null; type: string; options
 export function QuestionControls({ q, prev, next }: { q: Q; prev?: Q; next?: Q }) {
   const strip = ({ id, label, help, type, options, required, is_active }: Q) => ({ id, label, help, type, options, required, is_active });
   return (
-    <span className="flex flex-wrap items-start justify-end gap-2">
+    <span className="flex flex-wrap items-start justify-start gap-2 sm:justify-end">
       {prev && (
         <ActionButton
           action={async () => {

@@ -23,11 +23,11 @@ export default async function TeamPage({ params }: PageProps<"/app/admin/client/
       ) : (
         <ul className="divide-y divide-white/[0.05] overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
           {users.map((u) => (
-            <li key={u.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+            <li key={u.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
               <span className="min-w-0">
                 <span className="block truncate font-display font-semibold">{u.display_name || u.username}</span>
                 <span className="block truncate text-xs text-muted">
-                  {u.email ?? u.username} · added {new Date(u.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                  {u.email ?? u.username}, added {new Date(u.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                   {u.created_by_client ? " by the client" : ""}
                 </span>
                 {u.must_change_password && (

@@ -140,8 +140,38 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
             <h2 id="eng-h" className="text-[1.375rem] tracking-[-0.02em]">
               By platform
             </h2>
-            <div className="mt-6 overflow-x-auto rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile">
-              <table className="w-full min-w-[640px] text-sm">
+            {/* phones: one card per platform, the views up front and the rest in a small grid */}
+            <ul className="mt-6 space-y-3 md:hidden">
+              {platforms.map((p) => (
+                <li key={p.platform} className="rounded-[1.75rem] bg-white/[0.035] p-5 ring-1 ring-white/[0.05] ring-inset glow-tile">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="font-display text-[15px] font-semibold">{PLATFORM[p.platform] ?? p.platform}</span>
+                    <span className="font-display text-[1.375rem] font-bold tracking-[-0.03em] tabular-nums">
+                      <Odometer value={compact(Number(p.views))} />
+                    </span>
+                  </div>
+                  <dl className="mt-4 grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+                    {[
+                      ["Clips", full(Number(status ? p.submissions : p.clips))],
+                      ["Likes", compact(Number(p.likes))],
+                      ["Comments", compact(Number(p.comments))],
+                      ["Shares", compact(Number(p.shares))],
+                      ["Engagement", p.engagement === null ? "n/a" : `${p.engagement.toFixed(1)}%`],
+                      ["Spend", money(Number(p.spend), sym)],
+                    ].map(([k, v]) => (
+                      <div key={k} className="min-w-0">
+                        <dt className="text-[11px] text-muted">{k}</dt>
+                        <dd className="truncate tabular-nums">
+                          <Odometer value={v} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 hidden overflow-hidden rounded-[1.75rem] bg-white/[0.035] ring-1 ring-white/[0.05] ring-inset glow-tile md:block">
+              <table className="w-full text-sm">
                 <thead className="font-display text-[12px] font-semibold text-muted">
                   <tr>
                     {["Platform", "Clips", "Views", "Likes", "Comments", "Shares", "Engagement", "Spend"].map((h, i) => (
@@ -234,7 +264,7 @@ export async function AnalyticsView({ clientId, sp, base }: { clientId: string; 
                         {t.link.replace(/^https?:\/\/(www\.)?/, "")}
                       </a>
                       <span className="block truncate text-xs text-muted">
-                        {PLATFORM[t.platform] ?? t.platform} · {t.campaign_name} · {compact(Number(t.likes))} likes
+                        {PLATFORM[t.platform] ?? t.platform}, {t.campaign_name}, {compact(Number(t.likes))} likes
                       </span>
                     </span>
                     <Odometer value={compact(Number(t.views))} className="shrink-0 font-display font-semibold" />

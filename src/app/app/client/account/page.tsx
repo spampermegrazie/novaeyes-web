@@ -17,9 +17,9 @@ export default async function PortalAccount({ searchParams }: PageProps<"/app/cl
     <div className="space-y-8">
       <PageTitle
         title={first ? "Pick your own password" : "Account"}
-        muted={first ? "You signed in with a temporary password. Choose a username and password only you know." : `Signed in as ${displayName(session)} for ${session.name}.`}
+        muted={first ? "You signed in with a temporary password. Choose a username and password only you know." : session.user ? `Signed in as ${displayName(session)}, ${session.name}.` : `Signed in with the main ${session.name} account.`}
       />
-      <div className={`${TILE} p-6 sm:p-8`}>
+      <div className={`${TILE} max-w-xl p-6 sm:p-8`}>
         <AccountForm username={session.user?.username || session.username || ""} />
       </div>
     </div>

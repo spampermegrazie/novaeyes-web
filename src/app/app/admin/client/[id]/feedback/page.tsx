@@ -39,8 +39,8 @@ export default async function FeedbackPage({ params }: PageProps<"/app/admin/cli
               <span className="min-w-0">
                 <span className="block text-sm">{r.comment || <span className="text-muted">No comment</span>}</span>
                 <span className="mt-1 block text-xs text-muted">
-                  {r.submitted_by_name || r.submitted_by_email || "Client"} · {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                  {r.referral_interest ? " · interested in referring" : ""}
+                  {r.submitted_by_name || r.submitted_by_email || "Client"}, {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                  {r.referral_interest ? ", interested in referring" : ""}
                 </span>
               </span>
             </li>

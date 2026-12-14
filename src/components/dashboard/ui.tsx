@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { TILE } from "./styles";
 import { Odometer } from "@/components/ui/odometer";
@@ -141,5 +142,17 @@ export function TargetNote({ cpm, target, symbol }: { cpm: number | null; target
         the <Odometer value={cpmLabel(target, symbol)} /> target
       </span>
     </span>
+  );
+}
+
+/** Back to the page above: a chevron and the page's name, the same on every page. */
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="inline-flex items-center gap-1.5 font-display text-[14px] font-semibold text-muted transition-colors hover:text-fg">
+      <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 3.5 5.5 8l4.5 4.5" />
+      </svg>
+      {children}
+    </Link>
   );
 }

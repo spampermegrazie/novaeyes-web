@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { TILE } from "@/components/dashboard/styles";
-import { Empty, StatGrid, TargetNote } from "@/components/dashboard/ui";
+import { Empty, StatGrid, TargetNote, BackLink } from "@/components/dashboard/ui";
 import { VideoCard } from "@/components/dashboard/video-card";
 import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
 import { cpm } from "@/lib/dashboard/cpm";
@@ -31,12 +31,7 @@ export default async function PortalCampaign({ params }: PageProps<"/app/client/
   return (
     <div className="space-y-12">
       <div>
-        <Link href="/app/client/campaigns" className="inline-flex items-center gap-1.5 font-display text-[14px] font-semibold text-muted transition-colors hover:text-fg">
-          <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 3.5 5.5 8l4.5 4.5" />
-          </svg>
-          Campaigns
-        </Link>
+        <BackLink href="/app/client/campaigns">Campaigns</BackLink>
         <h1 className="mt-3 text-[2rem] leading-tight tracking-[-0.03em] sm:text-[2.5rem]">{c.name}</h1>
       </div>
 

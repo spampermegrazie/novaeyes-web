@@ -25,8 +25,8 @@ export default async function PortalDocuments() {
       ) : (
         <ul className={`${TILE} divide-y divide-white/[0.05] overflow-hidden`}>
           {docs.map((d) => (
-            <li key={d.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
-              <span className="flex min-w-0 items-center gap-4">
+            <li key={d.id} className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
+              <span className="flex min-w-0 flex-1 items-center gap-4">
                 <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] font-display text-[10px] font-bold text-muted">
                   {kind(d.mime_type, d.name)}
                 </span>
@@ -37,7 +37,9 @@ export default async function PortalDocuments() {
                   </span>
                 </span>
               </span>
-              <OpenDocument id={d.id} />
+              <span className="shrink-0">
+                <OpenDocument id={d.id} />
+              </span>
             </li>
           ))}
         </ul>

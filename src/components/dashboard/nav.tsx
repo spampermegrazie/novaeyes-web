@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { dayPart, type DayPart } from "@/lib/dashboard/day";
 
 /** prefixes: other paths that count as this item (plain strings, so the list can come from the server). */
 export type NavItem = { href: string; label: string; icon: ReactNode; prefixes?: string[] };
@@ -62,13 +63,58 @@ export function TopNav({ items }: { items: NavItem[] }) {
   );
 }
 
-/** Good morning / afternoon / evening, by the viewer's own clock. */
-export function Greeting({ name }: { name: string }) {
-  const h = new Date().getHours();
-  const part = h < 5 ? "evening" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening";
+
+const noop = () => () => {};
+
+/**
+ * Good morning / afternoon / evening, by the viewer's own clock. The server renders its best guess
+ * (from the ne_tz cookie this sets, so after the first visit it is right straight away); the browser
+ * corrects it on load if it differs.
+ */
+export function Greeting({ name, initial }: { name: string; initial: DayPart }) {
+  const part = useSyncExternalStore(noop, () => dayPart(new Date().getHours()), () => initial);
+  useEffect(() => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz) document.cookie = `ne_tz=${encodeURIComponent(tz)}; path=/; max-age=31536000; samesite=lax`;
+    } catch {}
+  }, []);
   return (
-    <span suppressHydrationWarning>
-      Good {part}, {name}.
-    </span>
+    <>
+      Good {part}, {name}
+    </>
+  );
+}
+
+type PillItem = { href: string; label: string; exact?: boolean; prefixes?: string[] };
+
+/**
+ * Sections as a row of soft pills, the active one raised. Scrolls sideways on a phone. exact: only
+ * that path counts (an overview whose children are other tabs); otherwise any path under it does.
+ */
+export function PillNav({ items, label }: { items: PillItem[]; label: string }) {
+  const path = usePathname();
+  const on = (t: PillItem) => path === t.href || (!t.exact && path.startsWith(`${t.href}/`)) || (t.prefixes ?? []).some((p) => path.startsWith(p));
+  return (
+    <nav aria-label={label} className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <ul className="flex w-max gap-1 rounded-full bg-white/[0.035] p-1 ring-1 ring-white/[0.05] ring-inset">
+        {items.map((t) => {
+          const active = on(t);
+          return (
+            <li key={t.href}>
+              <Link
+                href={t.href}
+                aria-current={active ? "page" : undefined}
+                className={`block rounded-full px-4 py-1.5 font-display text-[13px] font-semibold whitespace-nowrap transition-colors ${
+                  active ? "bg-white/[0.11] text-fg shadow-[0_1px_2px_rgb(0_0_0/0.3)]" : "text-muted hover:text-fg"
+                }`}
+              >
+                {t.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

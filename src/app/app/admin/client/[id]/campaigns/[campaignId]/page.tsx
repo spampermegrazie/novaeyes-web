@@ -8,7 +8,7 @@ import { connection } from "next/server";
 import { CampaignCard } from "@/components/dashboard/campaign-card";
 import { CampaignControls } from "@/components/dashboard/campaign-controls";
 import { FormatControls, NewFormat } from "@/components/dashboard/formats";
-import { Empty, StatGrid, TargetNote } from "@/components/dashboard/ui";
+import { Empty, StatGrid, TargetNote, BackLink } from "@/components/dashboard/ui";
 import { VideoCard } from "@/components/dashboard/video-card";
 import { listFormats, topSubmissions } from "@/lib/dashboard/client-data";
 import { cpm } from "@/lib/dashboard/cpm";
@@ -38,9 +38,7 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
   return (
     <div className="space-y-12">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link href={`/app/admin/client/${id}/campaigns`} className="text-sm text-muted transition-colors hover:text-fg">
-          ← All campaigns
-        </Link>
+        <BackLink href={`/app/admin/client/${id}/campaigns`}>Campaigns</BackLink>
         <CampaignControls clientId={id} campaign={c} campaigns={options} />
       </div>
 
@@ -66,8 +64,8 @@ export default async function CampaignPage({ params }: PageProps<"/app/admin/cli
             Top clips by views
           </h2>
           {!c.manual && (
-            <Link href={`/app/admin/client/${id}/submissions?campaign=${campaignId}&status=approved`} className="text-sm text-muted transition-colors hover:text-fg">
-              All clips →
+            <Link href={`/app/admin/client/${id}/submissions?campaign=${campaignId}&status=approved`} className="font-display text-[13px] font-semibold text-accent transition-colors hover:text-fg">
+              All clips
             </Link>
           )}
         </div>

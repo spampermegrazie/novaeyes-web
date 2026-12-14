@@ -65,7 +65,7 @@ export function VideoCard({ s, symbol, canFetch = true, portal = false }: { s: S
           {!portal && s.paid > 0 && <Odometer value={money(s.paid, symbol)} className="ml-auto" />}
         </p>
         <p className="truncate text-[11px] text-muted/80" title={s.campaign_name}>
-          {s.campaign_name} · {new Date(s.posted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+          {s.campaign_name}, {new Date(s.posted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
         </p>
       </div>
     </article>

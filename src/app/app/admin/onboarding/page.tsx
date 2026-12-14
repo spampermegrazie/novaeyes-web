@@ -26,18 +26,20 @@ export default async function OnboardingQuestionsPage() {
         <ol className="space-y-3">
           {qs.map((q, i) => (
             <li key={q.id} className={`rounded-[1.75rem] bg-white/[0.035] ring-1 ring-inset ring-white/[0.05] glow-tile p-5 ${q.is_active ? "bg-bg-raised/30" : "opacity-60"}`}>
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <span className="min-w-0">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <span className="min-w-0 sm:flex-1">
                   <span className="font-display text-[12px] font-semibold text-muted">
-                    {String(i + 1).padStart(2, "0")} · {typeLabel(q.type)}
+                    Question {i + 1}, {typeLabel(q.type).toLowerCase()}
                   </span>
                   <span className="mt-2 block font-display font-semibold">{q.label}</span>
                   {q.help && <span className="mt-1 block text-sm text-muted">{q.help}</span>}
-                  {q.options?.length > 0 && <span className="mt-2 block text-xs text-muted">{q.options.join(" · ")}</span>}
-                  <span className="mt-3 flex flex-wrap gap-2">
-                    {q.required && <Pill on>Required</Pill>}
-                    {!q.is_active && <Pill>Hidden from the form</Pill>}
-                  </span>
+                  {q.options?.length > 0 && <span className="mt-2 block text-xs text-muted">{q.options.join(", ")}</span>}
+                  {(q.required || !q.is_active) && (
+                    <span className="mt-3 flex flex-wrap gap-2">
+                      {q.required && <Pill on>Required</Pill>}
+                      {!q.is_active && <Pill>Hidden from the form</Pill>}
+                    </span>
+                  )}
                 </span>
                 <QuestionControls q={q} prev={qs[i - 1]} next={qs[i + 1]} />
               </div>

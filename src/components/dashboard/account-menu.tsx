@@ -78,7 +78,7 @@ export function AccountMenu({
               {name.trim().charAt(0).toUpperCase() || "N"}
             </span>
           }
-          status={[role, email]}
+          status={[role && role !== name ? role : null, email].filter(Boolean)}
           sections={sections}
           shortcuts={shown}
           compact={compact}

@@ -38,7 +38,7 @@ export function AddTeamUser({ clientId }: { clientId: string }) {
 
 export function TeamUserActions({ id }: { id: string }) {
   return (
-    <span className="flex flex-wrap items-start justify-end gap-2">
+    <span className="flex flex-wrap items-start justify-start gap-2 sm:justify-end">
       <ActionButton action={resetTeamUser.bind(null, id)} confirm="New temporary password?" className={BTN} pendingLabel="Resetting">
         Reset password
       </ActionButton>

@@ -22,8 +22,8 @@ export default async function AdminsPage() {
         {admins.map((a) => {
           const master = a.role === "super_admin";
           return (
-            <li key={a.id} className="flex flex-wrap items-start justify-between gap-4 px-5 py-5">
-              <span className="min-w-0">
+            <li key={a.id} className="flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <span className="min-w-0 sm:flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-display font-semibold">{a.name}</span>
                   <Pill on={master}>{master ? "Master admin" : "Admin"}</Pill>

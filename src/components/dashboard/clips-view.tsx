@@ -117,7 +117,7 @@ export async function ClipsView({ clientId, sp, base, portal = false }: { client
           {!portal && unavailable > 0 && (
             <span>
               {" "}
-              · {full(data.video_counts.missing)} videos not downloaded, {full(data.video_counts.failed)} failed
+              , {full(data.video_counts.missing)} videos not downloaded, {full(data.video_counts.failed)} failed
             </span>
           )}
         </p>
@@ -176,7 +176,7 @@ export async function ClipsView({ clientId, sp, base, portal = false }: { client
         <nav aria-label="Pages" className="flex items-center justify-between gap-4 text-sm">
           {f.page! > 1 ? (
             <Link href={qs({ page: f.page! - 1 })} className="font-display font-semibold text-muted hover:text-fg">
-              ← Previous
+              Previous
             </Link>
           ) : (
             <span />
@@ -186,7 +186,7 @@ export async function ClipsView({ clientId, sp, base, portal = false }: { client
           </span>
           {f.page! < pages ? (
             <Link href={qs({ page: f.page! + 1 })} className="font-display font-semibold text-muted hover:text-fg">
-              Next →
+              Next
             </Link>
           ) : (
             <span />

@@ -381,6 +381,15 @@ function TurnOff({ id, revoke, expired = false }: { id: string; revoke: (id: str
   );
 }
 
+/** The button that opens the builder for a new link, for pages that put it next to their title. */
+export function NewShareLink({ create, campaigns, subject, defaultTitle, now }: { create: FormAction; campaigns: Campaign[]; subject: string; defaultTitle: string; now: number }) {
+  return (
+    <Modal trigger="New share link" triggerClass={BTN_PRIMARY} title="New share link" wide>
+      {() => <LinkForm action={create} campaigns={campaigns} subject={subject} defaultTitle={defaultTitle} now={now} />}
+    </Modal>
+  );
+}
+
 export function ShareLinks({
   links,
   campaigns,
@@ -391,6 +400,7 @@ export function ShareLinks({
   revoke,
   subject = "this dashboard",
   defaultTitle,
+  intro = true,
 }: {
   links: Link[];
   campaigns: Campaign[];
@@ -403,20 +413,24 @@ export function ShareLinks({
   subject?: string;
   /** The heading a link shows when none is set (the client's name). */
   defaultTitle: string;
+  /** Off when the page title already explains links and holds the New share link button. */
+  intro?: boolean;
 }) {
   const live = links.filter((l) => new Date(l.expires_at).getTime() > now);
   const expired = links.filter((l) => new Date(l.expires_at).getTime() <= now);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-xl text-[15px] text-muted">
-          A link opens {subject} read only, no sign-in needed, showing only what you pick. It stops working when it expires or when you turn it off.
-        </p>
-        <Modal trigger="New share link" triggerClass={BTN_PRIMARY} title="New share link" wide>
-          {() => <LinkForm action={create} campaigns={campaigns} subject={subject} defaultTitle={defaultTitle} now={now} />}
-        </Modal>
-      </div>
+      {intro && (
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-xl text-[15px] text-muted">
+            A link opens {subject} read only, no sign-in needed, showing only what you pick. It stops working when it expires or when you turn it off.
+          </p>
+          <div className="shrink-0">
+            <NewShareLink create={create} campaigns={campaigns} subject={subject} defaultTitle={defaultTitle} now={now} />
+          </div>
+        </div>
+      )}
 
       {links.length === 0 ? (
         <div className={`${TILE} px-6 py-12 text-center text-[15px] text-muted`}>No share links yet.</div>

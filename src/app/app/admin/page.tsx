@@ -5,6 +5,7 @@ import { Metric } from "@/components/dashboard/overview-tiles";
 import { QuietTile, RunningOutTile } from "@/components/dashboard/portfolio-tiles";
 import { AddClient } from "@/components/dashboard/master-forms";
 import { Greeting } from "@/components/dashboard/nav";
+import { serverDayPart } from "@/lib/dashboard/day-part";
 import { PageTitle, StatGrid } from "@/components/dashboard/ui";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
 import { cpm, getCurrencySymbols, getRollup, listClients, parseRange, rangeStart, sumRollups } from "@/lib/dashboard/data";
@@ -70,10 +71,11 @@ export default async function ClientsPage({ searchParams }: PageProps<"/app/admi
   const total = sumRollups(inRange);
   const sym = symbolFor();
   const firstName = admin.name.split(" ")[0] || admin.name;
+  const part = await serverDayPart(now);
 
   return (
     <div className="space-y-8">
-      <PageTitle title={<Greeting name={firstName} />} muted={`${clients.length} client${clients.length === 1 ? "" : "s"}, ${liveCampaigns.length} live campaign${liveCampaigns.length === 1 ? "" : "s"}.`} />
+      <PageTitle title={<Greeting name={firstName} initial={part} />} muted={`${clients.length} client${clients.length === 1 ? "" : "s"}, ${liveCampaigns.length} live campaign${liveCampaigns.length === 1 ? "" : "s"}.`} />
 
       <section aria-label="Portfolio" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Metric label="Paid to clippers" value={money(month.spend, sym)} sub={`In ${monthName}, all clients`} />

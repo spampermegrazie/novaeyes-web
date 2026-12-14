@@ -64,7 +64,7 @@ export function Metric({
       >
         <Odometer value={value} />
       </p>
-      {sub && <p className="mt-2 text-[13px] leading-snug text-muted">{sub}</p>}
+      {sub && <p className="mt-2 line-clamp-2 min-h-[2lh] text-[13px] leading-snug text-muted">{sub}</p>}
     </>
   );
   const cls = `${TILE} flex ${big ? "min-h-44 p-6 sm:p-7" : "min-h-40 p-5 sm:p-6"} min-w-0 flex-col ${className}`;

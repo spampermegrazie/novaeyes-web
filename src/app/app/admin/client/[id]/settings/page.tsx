@@ -83,7 +83,7 @@ export default async function SettingsPage({ params }: PageProps<"/app/admin/cli
                         <span className="block font-display font-semibold">{o.campaign_id ? (nameOf.get(o.campaign_id) ?? "Campaign") : "General onboarding"}</span>
                         <span className="mt-1 block text-xs text-muted">
                           Sent {new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                          {o.submitted_at && ` · answered ${new Date(o.submitted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`}
+                          {o.submitted_at && `, answered ${new Date(o.submitted_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`}
                           {o.submitted_by_name && ` by ${o.submitted_by_name}`}
                         </span>
                       </span>

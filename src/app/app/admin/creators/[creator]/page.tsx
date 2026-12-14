@@ -6,7 +6,7 @@ import { Metric } from "@/components/dashboard/overview-tiles";
 import { StatusDot, statusLabel } from "@/components/dashboard/status";
 import { TILE } from "@/components/dashboard/styles";
 import { TrendChart } from "@/components/dashboard/trend-chart";
-import { Empty } from "@/components/dashboard/ui";
+import { Empty, BackLink } from "@/components/dashboard/ui";
 import { Odometer } from "@/components/ui/odometer";
 import { creatorCharts } from "@/lib/dashboard/charts";
 import { cpm } from "@/lib/dashboard/cpm";
@@ -64,12 +64,7 @@ export default async function CreatorPage({ params, searchParams }: PageProps<"/
   return (
     <div className="space-y-12">
       <div>
-        <Link href={back} className="inline-flex items-center gap-1.5 font-display text-[14px] font-semibold text-muted transition-colors hover:text-fg">
-          <svg viewBox="0 0 16 16" aria-hidden className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 3.5 5.5 8l4.5 4.5" />
-          </svg>
-          Creators
-        </Link>
+        <BackLink href={back}>Creators</BackLink>
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-white/[0.07] font-display text-[1.375rem] font-bold uppercase">
             {creator.charAt(0)}

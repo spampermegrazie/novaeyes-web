@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Greeting } from "@/components/dashboard/nav";
+import { serverDayPart } from "@/lib/dashboard/day-part";
 import { CampaignRows, DailyViews, Metric, PlatformSplit, TopClips } from "@/components/dashboard/overview-tiles";
 import { RangeSwitch } from "@/components/dashboard/range-switch";
 import { TargetNote } from "@/components/dashboard/ui";
@@ -17,6 +18,8 @@ import { requireClient } from "@/lib/portal/session";
 
 export const metadata: Metadata = { title: "Home" };
 export const instant = false;
+
+const RANGE_NOTE: Record<string, string> = { today: "today", "7d": "over the last 7 days", "30d": "over the last 30 days", all: "since you started" };
 
 const RANGE_LABEL: Record<string, string> = { today: "Today", "7d": "Last 7 days", "30d": "Last 30 days", all: "All time" };
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -53,16 +56,25 @@ export default async function PortalHome({ searchParams }: PageProps<"/app/clien
   const pendingForms = forms.filter((f) => f.status === "pending" && !f.submitted_at).length;
   const latest = [...reports].sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
   const base = "/app/client";
-  const first = (session.user?.display_name || session.user?.username || "").split(" ")[0];
+  const first = (session.user?.display_name || "").trim().split(/\s+/)[0] || session.user?.username || "";
+  const part = await serverDayPart(now);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div className="min-w-0">
           <h1 className="text-[2rem] leading-tight tracking-[-0.03em] text-balance sm:text-[2.5rem]">
-            <Greeting name={first || session.name} />
+            <Greeting name={first || session.name} initial={part} />
           </h1>
-          <p className="mt-2 text-[15px] text-muted">How {session.name}&rsquo;s clipping is performing.</p>
+          <p className="mt-2 text-[15px] text-muted">
+            {first ? (
+              <>
+                Here is how <span className="font-semibold text-fg">{session.name}</span> is doing, {RANGE_NOTE[range]}.
+              </>
+            ) : (
+              <>Here is how your clipping is doing, {RANGE_NOTE[range]}.</>
+            )}
+          </p>
         </div>
         <RangeSwitch value={range} basePath={base} />
       </div>
