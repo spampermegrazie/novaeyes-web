@@ -390,7 +390,6 @@ export const campaigns: Campaign[] = [
   {
     // Ongoing. Written from the dashboard (client Meta-Klage) and the clipper brief, numbers as of Dec 16, 2026.
     // Views count every posted clip, as on the other case studies; only approved clips are paid.
-    // No visual yet: add a white logo at public/clients/metaklage.webp and metaklage-avatar.webp, then a visual line.
     slug: "meta-klage",
     client: "Meta-Klage",
     category: "Legal, consumer class action",
@@ -429,6 +428,8 @@ export const campaigns: Campaign[] = [
     outcome:
       "So far 2,750,303 views from 2,197 clips across Instagram Reels, TikTok and YouTube Shorts. 397 clips met every rule and were approved, 1,276 are in review and 524 were turned down. Only approved clips are paid; the views include every clip posted.",
     next: "New scripted shorts, streamer clips and creator footage are on the way, and each drop opens a new round of clips.",
+    // Big visual: the portrait Andrea sent on Dec 16; the small icon is the blue mark from the Meta-Klage logo.
+    visual: { kind: "portrait", src: "/clients/metaklage.webp", avatar: "/clients/metaklage-avatar.webp", width: 820, height: 900 },
     publicApproved: true,
   },
 ];
