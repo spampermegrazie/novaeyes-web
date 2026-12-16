@@ -29,7 +29,7 @@ export function CaseCard({ campaign: c, as: Heading = "h2", wide = false }: { ca
           box={`transition-[scale,opacity] duration-700 group-hover:scale-[1.03] ${
             portrait
               ? `right-0 bottom-0 h-[82%] opacity-45 group-hover:opacity-75 sm:opacity-60 ${wide ? "w-[62%] md:h-[100%] md:w-[46%]" : "w-[62%]"}`
-              : "top-20 right-7 h-36 w-[58%] opacity-[0.18] group-hover:opacity-30 sm:right-9"
+              : "top-20 right-7 h-36 w-[58%] opacity-45 group-hover:opacity-75 sm:right-9"
           }`}
           glow={`transition-opacity duration-700 opacity-70 group-hover:opacity-100 ${
             portrait ? `-right-[12%] -bottom-[18%] h-[105%] ${wide ? "w-[80%] md:w-[60%]" : "w-[80%]"}` : "top-4 -right-[6%] h-64 w-[70%]"

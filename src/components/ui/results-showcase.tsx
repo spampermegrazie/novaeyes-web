@@ -192,7 +192,7 @@ function Visual({ visual, on }: { visual: NonNullable<Campaign["visual"]>; on: b
       fade={fade}
       sizes="(min-width: 1024px) 480px, 70vw"
       box={`right-0 transition-[scale] duration-[1200ms] ease-out motion-reduce:transition-none ${
-        portrait ? "-top-8 h-[260px] w-[72%] opacity-50 sm:h-[320px] lg:-top-10 lg:h-[340px] lg:w-[62%] lg:opacity-85" : "top-12 h-[190px] w-[80%] opacity-[0.15] lg:h-[260px]"
+        portrait ? "-top-8 h-[260px] w-[72%] opacity-50 sm:h-[320px] lg:-top-10 lg:h-[340px] lg:w-[62%] lg:opacity-85" : "top-12 h-[190px] w-[80%] opacity-20 lg:h-[260px] lg:opacity-30"
       } ${on ? "scale-100" : "scale-105"}`}
       glow={portrait ? "-top-16 -right-[8%] h-[340px] w-[80%] sm:h-[400px] lg:h-[430px] lg:w-[70%]" : "-top-4 -right-[6%] h-[300px] w-[85%] lg:h-[360px]"}
     />

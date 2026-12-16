@@ -93,7 +93,7 @@ export const campaigns: Campaign[] = [
     ],
     outcome:
       "189,974,866 views from 2,444 clips at $0.13 per 1,000 views. His Spotify monthly listeners grew from 170K to 650K in about two months.",
-    visual: { kind: "portrait", src: "/clients/alex.webp", avatar: "/clients/alex-avatar.webp", width: 670, height: 900 },
+    visual: { kind: "portrait", src: "/clients/alex-v2.webp", avatar: "/clients/alex-avatar-v2.webp", width: 652, height: 900 },
     publicApproved: true,
   },
   {
@@ -136,7 +136,7 @@ export const campaigns: Campaign[] = [
       { id: "8pmo6bcdkz", poster: "/case-studies/brave-cf/florin-flammer-1.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
       { id: "gmv4mlsysv", poster: "/case-studies/brave-cf/florin-flammer-2.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
     ],
-    visual: { kind: "logo", src: "/clients/brave-logo.png", avatar: "/clients/brave-avatar.webp", width: 1200, height: 268 },
+    visual: { kind: "logo", src: "/clients/brave-logo.webp", avatar: "/clients/brave-avatar-v2.webp", width: 1200, height: 294 },
     publicApproved: true,
   },
   {
@@ -175,7 +175,7 @@ export const campaigns: Campaign[] = [
       "24,767,336 views from 5,297 clips at €0.30 per 1,000 views, inside our projection. Clips posted on day 7, the first day the footage was free, brought 10.19M views, 9.41M of them from a single YouTube Short.",
     next:
       "Start five to seven days before the event, and brief clippers on the locked footage in advance so the first free day hits even harder.",
-    visual: { kind: "logo", src: "/clients/oktagon-logo.png", avatar: "/clients/oktagon-avatar.webp", width: 600, height: 600 },
+    visual: { kind: "logo", src: "/clients/oktagon-logo.webp", avatar: "/clients/oktagon-avatar-v2.webp", width: 700, height: 675 },
     // Andrea confirmed Patrick's OK on Nov 12, 2026.
     publicApproved: true,
   },
@@ -209,7 +209,7 @@ export const campaigns: Campaign[] = [
     ],
     outcome:
       "9M+ views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
-    visual: { kind: "portrait", src: "/clients/robthebank.webp", avatar: "/clients/robthebank-avatar.webp", width: 778, height: 542 },
+    visual: { kind: "portrait", src: "/clients/robthebank-v2.webp", avatar: "/clients/robthebank-avatar-v2.webp", width: 676, height: 900 },
     publicApproved: true,
   },
   {
@@ -245,7 +245,7 @@ export const campaigns: Campaign[] = [
       "Clippers cut his supercar reveals, deal breakdowns and Dubai lifestyle moments for YouTube Shorts, TikTok and Instagram Reels, reaching about 100 clips a day by day four. Only approved clips were paid.",
     outcome:
       "9,273,584 views from 1,699 clips in 26 days at $0.27 per 1,000 views. 1,594 clips were never paid and still brought in 5.0M views, more than half the total.",
-    visual: { kind: "portrait", src: "/clients/ahmed.webp", avatar: "/clients/ahmed-avatar.webp", width: 735, height: 900 },
+    visual: { kind: "portrait", src: "/clients/ahmed-v2.webp", avatar: "/clients/ahmed-avatar-v2.webp", width: 735, height: 900 },
     publicApproved: true,
   },
   {
@@ -280,7 +280,7 @@ export const campaigns: Campaign[] = [
       "Clippers pulled the funniest exchanges, the most relatable stories and the debates from episodes with Big Zuu, JME, Harry Pinero, Max Khadar and Calfreezy, and cut them for TikTok and Instagram Reels.",
     outcome:
       "7,218,697 views from 1,067 clips in 19 days at $0.42 per 1,000 views, with 7.2% engagement. The top 10 clips brought 53% of the views, and the show's YouTube channel gained 2M+ extra views.",
-    visual: { kind: "portrait", src: "/clients/familyties.webp", avatar: "/clients/familyties-avatar.webp", width: 900, height: 581 },
+    visual: { kind: "portrait", src: "/clients/familyties-v2.webp", avatar: "/clients/familyties-avatar-v2.webp", width: 1081, height: 900 },
     publicApproved: true,
   },
   {
@@ -315,12 +315,11 @@ export const campaigns: Campaign[] = [
       "118 clips built around the hooks of Easy and We Are Ready, with the artist and track name on every clip, posted over five days, almost all on Instagram Reels.",
     outcome:
       "5,118,893 views on a $1,000 budget, at $0.20 per 1,000 views. 93% of the views came from clips posted on two days.",
-    visual: { kind: "portrait", src: "/clients/sparkle.webp", avatar: "/clients/sparkle-avatar.webp", width: 356, height: 510 },
+    visual: { kind: "portrait", src: "/clients/sparkle-v2.webp", avatar: "/clients/sparkle-avatar-v2.webp", width: 647, height: 900 },
     publicApproved: true,
   },
   {
     // Written from the dashboard (client m73lab, campaign Dardan - Erinnerung). Published Dec 16, 2026 on Andrea's OK.
-    // No visual yet: add a cut-out portrait at public/clients/dardan.webp and dardan-avatar.webp, then the visual line below.
     slug: "dardan",
     client: "Dardan",
     category: "Music, German rap",
@@ -359,6 +358,8 @@ export const campaigns: Campaign[] = [
       "3,326,056 views from 559 clips in 24 days at €0.75 per 1,000 views. 70% of the views came in the final week, once the formats clicked.",
     next:
       "Test formats with a small group of clippers before the full launch, so the slow start happens before the budget does.",
+    // Photo from Andrea's Dec 16 set (the portrait with the horse), placed on Dardan as the one client without a portrait.
+    visual: { kind: "portrait", src: "/clients/dardan.webp", avatar: "/clients/dardan-avatar.webp", width: 900, height: 900 },
     publicApproved: true,
   },
   {

@@ -96,7 +96,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
               priority
               sizes="(min-width: 1024px) 600px, 62vw"
               box={`right-6 sm:right-10 lg:right-12 ${
-                portrait ? "top-10 h-[320px] w-[62%] opacity-45 sm:h-[420px] lg:opacity-85" : "top-40 h-[150px] w-[55%] opacity-[0.14] sm:top-32 sm:h-[180px] lg:w-[40%]"
+                portrait ? "top-10 h-[320px] w-[62%] opacity-45 sm:h-[420px] lg:opacity-85" : "top-40 h-[150px] w-[55%] opacity-40 sm:top-32 sm:h-[180px] lg:w-[40%] lg:opacity-70"
               }`}
               glow={portrait ? "-top-4 right-0 h-[380px] w-[66%] sm:h-[500px]" : "top-16 right-0 h-[320px] w-[60%] lg:w-[46%]"}
             />
