@@ -35,6 +35,9 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 - Homepage mobile speed (Lighthouse 63 on 16 Dec).
 - Off-site profiles: LinkedIn company page, Clutch, GoodFirms, Crunchbase. Add them to `facts.sameAs`.
 
+**After launch**
+- Content engine built with Claude for Instagram and TikTok, covering two streams: Andrea's personal brand, and videos for the NovaEyes socials (faceless or partly faceless). Not started.
+
 ## Where things live
 
 | Path | What | Source |
