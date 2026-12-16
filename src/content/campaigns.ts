@@ -220,7 +220,7 @@ export const campaigns: Campaign[] = [
     ],
     outcome:
       "9,771,551 views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
-    visual: { kind: "portrait", src: "/clients/robthebank-v2.webp", avatar: "/clients/robthebank-avatar-v2.webp", width: 676, height: 900 },
+    visual: { kind: "portrait", src: "/clients/robthebank-v3.webp", avatar: "/clients/robthebank-avatar-v3.webp", width: 611, height: 900 },
     publicApproved: true,
   },
   {
