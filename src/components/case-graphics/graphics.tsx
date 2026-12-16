@@ -33,13 +33,8 @@ function Oktagon() {
               {spike && (
                 <div className="cg-fade absolute -top-2 left-1/2 z-10 -translate-x-1/2 text-center whitespace-nowrap" style={v({ "--d": "1.1s" })}>
                   <p className="font-display text-2xl font-bold tabular-nums sm:text-3xl">6.49M</p>
-                  <p className="text-xs text-accent">Day 7, footage released</p>
+                  <p className="text-xs text-accent">Day 7</p>
                 </div>
-              )}
-              {i === 2 && (
-                <p className="cg-fade absolute bottom-[calc(15%+0.75rem)] left-1/2 -translate-x-1/2 text-xs whitespace-nowrap text-muted" style={v({ "--d": "0.6s" })}>
-                  Fight night
-                </p>
               )}
               <div
                 className={`cg-bar rounded-t-[3px] ${spike ? "cg-loop bg-accent shadow-[0_0_28px_rgb(var(--glow)/0.7)] [animation:cg-pulse_2.6s_ease-in-out_infinite]" : i > 9 ? "bg-accent/60" : "bg-accent/25"}`}
@@ -49,9 +44,11 @@ function Oktagon() {
           );
         })}
       </div>
-      <div className="mt-3 flex justify-between text-xs text-muted">
-        <span>Sep 24</span>
-        <span>Oct 12</span>
+      <div className="mt-8 flex items-end justify-between gap-6">
+        <Stat value="8.96M" label="views before day 7" />
+        <div className="text-right">
+          <Stat value="11.88M" label="views from day 7 on" accent />
+        </div>
       </div>
     </Frame>
   );
@@ -67,7 +64,7 @@ const BRAVE = [
 function Brave() {
   const total = BRAVE.reduce((s, p) => s + p.views, 0);
   return (
-    <Frame title="Three programs, one fight night." muted="Each built for a different job." source={`${FINAL} Revenue impact is an estimate across BRAVE 100 and BRAVE 101.`}>
+    <Frame title="Three programs, one fight night." muted="Each paid for a different job." source={`${FINAL} Revenue impact is an estimate across BRAVE 100 and BRAVE 101.`}>
       <div className="relative h-16 overflow-hidden rounded-2xl bg-line sm:h-20">
         <div className="cg-w flex h-full" style={{ width: "100%" }}>
           {BRAVE.map((p) => (
@@ -79,18 +76,17 @@ function Brave() {
           className="cg-loop pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/25 to-transparent [animation:cg-sweep_3.5s_ease-in-out_1.4s_infinite]"
         />
       </div>
-      <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] sm:gap-8">
-        {BRAVE.map((p, i) => (
-          <div key={p.name} className="cg-fade" style={v({ "--d": `${0.5 + i * 0.15}s` })}>
-            <p className="flex items-center gap-2 text-sm text-muted">
-              <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${p.tone}`} />
-              {p.name}
-            </p>
-            <p className="mt-2 font-display text-3xl font-bold tabular-nums">{fmtM(p.views, 1)}</p>
-            <p className="mt-1 text-sm text-muted">views at {p.cpm} per 1,000</p>
-          </div>
+      <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted">
+        {BRAVE.map((p) => (
+          <li key={p.name} className="flex items-center gap-2">
+            <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${p.tone}`} />
+            {p.name}, <span className="text-fg tabular-nums">{fmtM(p.views, 1)}</span>
+          </li>
         ))}
-        <div className="cg-fade sm:border-l sm:border-line sm:pl-8" style={v({ "--d": "1s" })}>
+      </ul>
+      <div className="mt-10 flex items-end justify-between gap-6">
+        <Stat value="52.1M" label="views in six weeks" />
+        <div className="text-right">
           <Stat value="$700K" label="estimated revenue impact" accent />
         </div>
       </div>
@@ -194,7 +190,6 @@ function Ahmed() {
           ))}
         </div>
       </div>
-      <p className="mt-3 text-xs text-muted">His existing YouTube videos, cut into 1,701 clips.</p>
       <div className="mt-10 space-y-6">
         {AHMED_FEEDS.map((f, i) => (
           <div key={f.name}>
@@ -232,15 +227,10 @@ function FamilyTies() {
           <path d={path("top")} fill="#bfdbfe" className="cg-loop [animation:cg-pulse_2.2s_ease-in-out_infinite]" style={{ filter: "drop-shadow(0 0 4px rgb(59 130 246))" }} />
         </svg>
       </div>
-      <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
-        <div className="cg-fade" style={v({ "--d": "1.6s" })}>
-          <Stat value="53%" label="of views from the top 10 clips" accent />
-        </div>
-        <div className="cg-fade" style={v({ "--d": "1.75s" })}>
-          <Stat value="654" label="clips on TikTok, 5.08M views" />
-        </div>
-        <div className="cg-fade" style={v({ "--d": "1.9s" })}>
-          <Stat value="429" label="clips on Instagram Reels, 2.16M views" />
+      <div className="mt-8 flex items-end justify-between gap-6">
+        <Stat value="1,083" label="clips from five episodes" />
+        <div className="cg-fade text-right" style={v({ "--d": "1.6s" })}>
+          <Stat value="53%" label="of views from the top 10" accent />
         </div>
       </div>
     </Frame>

@@ -5,16 +5,16 @@ import { notFound } from "next/navigation";
 import { cpmText, getCampaign, publicCampaigns, type TagId } from "@/content/campaigns";
 import { facts } from "@/content/facts";
 import { Cta } from "@/components/cta";
-import { Breadcrumb, CONTAINER, Check, Eyebrow, FaqSection, H1_CLASS } from "@/components/page-kit";
+import { Breadcrumb, CONTAINER, Eyebrow, H1_CLASS } from "@/components/page-kit";
 import { CountUp } from "@/components/ui/count-up";
-import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { CaseCard } from "@/components/campaign-card";
 import { CaseTag } from "@/components/case-tag";
 import { WistiaClips } from "@/components/wistia-clips";
 import { caseGraphics } from "@/components/case-graphics/graphics";
 
-// A case study, kept short: the result up top, one graphic that tells the story, the brief and
-// what we did side by side, one closing line, quick answers, and two more case studies.
+// A case study, told the way a strategist would: the result up top, one graphic that shows it,
+// then the challenge, our read of it, the play and the outcome. Two more case studies after.
 
 // Where each kind of campaign is explained in full.
 const TAG_PAGE: Partial<Record<TagId, { href: string; label: string }>> = {
@@ -59,35 +59,15 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
     : "linear-gradient(to right, transparent 0%, #000 50%)";
 
   const CaseGraphic = caseGraphics[c.slug];
-  const top = c.platforms ? [...c.platforms].sort((a, b) => b.views - a.views)[0] : undefined;
   const others = publicCampaigns.filter((o) => o.slug !== c.slug);
   const related = [...others.filter((o) => o.tag === c.tag), ...others.filter((o) => o.tag !== c.tag)].slice(0, 2);
   const tagPage = TAG_PAGE[c.tag];
-
-  // Short answers built only from the campaign's own numbers, so search and AI answers can quote
-  // the result in one passage. Nothing here that is not already in campaigns.ts.
-  const qa = [
-    {
-      q: `How many views did the ${c.client} clipping campaign get?`,
-      a: `${exact} views${c.clips !== undefined ? ` from ${c.clips.toLocaleString("en-US")} clips` : ""}${c.timeframe ? ` in ${c.timeframe}` : ""}${cpm ? `, at ${cpm} per 1,000 views` : ""}.`,
-    },
-    ...(c.outcomes.length ? [{ q: `What did the campaign achieve for ${c.client}?`, a: c.outcomes.map((o) => (/[.!?]$/.test(o) ? o : `${o}.`)).join(" ") }] : []),
-    ...(top && c.platforms
-      ? [
-          {
-            q: `Which platform worked best for ${c.client}?`,
-            a: `${top.name}, with ${top.views.toLocaleString("en-US")} views from ${top.clips.toLocaleString("en-US")} clips, ${Math.round((top.views / c.views) * 100)}% of the total.`,
-          },
-        ]
-      : []),
-    { q: "Can NovaEyes run a campaign like this for me?", a: `Yes. ${facts.pricingSummary} ${facts.launchTime}` },
-  ];
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${c.client} clipping case study: ${c.viewsLabel} views`,
-    description: c.summary,
+    description: `${c.headline} ${c.outcome}`,
     about: c.client,
     author: { "@id": `${facts.url}/#organization` },
     publisher: { "@id": `${facts.url}/#organization` },
@@ -98,7 +78,6 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
   return (
     <>
       <JsonLd data={articleJsonLd} />
-      <JsonLd data={faqJsonLd(qa)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -113,7 +92,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
             <div
               aria-hidden
               className={`pointer-events-none absolute right-6 -z-10 sm:right-10 lg:right-12 ${
-                portrait ? "top-10 h-[320px] w-[62%] opacity-40 sm:h-[420px] lg:opacity-80" : "top-40 h-[180px] w-[62%] opacity-[0.14]"
+                portrait ? "top-10 h-[320px] w-[62%] opacity-40 sm:h-[420px] lg:opacity-80" : "top-44 h-[120px] w-[55%] opacity-[0.12] sm:top-36 sm:h-[150px] lg:w-[40%]"
               }`}
               style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
             >
@@ -133,11 +112,11 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
             {c.period && <span className="text-sm text-muted">{c.period}</span>}
           </div>
           <h1 className={`mt-5 ${H1_CLASS}`}>{c.client}</h1>
-          <p className="mt-10 font-display text-6xl leading-none font-bold tracking-tight tabular-nums sm:text-8xl">
+          <p className="mt-5 max-w-2xl font-display text-xl leading-snug font-semibold tracking-tight text-balance text-fg/80 sm:text-2xl">{c.headline}</p>
+          <p className="mt-12 font-display text-6xl leading-none font-bold tracking-tight tabular-nums sm:text-8xl">
             <CountUp value={exact} />
           </p>
           <p className="mt-3 text-muted">views</p>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg/85">{c.summary}</p>
           {stats.length > 0 && (
             <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
               {stats.map((s) => (
@@ -152,27 +131,35 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
 
         {CaseGraphic && <CaseGraphic />}
 
-        <section aria-label="The brief and what we did" className={`${CONTAINER} border-t border-line py-20 sm:py-24`}>
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <Eyebrow>The brief</Eyebrow>
-              <p className="mt-5 text-xl leading-relaxed text-fg/90 sm:text-2xl sm:leading-snug">{c.brief}</p>
-            </div>
-            <div>
-              <Eyebrow>What we did</Eyebrow>
-              <p className="mt-5 text-lg leading-relaxed text-muted">{c.approach}</p>
-              {c.points && (
-                <ul className="mt-6 space-y-3">
-                  {c.points.map((p) => (
-                    <li key={p} className="flex gap-3 leading-relaxed">
-                      <Check />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
+        <section aria-label="How the campaign worked" className={`${CONTAINER} pb-20 sm:pb-24`}>
+          <dl className="border-t border-line">
+            {[
+              { label: "The challenge", body: c.challenge },
+              { label: "Our read", body: c.read, lead: true },
+              { label: "The play", body: c.play, points: c.playPoints },
+              { label: "The outcome", body: c.outcome },
+              ...(c.next ? [{ label: "Next time", body: c.next }] : []),
+            ].map((row) => (
+              <div key={row.label} className="grid grid-cols-1 gap-3 border-b border-line py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 md:py-12">
+                <dt className={`font-display text-sm font-semibold ${row.lead ? "text-accent" : "text-muted"}`}>{row.label}</dt>
+                <dd className="max-w-3xl">
+                  <p className={row.lead ? "font-display text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-3xl" : "text-lg leading-relaxed text-fg/80"}>
+                    {row.body}
+                  </p>
+                  {row.points && (
+                    <ul className="mt-5 space-y-2.5">
+                      {row.points.map((p) => (
+                        <li key={p} className="flex gap-3 leading-relaxed text-fg/80">
+                          <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-accent" />
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {c.videos && (
@@ -187,18 +174,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
           </section>
         )}
 
-        {c.lesson && (
-          <section aria-label={c.lesson.heading} className={`${CONTAINER} pb-20 sm:pb-24`}>
-            <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-bg-raised px-7 py-10 sm:px-12 sm:py-14">
-              <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-20 -z-10 h-80 w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(var(--glow)/0.16),transparent)]" />
-              <Eyebrow>{c.lesson.heading}</Eyebrow>
-              <p className="mt-5 max-w-3xl font-display text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-3xl">{c.lesson.text}</p>
-            </div>
-          </section>
-        )}
       </article>
-
-      <FaqSection items={qa} title="Questions." muted={`About the ${c.client} campaign.`} allLink={false} id="questions" />
 
       <section aria-labelledby="more" className={`${CONTAINER} pt-8 pb-24`}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">

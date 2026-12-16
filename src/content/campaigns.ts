@@ -37,12 +37,16 @@ export type Campaign = {
   // One short result line, shown with the blue dot on the homepage.
   highlight: string;
   tag: TagId;
-  // The case study page, kept short: the brief, what we did (a paragraph and up to four points),
-  // one closing line with its own heading, and videos where we have them.
-  brief: string;
-  approach: string;
-  points?: string[];
-  lesson?: { heading: string; text: string };
+  // The case study page: one headline under the client name, then four short parts in the order
+  // a strategist would tell it (the challenge, our read of it, the play, the outcome), an optional
+  // next-time line, and videos where we have them.
+  headline: string;
+  challenge: string;
+  read: string;
+  play: string;
+  playPoints?: string[];
+  outcome: string;
+  next?: string;
   videos?: WistiaClip[];
   // Homepage visual: a tinted cut-out portrait for people, a white logo for brands.
   // Files live in public/clients. avatar is the small round image in the list.
@@ -72,20 +76,20 @@ export const campaigns: Campaign[] = [
     outcomes: ["Spotify monthly listeners grew from 170K to 650K"],
     highlight: "Spotify monthly listeners from 170K to 650K",
     tag: "music",
-    brief:
-      "Alex Schor, an English-speaking hip-hop artist and creator, already posted about 90 times a month on his own page. The ceiling was distribution, not effort. The goals: make people familiar with him ahead of his Heavy Influence app launch, and turn that attention into streams.",
-    approach:
-      "Clippers worked from six repeatable formats and posted across Instagram, TikTok and YouTube, paid per view. Every clip tagged Alex and named the song, so a curious viewer could find the track in seconds. Alongside the network we grew dedicated Alex Core fan pages from zero to 670K followers.",
-    points: [
+    headline: "189.9M views that turned into Spotify listeners.",
+    challenge:
+      "Alex already posted about 90 times a month. He did not need more effort, he needed more reach: awareness ahead of his Heavy Influence app launch, and streams.",
+    read:
+      "For an artist, views only matter if they lead back to the song. So the song had to travel with the clip: his tracks inside the edits, the song name in every caption, and an answer waiting in the comments.",
+    play:
+      "Six repeatable formats, posted at volume across Instagram, TikTok and YouTube by clippers paid per view. Formats that held attention got more volume. Alongside the network we built the Alex Core fan pages from zero to 670K followers.",
+    playPoints: [
       "Music edits built on his own songs and lyrics",
       "Sports, car, success and movie edits",
       "Streamer reactions, mentality edits and hot takes",
-      "More volume on whatever held attention, less on the rest",
     ],
-    lesson: {
-      heading: "Why it worked",
-      text: "Many clips carried his own songs, so the views did not stop at awareness. They turned into listeners: his Spotify monthly listeners went from 170K to 650K in about two months.",
-    },
+    outcome:
+      "189,974,866 views from 2,444 clips at $0.13 per 1,000 views. His Spotify monthly listeners grew from 170K to 650K in about two months.",
     visual: { kind: "portrait", src: "/clients/alex.webp", avatar: "/clients/alex-avatar.webp", width: 670, height: 900 },
     publicApproved: true,
   },
@@ -106,19 +110,20 @@ export const campaigns: Campaign[] = [
     outcomes: ["An estimated $700K in revenue impact across BRAVE 100 and BRAVE 101"],
     highlight: "An estimated $700K in revenue impact",
     tag: "combat-sports",
-    brief:
-      "BRAVE Combat Federation, the global MMA promotion based in Bahrain, was preparing BRAVE 100 on November 7, 2025, the biggest event in its history. Its in-house team had hit a ceiling on how much content it could put out before fight week.",
-    approach:
-      "We ran three programs side by side in the six weeks before fight night, each built for a different job: reach, speed on the night and creative quality.",
-    points: [
-      "View rewards: archive, president and BRAVE 100 build-up clips, paid per view",
+    headline: "Three programs, six weeks, and an estimated $700K in revenue impact.",
+    challenge:
+      "BRAVE 100 on November 7, 2025 was the biggest event in BRAVE's history, and the in-house team had hit a ceiling on how much content it could put out before fight week.",
+    read:
+      "One kind of campaign could not do every job. Reach needs volume at a low cost, fight night needs speed, and a landmark event needs creative quality. So we split the work into three programs, each paid differently.",
+    play:
+      "Three programs ran side by side in the six weeks before fight night.",
+    playPoints: [
+      "View rewards: archive, president and build-up clips, paid per view",
       "The Clip Games: live clipping on fight night, ranked on points, with fixed payouts",
       "Creator collaborations: trailer and CGI challenges with WernerVFX and Florin Flammer",
     ],
-    lesson: {
-      heading: "Bottom line",
-      text: "52,131,046 views from 5,247 clips at $0.21 per 1,000 views, and an estimated $700K in revenue impact from ticket and pay-per-view sales across BRAVE 100 and BRAVE 101.",
-    },
+    outcome:
+      "52,131,046 views from 5,247 clips at $0.21 per 1,000 views, and an estimated $700K in ticket and pay-per-view revenue impact across BRAVE 100 and BRAVE 101.",
     videos: [
       { id: "ayyis4hk4x", poster: "/case-studies/brave-cf/view-rewards-1.webp", label: "A clip from the view rewards program" },
       { id: "t4bslzto8b", poster: "/case-studies/brave-cf/view-rewards-2.webp", label: "A clip from the view rewards program" },
@@ -156,20 +161,17 @@ export const campaigns: Campaign[] = [
     outcomes: ["20.8M views, inside the 15M to 25M we projected before launch", "One YouTube Short reached 5,788,676 views on its own"],
     highlight: "Inside the 15M to 25M views we projected before launch",
     tag: "combat-sports",
-    brief:
-      "Oktagon 94 was a stadium show at Deutsche Bank Park in Frankfurt and the biggest night on Oktagon's calendar. The goal was reach: put the Oktagon name in front of as many people as possible around fight night.",
-    approach:
-      "Clippers started two days before the event and kept going for sixteen days after it, cutting fights, walkouts and the biggest moments for YouTube Shorts, TikTok and Instagram Reels. The broadcaster held the biggest fight footage for seven days, so those clips could only go out from day 7.",
-    points: [
-      "20,833,959 views across 5,297 clips in 19 days",
-      "Inside the 15M to 25M views we projected before launch",
-      "One YouTube Short reached 5,788,676 views on its own",
-      "YouTube Shorts brought 71% of all views",
-    ],
-    lesson: {
-      heading: "What we would change",
-      text: "Start five to seven days before the event instead of two, brief clippers on the day 7 footage in advance, and keep a budget running between events so clippers stay on the campaign.",
-    },
+    headline: "20.8M views in 19 days, inside the range we projected before launch.",
+    challenge:
+      "Oktagon 94 was a stadium show at Deutsche Bank Park in Frankfurt and the biggest night on Oktagon's calendar. The goal was reach around fight night, but the broadcaster held the biggest fight footage for the first seven days.",
+    read:
+      "In combat sports the fight is the asset, and whoever holds the footage holds the reach. So the campaign ran in two phases: build-up and walkouts while the footage was locked, then volume the moment it was free. Before launch we projected 15M to 25M views.",
+    play:
+      "Clippers posted on YouTube Shorts, TikTok and Instagram Reels from two days before the event to sixteen days after it, with Oktagon tagged in every caption and named in the hook. Every clip was reviewed before it could earn.",
+    outcome:
+      "20,833,959 views from 5,297 clips at €0.36 per 1,000 views, inside our projection. Clips posted on day 7, the first day the footage was free, brought 6.49M views, 5.79M of them from a single YouTube Short.",
+    next:
+      "Start five to seven days before the event, and brief clippers on the locked footage in advance so the first free day hits even harder.",
     visual: { kind: "logo", src: "/clients/oktagon-logo.png", avatar: "/clients/oktagon-avatar.webp", width: 600, height: 600 },
     // Andrea confirmed Patrick's OK on Nov 12, 2026.
     publicApproved: true,
@@ -190,19 +192,20 @@ export const campaigns: Campaign[] = [
     outcomes: ["$186K to $267K in revenue impact"],
     highlight: "$186K to $267K in revenue impact",
     tag: "creator",
-    brief:
-      "Rob The Bank, Robert Oliver, built and sold an Amazon supplement company, runs the coffee brand Top Shelf Grind and sells courses on ecommerce and personal branding. His brand lives on authenticity, so flooding feeds with clips would have hurt it.",
-    approach:
-      "We ran a quality-first campaign on fan pages we built from scratch, fully branded to Rob and led by RTB REELZ. Every clip was checked against his tone before it went out, and every bio, caption and pinned comment pointed to his main Instagram and his product links.",
-    points: [
+    headline: "Built for sales, not views: $186K to $267K in revenue impact.",
+    challenge:
+      "Rob's brand runs on authenticity and a very specific look. Flooding feeds with clips would have hurt it, and the goal was product sales, not reach for its own sake.",
+    read:
+      "When the brand is the product, control beats volume. Fewer clips, on pages we build and brand ourselves, with every page set up to move a viewer one step closer to buying.",
+    play:
+      "We built fan pages from scratch, led by RTB REELZ, and ran three content lines. Every clip was checked against his tone, and every bio, caption and pinned comment pointed to his main Instagram and his product links.",
+    playPoints: [
       "Motivation: his speeches, podcast appearances and takes on money and mindset",
       "Story: from building The Genius Brand to launching Top Shelf Grind",
       "Lifestyle: the cars, the travel and the work behind it",
     ],
-    lesson: {
-      heading: "Bottom line",
-      text: "9M+ views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
-    },
+    outcome:
+      "9M+ views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
     visual: { kind: "portrait", src: "/clients/robthebank.webp", avatar: "/clients/robthebank-avatar.webp", width: 778, height: 542 },
     publicApproved: true,
   },
@@ -229,19 +232,15 @@ export const campaigns: Campaign[] = [
     outcomes: [],
     highlight: "An existing YouTube catalog turned into 8M short-form views",
     tag: "creator",
-    brief:
-      "Ahmed Amwell is a Dubai-based entrepreneur and the founder of Luxury Supercar Rentals Dubai, with over 2 million followers on both Instagram and TikTok. His YouTube catalog of supercar deals and business moments was only reaching people who already followed him.",
-    approach:
-      "Nothing new was filmed. Clippers cut his existing YouTube videos into short clips for YouTube Shorts, Instagram Reels and TikTok, reaching about 100 clips a day by day four. Every clip was reviewed, and only approved clips were paid.",
-    points: [
-      "8,000,170 views across 1,701 clips in 26 days",
-      "$0.31 per 1,000 views",
-      "The best clip, a YouTube Short, reached 425,565 views",
-    ],
-    lesson: {
-      heading: "Why it cost so little",
-      text: "Only 150 of the 1,701 clips were paid. The other 1,551 never earned anything and still brought in 4.2 million views, more than half the total.",
-    },
+    headline: "8M views from videos he had already made.",
+    challenge:
+      "Ahmed Amwell, founder of Luxury Supercar Rentals Dubai, had a full YouTube catalog and over 2 million followers on both Instagram and TikTok. His long videos were only reaching people who already followed him.",
+    read:
+      "Most creators are sitting on hours of footage that has already proven itself. The fastest reach is not new content, it is the catalog, cut short and put in front of people who have never seen it.",
+    play:
+      "Clippers cut his supercar reveals, deal breakdowns and Dubai lifestyle moments for YouTube Shorts, Instagram Reels and TikTok, reaching about 100 clips a day by day four. Only approved clips were paid.",
+    outcome:
+      "8,000,170 views from 1,701 clips in 26 days at $0.31 per 1,000 views. 1,551 clips were never paid and still brought in 4.2M views, more than half the total.",
     visual: { kind: "portrait", src: "/clients/ahmed.webp", avatar: "/clients/ahmed-avatar.webp", width: 785, height: 900 },
     publicApproved: true,
   },
@@ -268,20 +267,15 @@ export const campaigns: Campaign[] = [
     outcomes: ["2M+ additional views on the Family Ties YouTube channel"],
     highlight: "2M+ additional YouTube views",
     tag: "podcast",
-    brief:
-      "Family Ties is a weekly podcast hosted by brothers Manny, Jed and Tobi Brown, Tobi being one of the Sidemen. The brief: get as much reach as possible out of five guest episodes, with Big Zuu, JME, Harry Pinero, Max Khadar and Calfreezy.",
-    approach:
-      "Clippers pulled the funniest exchanges, the most relatable stories and the debates most likely to stop a scroll, and cut them for TikTok and Instagram Reels. Instead of betting on a handful of edits, the show got hundreds of angles on the same five episodes.",
-    points: [
-      "7,235,433 views across 1,083 clips in 19 days",
-      "$0.41 per 1,000 views on a $3,000 budget",
-      "7.2% engagement, 9.1% on TikTok",
-      "2M+ extra views on the Family Ties YouTube channel",
-    ],
-    lesson: {
-      heading: "Why post so many clips",
-      text: "The top 10 clips brought 53% of all views. Nobody can tell in advance which clip will break out, so volume is how a campaign finds the winners.",
-    },
+    headline: "Five episodes, 1,083 clips, 7.2M views.",
+    challenge:
+      "Family Ties, the weekly podcast hosted by brothers Manny, Jed and Tobi Brown, Tobi being one of the Sidemen, wanted as much reach as possible out of five guest episodes.",
+    read:
+      "Podcast reach is a numbers game. Nobody can tell which moment will break out, so the play is hundreds of angles on the same episodes, not a handful of polished edits.",
+    play:
+      "Clippers pulled the funniest exchanges, the most relatable stories and the debates from episodes with Big Zuu, JME, Harry Pinero, Max Khadar and Calfreezy, and cut them for TikTok and Instagram Reels.",
+    outcome:
+      "7,235,433 views from 1,083 clips in 19 days at $0.41 per 1,000 views, with 7.2% engagement. The top 10 clips brought 53% of the views, and the show's YouTube channel gained 2M+ extra views.",
     visual: { kind: "portrait", src: "/clients/familyties.webp", avatar: "/clients/familyties-avatar.webp", width: 900, height: 581 },
     publicApproved: true,
   },
@@ -308,19 +302,15 @@ export const campaigns: Campaign[] = [
     outcomes: [],
     highlight: "43,016 average views per clip",
     tag: "music",
-    brief:
-      "Sparkle is a Chicago R&B artist whose gold debut album reached number 3 on the Billboard 200. In 2022 she returned with the Obstacle Course EP, but at launch she had about 27,000 Instagram followers, and two of its singles, Easy and We Are Ready, had no distribution behind them.",
-    approach:
-      "A tight audio clipping campaign: 119 clips built around the hooks of both songs, with the artist and track name on every clip, posted over five days, almost all on Instagram Reels.",
-    points: [
-      "5,118,917 views on a $1,000 budget",
-      "$0.20 per 1,000 views",
-      "43,016 views per clip on average",
-    ],
-    lesson: {
-      heading: "What it shows",
-      text: "A small music campaign can move fast when the songs fit the format. 93% of the views came from clips posted on just two days.",
-    },
+    headline: "A $1,000 campaign that reached 190 times her following.",
+    challenge:
+      "Sparkle has a gold debut album and a Billboard number 1 duet, but when the campaign launched she had about 27,000 Instagram followers. Two singles from her 2022 Obstacle Course EP had no distribution behind them.",
+    read:
+      "In music the clip exists to get the song heard. With strong hooks, a small and focused campaign can move faster than a big one, as long as every clip names the artist and the track.",
+    play:
+      "119 clips built around the hooks of Easy and We Are Ready, with the artist and track name on every clip, posted over five days, almost all on Instagram Reels.",
+    outcome:
+      "5,118,917 views on a $1,000 budget, at $0.20 per 1,000 views. 93% of the views came from clips posted on two days.",
     visual: { kind: "portrait", src: "/clients/sparkle.webp", avatar: "/clients/sparkle-avatar.webp", width: 356, height: 510 },
     publicApproved: true,
   },
@@ -347,19 +337,22 @@ export const campaigns: Campaign[] = [
     outcomes: [],
     highlight: "69% of the views came in the final week",
     tag: "music",
-    brief:
-      "Erinnerung is a German rap song about love and loss by Dardan, with its own music video. The client asked us to lean into the love theme, and every edit had to match the mood of the song.",
-    approach:
-      "Clippers worked from formats built around the song, with the artist name and song title on screen in every clip, mostly on Instagram Reels and TikTok.",
-    points: [
+    headline: "3.2M views for a German rap single, and a lesson in testing formats first.",
+    challenge:
+      "Erinnerung is a German rap song about love and loss, with its own music video. The client asked us to lean into the love theme, and every edit had to match the mood of the song.",
+    read:
+      "Music campaigns live or die on format fit. The right format for a sad love song is not the right one for a hype track, and it has to be found, not guessed.",
+    play:
+      "Clippers worked from formats built around the song, with the artist name and title on screen in every clip.",
+    playPoints: [
       "Music video edits with the lyrics on screen",
       "Couple edits and chat slideshows that go from love to a breakup",
       "Late night drive POV clips with the lyrics",
     ],
-    lesson: {
-      heading: "What we would change",
-      text: "The first ten days were slow while we found the formats that fit. Next time we test formats with a small group of clippers first, so the slow start happens before the budget does.",
-    },
+    outcome:
+      "3,172,152 views from 559 clips in 24 days at €0.79 per 1,000 views. 69% of the views came in the final week, once the formats clicked.",
+    next:
+      "Test formats with a small group of clippers before the full launch, so the slow start happens before the budget does.",
     visual: { kind: "portrait", src: "/clients/dardan.webp", avatar: "/clients/dardan-avatar.webp", width: 640, height: 571 },
     publicApproved: false,
   },
