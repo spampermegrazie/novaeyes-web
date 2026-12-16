@@ -5,6 +5,8 @@ import { facts } from "@/content/facts";
 import { Cta } from "@/components/cta";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { Breadcrumb } from "@/components/page-kit";
+import { blogSeoTitles } from "@/content/blog-seo";
+import Link from "next/link";
 
 // Cache Components needs at least one param at build time. If the posts can't be
 // fetched during the build, a placeholder keeps the build valid and 404s at runtime.
@@ -28,8 +30,10 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   // Post titles and excerpts come from the CMS and often run long. Long titles drop the brand
   // suffix (Google cuts at ~60 characters anyway); descriptions are cut at a word to ~155.
   const description = clip(post.excerpt ?? "", 155);
+  // Short search title when there is one; the brand suffix only goes on when the total stays near 60.
+  const seo = blogSeoTitles[post.slug] ?? post.title;
   return {
-    title: post.title.length > 48 ? { absolute: post.title } : post.title,
+    title: seo.length > 49 ? { absolute: seo } : seo,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -47,6 +51,10 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const post = await getPost(slug);
   if (!post) notFound();
 
+  const author = post.author?.name ?? post.author_name;
+  // Show an update date only for a real later edit, not the same-day save after publishing.
+  const updated =
+    post.published_at && post.updated_at && Date.parse(post.updated_at) - Date.parse(post.published_at) > 7 * 86_400_000;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -54,7 +62,10 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
     description: post.excerpt,
     datePublished: post.published_at ?? undefined,
     dateModified: post.updated_at,
-    author: { "@type": "Person", name: post.author?.name ?? post.author_name },
+    author:
+      author === facts.founder
+        ? { "@type": "Person", name: author, url: `${facts.url}/about`, sameAs: facts.founderProfiles }
+        : { "@type": "Person", name: author },
     publisher: { "@id": `${facts.url}/#organization` },
     mainEntityOfPage: `${facts.url}/blog/${post.slug}`,
     ...(post.cover_image_url ? { image: post.cover_image_url } : {}),
@@ -73,7 +84,16 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
       <article className="mx-auto max-w-3xl px-6 pt-16 pb-16 sm:px-10 lg:pt-20">
         <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }, { name: "Post" }]} />
         <p className="mt-8 text-sm text-muted">
-          {formatDate(post.published_at)} · {post.author?.name ?? post.author_name}
+          {formatDate(post.published_at)}
+          {updated && <>, updated {formatDate(post.updated_at)}</>}
+          {", by "}
+          {author === facts.founder ? (
+            <Link href="/about" className="text-fg/80 underline-offset-4 hover:text-fg hover:underline">
+              {author}
+            </Link>
+          ) : (
+            author
+          )}
         </p>
         <h1 className="mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl">{post.title}</h1>
         <p className="mt-6 text-lg text-muted">{post.excerpt}</p>

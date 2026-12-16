@@ -15,7 +15,7 @@ import { JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "How a Clipping Campaign Works, Step by Step",
   description:
-    "How a NovaEyes campaign runs: launch within 24 hours, thousands of clippers post your clips, every clip is reviewed, and you pay only for verified views.",
+    "How a NovaEyes campaign runs: launch within 24 hours, thousands of clippers post your clips, every clip is reviewed, and your budget pays out per verified view.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -84,7 +84,7 @@ const YOU_GET = [
 const FAQS = [
   {
     q: "How does a NovaEyes campaign work?",
-    a: "You send content, a goal, brand rules and a budget. We turn that into one brief, our network of clippers cuts the best moments and posts them on their own TikTok, Instagram, YouTube and X pages, every clip is reviewed, and you pay only for verified views. Every week the budget moves toward what performs.",
+    a: "You send content, a goal, brand rules and a budget. We turn that into one brief, our network of clippers cuts the best moments and posts them on their own TikTok, Instagram, YouTube and X pages, every clip is reviewed, and your budget pays out per verified view. Every week the budget moves toward what performs.",
   },
   {
     q: "Is this paid ads?",
@@ -92,7 +92,7 @@ const FAQS = [
   },
   {
     q: "Do I need a big audience?",
-    a: "No. The clips go out on the clippers' pages, so your own follower count does not hold you back. The Sparkle campaign reached 4.7 million views in 3 days.",
+    a: "No. The clips go out on the clippers' pages, so your own follower count does not hold you back. The Sparkle campaign reached 5.1 million views from 119 clips in five days.",
   },
   {
     q: "How quickly do views come in?",
@@ -153,8 +153,8 @@ export default function HowItWorks() {
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
                 A NovaEyes campaign runs as a weekly loop. You send your content and a budget, and we launch within 24 hours of the onboarding call. Our network of{" "}
                 {facts.clippersLabel} clippers cuts the best moments into short clips and posts them on their own TikTok,
-                Instagram, YouTube and X pages. Every clip is reviewed, every view is verified against the audience you choose, and you pay only for
-                the views that are.
+                Instagram, YouTube and X pages. Every clip is reviewed, every view is verified against the audience you choose, and your budget
+                pays out only for the views that are.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <ShinyButton href="/book">Book a 15-minute reach audit</ShinyButton>

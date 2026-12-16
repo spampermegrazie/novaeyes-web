@@ -29,10 +29,10 @@ export const verticals: Vertical[] = [
     campaignSlugs: ["brave-cf", "oktagon-mma"],
     title: "Sports Clipping for Clubs, Leagues and Athletes",
     description:
-      "We turn sports footage into thousands of short clips across TikTok, Reels, Shorts and X, for any sport. You pay only for verified views.",
+      "We turn sports footage into thousands of short clips across TikTok, Reels, Shorts and X, for any sport. Your budget pays out per verified view.",
     h1: "Sports clipping",
     lead: [
-      "Sports clipping means turning your match footage, highlights and behind-the-scenes video into short clips that thousands of creators post on their own pages. It works for any sport: football, basketball, tennis, motorsport, combat sports and more. You pay only for the views that are verified.",
+      "Sports clipping means turning your match footage, highlights and behind-the-scenes video into short clips that thousands of creators post on their own pages. It works for any sport: football, basketball, tennis, motorsport, combat sports and more. Your budget pays out per verified view.",
       "Our published sports results so far come from combat sports. BRAVE CF reached 52.1 million views at $0.21 per thousand views, and Oktagon MMA reached 20.8 million views in 19 days.",
     ],
     sections: [
@@ -106,7 +106,7 @@ export const verticals: Vertical[] = [
       "We turn fight footage into thousands of short clips across TikTok, Reels, Shorts and X. BRAVE CF got 52.1M views at $0.21 CPM. You pay per verified view.",
     h1: "Combat sports clipping",
     lead: [
-      "Combat sports clipping means turning your fight footage into short clips that thousands of creators post on their own pages. You pay only for the views that are verified.",
+      "Combat sports clipping means turning your fight footage into short clips that thousands of creators post on their own pages. Your budget pays out per verified view.",
       "For BRAVE CF we did this with 5,247 clips. The campaign reached 52.1 million views in six weeks at $0.21 per thousand views.",
     ],
     sections: [
@@ -170,7 +170,7 @@ export const verticals: Vertical[] = [
       "We turn gameplay, trailers and updates into thousands of short clips on TikTok, Reels, Shorts and X to push wishlists and downloads. Pay per verified view.",
     h1: "Gaming clipping",
     lead: [
-      "Gaming clipping means turning your gameplay, trailers, updates and esports footage into short clips that thousands of creators post on their own pages. Each clip points people to one place, like your store page, a wishlist or a pre-registration link. You pay only for the views that are verified.",
+      "Gaming clipping means turning your gameplay, trailers, updates and esports footage into short clips that thousands of creators post on their own pages. Each clip points people to one place, like your store page, a wishlist or a pre-registration link. Your budget pays out per verified view.",
       "It works for indie and AA studios, publishers, mobile games and esports teams, at launch and for every update after it.",
     ],
     sections: [
@@ -251,7 +251,7 @@ export const verticals: Vertical[] = [
       "Music clipping puts your song in thousands of short clips across TikTok, Reels, Shorts and X. Alex Schor grew from 170K to 650K monthly Spotify listeners.",
     h1: "Music clipping",
     lead: [
-      "Music clipping means getting your song into thousands of short clips that creators post on their own pages, so people keep hearing it in their feed. You pay only for the views that are verified.",
+      "Music clipping means getting your song into thousands of short clips that creators post on their own pages, so people keep hearing it in their feed. Your budget pays out per verified view.",
       "For Alex Schor that meant 2,444 clips and 189.9 million views at $0.13 per thousand views. His monthly Spotify listeners went from 170,000 to 650,000.",
     ],
     sections: [
@@ -265,7 +265,7 @@ export const verticals: Vertical[] = [
       {
         heading: "Can a small budget still work?",
         body: [
-          "Yes. Sparkle ran two singles from a comeback EP through a focused campaign. $1,000 bought 4.7 million views in three days, at $0.21 per thousand views.",
+          "Yes. Sparkle ran two singles from a comeback EP through a focused campaign. $1,000 bought 5.1 million views from clips posted over five days, at $0.20 per thousand views.",
         ],
       },
     ],
@@ -311,17 +311,17 @@ export const verticals: Vertical[] = [
     campaignSlugs: ["family-ties"],
     title: "Podcast Clipping: Turn Episodes Into Reach",
     description:
-      "We turn podcast episodes into hundreds of clips across TikTok, Reels, Shorts and X. 5 Family Ties episodes became 843 clips and 7.2M views for $3,000.",
+      "We turn podcast episodes into hundreds of clips across TikTok, Reels, Shorts and X. 5 Family Ties episodes became 1,083 clips and 7.2M views for $3,000.",
     h1: "Podcast clipping",
     lead: [
-      "Podcast clipping means turning your episodes into short clips that thousands of creators post on their own pages, so new people find your show. You pay only for the views that are verified.",
-      "We did this for the Family Ties podcast with Tobi Brown. Five episodes became 843 clips and 7.2 million views on a $3,000 budget, and the show's YouTube channel picked up 2 million extra views.",
+      "Podcast clipping means turning your episodes into short clips that thousands of creators post on their own pages, so new people find your show. Your budget pays out per verified view.",
+      "We did this for the Family Ties podcast with Tobi Brown. Five episodes became 1,083 clips and 7.2 million views on a $3,000 budget, and the show's YouTube channel picked up 2 million extra views.",
     ],
     sections: [
       {
         heading: "How many clips can one episode make?",
         body: [
-          "A one-hour episode usually has 20 to 40 moments that work on their own. Different clippers cut the same moment in different ways, which is how five Family Ties episodes turned into 843 clips.",
+          "A one-hour episode usually has 20 to 40 moments that work on their own. Different clippers cut the same moment in different ways, which is how five Family Ties episodes turned into 1,083 clips.",
           "You don't need to record anything new. The debates, stories and reactions your show already has are the clips.",
         ],
       },
@@ -376,7 +376,7 @@ export const verticals: Vertical[] = [
       "Demo clips, founder clips and TikTok slideshows posted by thousands of creators, to drive downloads and sign-ups for apps, SaaS and AI tools. Pay per verified view.",
     h1: "App and startup clipping",
     lead: [
-      "App and startup clipping means getting your product in front of millions of people through short clips and TikTok slideshows that thousands of creators post on their own pages. Demos, founder clips, use cases and slideshows all point people to one place: your app store page, a sign-up link or a code. You pay only for the views that are verified.",
+      "App and startup clipping means getting your product in front of millions of people through short clips and TikTok slideshows that thousands of creators post on their own pages. Demos, founder clips, use cases and slideshows all point people to one place: your app store page, a sign-up link or a code. Your budget pays out per verified view.",
       "It is built for apps, SaaS and AI tools that need reach at launch and after it, without betting the budget on one ad or one influencer.",
     ],
     sections: [
@@ -450,7 +450,7 @@ export const verticals: Vertical[] = [
       "No video of your own? Logo clipping puts your logo, promo code and link on short clips that already perform, posted by creators. Pay per verified view.",
     h1: "Logo clipping",
     lead: [
-      "Logo clipping puts your logo, promo code and website on short clips that already get attention, posted by thousands of creators on their own pages. You pay only for the views that are verified.",
+      "Logo clipping puts your logo, promo code and website on short clips that already get attention, posted by thousands of creators on their own pages. Your budget pays out per verified view.",
       "It is made for brands that don't have their own video to clip. You send a logo and a link, and the clippers do the rest.",
     ],
     sections: [
@@ -511,7 +511,7 @@ export const verticals: Vertical[] = [
       "Product clipping gets creators to show your product in new short clips: demos, unboxings and reactions, posted across thousands of pages. Pay per verified view.",
     h1: "Product clipping",
     lead: [
-      "Product clipping means creators make new short clips with your product in them: using it, unboxing it or reacting to it. Those clips go out across TikTok, Reels, Shorts and X on thousands of pages, and you pay only for the views that are verified.",
+      "Product clipping means creators make new short clips with your product in them: using it, unboxing it or reacting to it. Those clips go out across TikTok, Reels, Shorts and X on thousands of pages, and your budget pays out per verified view.",
       "It is for brands that have a product but no video library to clip from.",
     ],
     sections: [

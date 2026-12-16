@@ -78,7 +78,7 @@ function Network() {
 function Meter({ label, fill, anim, to, delay = 0 }: { label: string; fill: string; anim: string; to: number; delay?: number }) {
   return (
     <div className="mt-2.5 flex items-center gap-2.5">
-      <span className="w-11 shrink-0 font-label text-[8px] tracking-[0.12em] text-muted uppercase">{label}</span>
+      <span className="w-11 shrink-0 font-label text-[8px] tracking-[0.12em] text-fg/60 uppercase">{label}</span>
       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
         <span
           className={`block h-full origin-left rounded-full ${fill} ${anim}`}
@@ -95,7 +95,7 @@ function FeeVsViews() {
       <div className="rounded-xl border border-line bg-bg p-3.5">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="text-muted">Influencer post</span>
-          <span className="font-label text-[8px] tracking-[0.12em] whitespace-nowrap text-muted/70 uppercase">Fixed fee</span>
+          <span className="font-label text-[8px] tracking-[0.12em] whitespace-nowrap text-fg/60 uppercase">Fixed fee</span>
         </div>
         <Meter label="Views" fill="bg-fg/30" anim="wi-low" to={0.2} />
         <Meter label="Cost" fill="bg-fg/60" anim="wi-flat" to={1} />
@@ -171,7 +171,7 @@ export function WhatIsNovaEyes() {
     <section id="what-is-novaeyes" className="mx-auto max-w-6xl px-6 pb-24 sm:px-10 lg:px-12">
       <p className="font-label text-[10px] tracking-[0.14em] text-muted uppercase">What is NovaEyes</p>
       <h2 className="mt-4 max-w-3xl text-3xl tracking-tight text-balance sm:text-4xl">
-        Your distribution team. <span className="text-muted">A clipping agency paid only for verified views.</span>
+        Your distribution team. <span className="text-muted">A clipping agency paid per verified view.</span>
       </h2>
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
         NovaEyes is a clipping agency. We take your long videos, cut the best moments into short clips and get them posted by

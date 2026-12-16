@@ -75,7 +75,7 @@ export default function About() {
           <div className="min-w-0">
             <h2 className="text-3xl tracking-tight text-balance sm:text-4xl">Why do we only charge for verified views?</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">
-              Because it keeps everyone honest. Clippers only earn when their clips get views, and clients only pay for views we can verify
+              Because it keeps everyone honest. Clippers only earn when their clips get views, and client budgets only pay out for views we can verify
               on the platforms. If a format stops working, the money moves to one that does. There is no retainer to hide behind.
             </p>
           </div>

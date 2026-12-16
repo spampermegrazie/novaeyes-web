@@ -14,7 +14,7 @@ import { CountUp } from "./count-up";
 
 const SLIDE_MS = 7000;
 
-// Exact counts read better in full (189,974,866); rounded ones keep their label (8.4M).
+// Exact counts read better in full (189,974,866); rounded ones keep their label (9M+).
 function viewsText(c: Campaign) {
   return c.views % 100_000 !== 0 ? c.views.toLocaleString("en-US") : c.viewsLabel;
 }
@@ -115,7 +115,7 @@ export function ResultsShowcase({ campaigns }: { campaigns: Campaign[] }) {
           const on = i === active;
           const s = stats(c);
           return (
-            <article
+            <div
               key={c.slug}
               id={`result-${c.slug}`}
               role="tabpanel"
@@ -131,14 +131,14 @@ export function ResultsShowcase({ campaigns }: { campaigns: Campaign[] }) {
               <p className="mt-8 font-display text-5xl leading-none font-bold tracking-tight sm:text-7xl lg:text-8xl">
                 {on ? <CountUp key={`n-${c.slug}-${active}`} value={viewsText(c)} /> : viewsText(c)}
               </p>
-              <p className="mt-3 font-label text-[10px] tracking-[0.14em] text-muted uppercase">Verified views</p>
+              <p className="mt-3 font-label text-[10px] tracking-[0.14em] text-muted uppercase">Views</p>
 
               {s.length > 0 && (
                 <dl className="mt-10 grid grid-cols-3 gap-y-6 border-y border-line py-6">
                   {s.map((x) => (
-                    <div key={x.label} className="pr-3">
-                      <dd className="font-display text-xl font-bold tabular-nums sm:text-2xl">{x.value}</dd>
-                      <dt className="mt-1 font-label text-[9px] tracking-[0.12em] text-muted uppercase">{x.label}</dt>
+                    <div key={x.label} className="flex flex-col pr-3">
+                      <dt className="order-2 mt-1 font-label text-[9px] tracking-[0.12em] text-muted uppercase">{x.label}</dt>
+                      <dd className="order-1 font-display text-xl font-bold tabular-nums sm:text-2xl">{x.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -157,7 +157,7 @@ export function ResultsShowcase({ campaigns }: { campaigns: Campaign[] }) {
                   Read the case study →
                 </Link>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>

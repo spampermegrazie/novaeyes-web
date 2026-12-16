@@ -37,8 +37,8 @@ Updated: 2026-11-17
 - Past campaigns ran $0.13 to $0.41 per 1,000 views.
 - Alex Schor (music): $0.13 per 1,000 views, 189,974,866 views.
 - BRAVE CF (combat sports): $0.21 per 1,000 views, 52,131,046 views.
-- Sparkle (music): $0.21 per 1,000 views, 4.7M views in 3 days.
-- Ahmed Amwell: $0.36 per 1,000 views, 8.4M views on a $3,000 budget.
+- Sparkle (music): $0.20 per 1,000 views, 5.1M views from 119 clips in 5 days on a $1,000 budget.
+- Ahmed Amwell: $0.31 per 1,000 views, 8.0M views from 1,701 clips in 26 days.
 - Family Ties (podcast): $0.41 per 1,000 views, 7.2M views on a $3,000 budget.
 
 ## Timing

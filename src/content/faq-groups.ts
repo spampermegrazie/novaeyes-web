@@ -109,7 +109,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What CPMs have you delivered?",
-        a: "Our lowest was $0.13 per 1,000 views on the Alex Schor music campaign, which reached 189,974,866 views. BRAVE CF and Sparkle both came in at $0.21, Ahmed Amwell at $0.36 and Family Ties at $0.41.",
+        a: "Our lowest was $0.13 per 1,000 views on the Alex Schor music campaign, which reached 189,974,866 views. Sparkle came in at $0.20, BRAVE CF at $0.21, Ahmed Amwell at $0.31 and Family Ties at $0.41.",
       },
       {
         q: "How fast can a campaign start?",
@@ -250,7 +250,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do you work with musicians?",
-        a: "Yes. The Alex Schor campaign reached 189,974,866 views at $0.13 per 1,000 and took his Spotify monthly listeners from 170,000 to 650,000. Sparkle reached 4.7 million views in 3 days.",
+        a: "Yes. The Alex Schor campaign reached 189,974,866 views at $0.13 per 1,000 and took his Spotify monthly listeners from 170,000 to 650,000. Sparkle reached 5.1 million views from 119 clips in five days, on a $1,000 budget.",
       },
       {
         q: "Do you work with podcasts?",

@@ -17,6 +17,14 @@ export const facts = {
     "https://www.linkedin.com/in/andreacorindo",
   ],
   location: "Ferrara, Italy",
+  email: "andrea@nova-eyes.com",
+  // Legal details for the footer, privacy policy and terms. Fill in vatNumber and address once
+  // confirmed; empty values are simply left out of the pages.
+  legal: {
+    operator: "Andrea Corindo",
+    address: "",
+    vatNumber: "",
+  },
   clippers: 20_000,
   clippersLabel: "20,000",
   platforms: ["TikTok", "Instagram Reels", "YouTube Shorts", "X"],

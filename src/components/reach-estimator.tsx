@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 // Reach estimator as a short process: 1 start from budget or views, 2 set the
 // amount, 3 pick the niche, 4 leave an email and see the estimate.
 // Desktop: the steps on the left, and on the right a mini engine plus a summary
@@ -247,6 +248,13 @@ export function ReachEstimator() {
                         <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
                         Send me campaign results and clipping insights every two weeks. Unsubscribe anytime.
                       </label>
+                      <p className="text-xs leading-relaxed text-muted">
+                        We use your details to send your estimate and follow up on it. See the{" "}
+                        <Link href="/privacy" className="text-fg/80 underline underline-offset-4 hover:text-fg">
+                          privacy policy
+                        </Link>
+                        .
+                      </p>
                       {error && <p className="text-sm text-red-400">{error}</p>}
                       <div className="flex items-center gap-6 pt-2">
                         <button type="button" onClick={() => go(2)} className="font-display text-sm font-semibold text-muted hover:text-fg">

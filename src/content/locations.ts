@@ -44,9 +44,9 @@ export const locations: Location[] = [
     region: "North America",
     title: "Clipping Agency in the United States",
     description:
-      "NovaEyes runs clipping campaigns for the US: thousands of clips on TikTok, Reels, Shorts and X, paid only for verified views from US viewers. From $3,000.",
+      "NovaEyes runs clipping campaigns for the US: thousands of clips on TikTok, Reels, Shorts and X, paid per verified view from US viewers. From $3,000.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, creators and events that want reach in the United States. Our network of 20,000 clippers turns your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in the US.",
+      "NovaEyes is a clipping agency for brands, artists, creators and events that want reach in the United States. Our network of 20,000 clippers turns your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in the US.",
       "The US is the biggest short-form market in the world, and the most expensive one to buy ads in. Clipping gets you the same feeds without buying ad slots: real pages posting your clips, paid per verified view.",
     ],
     languages: "English",
@@ -92,9 +92,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in the UK",
     description:
-      "NovaEyes runs clipping campaigns for the UK: short clips on TikTok, Reels, Shorts and X, paid only for verified views from UK viewers. From $3,000.",
+      "NovaEyes runs clipping campaigns for the UK: short clips on TikTok, Reels, Shorts and X, paid per verified view from UK viewers. From $3,000.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, podcasts and events that want reach in the UK. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in the UK.",
+      "NovaEyes is a clipping agency for brands, artists, podcasts and events that want reach in the UK. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in the UK.",
       "UK audiences live on podcasts, football, music and creator culture. For the Family Ties podcast, with Tobi Brown of the Sidemen, clips brought 7.2 million views and more than 2 million extra YouTube views.",
     ],
     languages: "English",
@@ -119,10 +119,10 @@ export const locations: Location[] = [
     faqs: [
       {
         q: "Have you run campaigns for UK creators?",
-        a: "Yes. The Family Ties podcast, with Tobi Brown of the Sidemen, reached 7.2 million views at $0.41 per 1,000 views from 843 clips, and picked up more than 2 million extra YouTube views.",
+        a: "Yes. The Family Ties podcast, with Tobi Brown of the Sidemen, reached 7.2 million views at $0.41 per 1,000 views from 1,083 clips, and picked up more than 2 million extra YouTube views.",
       },
       {
-        q: "Can I only pay for views from the UK?",
+        q: "Can I target only viewers in the UK?",
         a: "Yes. You set the UK as the target, plus the age groups and genders you want, and only views from that audience count. Clips that miss it are not paid, even if they go viral.",
       },
       {
@@ -139,9 +139,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in Germany",
     description:
-      "NovaEyes runs clipping campaigns in Germany, in German or English: short clips on TikTok, Reels, Shorts and X, paid only for verified views from German viewers.",
+      "NovaEyes runs clipping campaigns in Germany, in German or English: short clips on TikTok, Reels, Shorts and X, paid per verified view from German viewers.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Germany. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, in German or English, and you pay only for verified views from viewers in Germany.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Germany. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, in German or English, and your budget pays out per verified view from viewers in Germany.",
       "We have run campaigns across the DACH region in German and English, including Oktagon MMA, which reached 20.8 million views in 19 days around its Frankfurt event.",
     ],
     languages: "German and English",
@@ -186,9 +186,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in Austria",
     description:
-      "NovaEyes runs clipping campaigns in Austria, in German: short clips on TikTok, Reels, Shorts and X, paid only for verified views from Austrian viewers.",
+      "NovaEyes runs clipping campaigns in Austria, in German: short clips on TikTok, Reels, Shorts and X, paid per verified view from Austrian viewers.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists and events that want reach in Austria. Our network of 20,000 clippers cuts your long videos into short German-language clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in Austria.",
+      "NovaEyes is a clipping agency for brands, artists and events that want reach in Austria. Our network of 20,000 clippers cuts your long videos into short German-language clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in Austria.",
       "We run German-language campaigns across the DACH region, so an Austrian campaign can stay local or reach into Germany and Switzerland too.",
     ],
     languages: "German and English",
@@ -234,9 +234,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in Switzerland",
     description:
-      "NovaEyes runs clipping campaigns in Switzerland, in German or English: short clips on TikTok, Reels, Shorts and X, paid only for verified views from Swiss viewers.",
+      "NovaEyes runs clipping campaigns in Switzerland, in German or English: short clips on TikTok, Reels, Shorts and X, paid per verified view from Swiss viewers.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists and events that want reach in Switzerland. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, in German or English, and you pay only for verified views from viewers in Switzerland.",
+      "NovaEyes is a clipping agency for brands, artists and events that want reach in Switzerland. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, in German or English, and your budget pays out per verified view from viewers in Switzerland.",
       "Switzerland is a high-income market with a small audience, which makes paying per verified view, instead of per post, especially worth it.",
     ],
     languages: "German and English",
@@ -270,7 +270,7 @@ export const locations: Location[] = [
       },
       {
         q: "Is clipping worth it in a small market?",
-        a: "Small markets are where paying per verified view matters most. You only pay for views from Swiss viewers in your target audience, so the budget does not leak into countries you do not sell in.",
+        a: "Small markets are where paying per verified view matters most. Your budget only pays out for views from Swiss viewers in your target audience, so the budget does not leak into countries you do not sell in.",
       },
     ],
     nearby: ["germany", "austria", "italy"],
@@ -282,9 +282,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in Italy",
     description:
-      "NovaEyes, based in Italy, runs clipping campaigns for Italian audiences: short clips on TikTok, Reels, Shorts and X, paid only for verified views from Italy.",
+      "NovaEyes, based in Italy, runs clipping campaigns for Italian audiences: short clips on TikTok, Reels, Shorts and X, paid per verified view from Italy.",
     lead: [
-      "NovaEyes is a clipping agency based in Ferrara, Italy, for brands, artists, sports and events that want reach in Italy. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in Italy.",
+      "NovaEyes is a clipping agency based in Ferrara, Italy, for brands, artists, sports and events that want reach in Italy. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in Italy.",
       "Italy is one of Europe's biggest short-form markets, and one of the most Instagram-heavy. A clipping campaign puts your content on hundreds of pages at once instead of one account.",
     ],
     languages: "English today. Italian-language campaigns planned with you on the call",
@@ -330,9 +330,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in Spain",
     description:
-      "NovaEyes runs clipping campaigns for Spanish audiences: short clips on TikTok, Reels, Shorts and X, paid only for verified views from viewers in Spain.",
+      "NovaEyes runs clipping campaigns for Spanish audiences: short clips on TikTok, Reels, Shorts and X, paid per verified view from viewers in Spain.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Spain. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in Spain.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Spain. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in Spain.",
       "Spain has one of the highest TikTok adoption rates in Western Europe: more than half of all adults use it.",
     ],
     languages: "English today. Spanish-language campaigns planned with you on the call",
@@ -378,9 +378,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in France",
     description:
-      "NovaEyes runs clipping campaigns for French audiences: short clips on TikTok, Reels, Shorts and X, paid only for verified views from viewers in France.",
+      "NovaEyes runs clipping campaigns for French audiences: short clips on TikTok, Reels, Shorts and X, paid per verified view from viewers in France.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in France. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in France.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in France. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in France.",
       "France has its own influencer law, one of the strictest in Europe, which makes clear labeling and a clear brief part of every campaign.",
     ],
     languages: "English today. French-language campaigns planned with you on the call",
@@ -426,9 +426,9 @@ export const locations: Location[] = [
     region: "Europe",
     title: "Clipping Agency in the Netherlands",
     description:
-      "NovaEyes runs clipping campaigns for Dutch audiences, in English: short clips on TikTok, Reels, Shorts and X, paid only for verified views from the Netherlands.",
+      "NovaEyes runs clipping campaigns for Dutch audiences, in English: short clips on TikTok, Reels, Shorts and X, paid per verified view from the Netherlands.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in the Netherlands. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in the Netherlands.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in the Netherlands. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in the Netherlands.",
       "Dutch audiences are among the most English-fluent in Europe, so English-language clips work for many campaigns from day one.",
     ],
     languages: "English. Dutch-language campaigns planned with you on the call",
@@ -474,9 +474,9 @@ export const locations: Location[] = [
     region: "Middle East",
     title: "Clipping Agency in the UAE and Dubai",
     description:
-      "NovaEyes runs clipping campaigns for the UAE and Dubai, in English: short clips on TikTok, Reels, Shorts and X, paid only for verified views from UAE viewers.",
+      "NovaEyes runs clipping campaigns for the UAE and Dubai, in English: short clips on TikTok, Reels, Shorts and X, paid per verified view from UAE viewers.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, events and creators that want reach in the UAE, from Dubai to Abu Dhabi. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in the UAE.",
+      "NovaEyes is a clipping agency for brands, artists, events and creators that want reach in the UAE, from Dubai to Abu Dhabi. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in the UAE.",
       "Most of the UAE's population are expats and English is the everyday language of business and social media, so English-language clips reach most of the market. In the Gulf, BRAVE CF, the Bahrain-based MMA promotion, reached 52.1 million views at $0.21 per 1,000 views with us.",
     ],
     languages: "English",
@@ -522,10 +522,10 @@ export const locations: Location[] = [
     region: "North America",
     title: "Clipping Agency in Canada",
     description:
-      "NovaEyes runs clipping campaigns for Canadian audiences, in English: short clips on TikTok, Reels, Shorts and X, paid only for verified views from Canada.",
+      "NovaEyes runs clipping campaigns for Canadian audiences, in English: short clips on TikTok, Reels, Shorts and X, paid per verified view from Canada.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Canada. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in Canada.",
-      "Canadian feeds overlap heavily with the US, which is why targeting matters: you can pay only for Canadian views, instead of spilling budget across the border.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Canada. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in Canada.",
+      "Canadian feeds overlap heavily with the US, which is why targeting matters: your budget can pay out only for Canadian views, instead of spilling budget across the border.",
     ],
     languages: "English. French-language campaigns for Quebec planned with you on the call",
     timeZone: "Newfoundland to Pacific time (UTC-3:30 to UTC-8)",
@@ -549,7 +549,7 @@ export const locations: Location[] = [
     proofNote: "We have not published a Canadian case study yet. These are two of our biggest campaigns.",
     faqs: [
       {
-        q: "Can I pay only for Canadian views?",
+        q: "Can I target only viewers in Canada?",
         a: "Yes. You set Canada as the target, plus the age groups and genders you want, and only views from that audience count. US views that spill over are not paid.",
       },
       {
@@ -570,9 +570,9 @@ export const locations: Location[] = [
     region: "Oceania",
     title: "Clipping Agency in Australia",
     description:
-      "NovaEyes runs clipping campaigns for Australian audiences: short clips on TikTok, Reels, Shorts and X, paid only for verified views from viewers in Australia.",
+      "NovaEyes runs clipping campaigns for Australian audiences: short clips on TikTok, Reels, Shorts and X, paid per verified view from viewers in Australia.",
     lead: [
-      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Australia. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and you pay only for verified views from viewers in Australia.",
+      "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Australia. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, and your budget pays out per verified view from viewers in Australia.",
       "Australia is an English-speaking market where Instagram reaches more than half the population and TikTok reaches about half of all adults, close to US levels.",
     ],
     languages: "English",
@@ -597,7 +597,7 @@ export const locations: Location[] = [
     proofNote: "We have not published an Australian case study yet. These are two of our biggest campaigns.",
     faqs: [
       {
-        q: "Can I pay only for Australian views?",
+        q: "Can I target only viewers in Australia?",
         a: "Yes. You set Australia as the target, plus the age groups and genders you want, and only views from that audience count. Clips that miss it are not paid, even if they go viral.",
       },
       {

@@ -36,7 +36,7 @@ export const organizationJsonLd = {
       logo: { "@type": "ImageObject", url: `${facts.url}/brand/novaeyes-mark-512.png`, width: 512, height: 512 },
       foundingDate: String(facts.foundingYear),
       founder: { "@id": PERSON_ID },
-      email: "andrea@nova-eyes.com",
+      email: facts.email,
       address: { "@type": "PostalAddress", addressLocality: "Ferrara", addressCountry: "IT" },
       // The markets with their own page; campaigns can also run worldwide.
       areaServed: [

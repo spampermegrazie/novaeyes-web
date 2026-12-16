@@ -132,28 +132,28 @@ export function StatsBand() {
       <div className="relative overflow-hidden rounded-2xl border border-line bg-line">
         {/* a light running along the top edge */}
         <span aria-hidden className="sb-sweep pointer-events-none absolute top-0 left-0 z-10 h-px w-1/4 bg-gradient-to-r from-transparent via-accent to-transparent" />
-        <dl className="grid grid-cols-2 gap-px md:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-px md:grid-cols-4">
           {facts.stats.map((s, i) => {
             const Picture = PICTURES[i % PICTURES.length];
             return (
-              <div key={s.label} className="group relative flex min-h-48 flex-col overflow-hidden bg-bg px-5 pt-6 transition-colors duration-300 hover:bg-[#101016] sm:min-h-56 sm:px-6 sm:pt-7">
+              <li key={s.label} className="group relative flex min-h-48 flex-col overflow-hidden bg-bg px-5 pt-6 transition-colors duration-300 hover:bg-[#101016] sm:min-h-56 sm:px-6 sm:pt-7">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(var(--glow)/0.1),transparent)] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                 />
-                <dt className="relative order-2 mt-1 text-sm text-muted">{s.label}</dt>
-                <dd className="relative order-1 font-display text-[28px] leading-tight font-bold tracking-tight sm:text-4xl lg:text-[44px]">
+                <p className="relative order-2 mt-1 text-sm text-muted">{s.label}</p>
+                <p className="relative order-1 font-display text-[28px] leading-tight font-bold tracking-tight sm:text-4xl lg:text-[44px]">
                   <CountUp value={s.value} delay={i * 0.12} />
-                </dd>
+                </p>
                 <div className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100 [mask-image:linear-gradient(to_top,#000_55%,transparent_80%)]">
                   <Picture />
                 </div>
-              </div>
+              </li>
             );
           })}
-        </dl>
+        </ul>
       </div>
-      <p className="mt-3 text-right font-label text-[9px] tracking-[0.14em] text-muted/70 uppercase">Network totals, {facts.statsAsOf}</p>
+      <p className="mt-3 text-right font-label text-[9px] tracking-[0.14em] text-muted uppercase">Network totals, {facts.statsAsOf}</p>
     </section>
   );
 }

@@ -21,12 +21,15 @@ const columns: FooterColumn[] = [
       { label: "Case studies", href: "/case-studies" },
       { label: "Pricing", href: "/pricing" },
       { label: "Book a call", href: "/book" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Estimate reach", href: "/reach-estimator" },
+      { label: "Clipping benchmarks", href: "/clipping-benchmarks" },
       { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
       { label: "Best clipping agencies", href: "/best-clipping-agencies" },
@@ -52,6 +55,7 @@ export function SiteFooter() {
       credits={[
         { lead: `Founded in ${facts.foundingYear} in `, label: facts.location },
         { lead: "Led by ", label: facts.founder, href: "/about" },
+        ...(facts.legal.vatNumber ? [{ lead: "VAT ", label: facts.legal.vatNumber }] : []),
       ]}
       socials={socials}
       columns={columns}

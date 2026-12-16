@@ -6,7 +6,7 @@ import { locations } from "@/content/locations";
 import { getPosts } from "@/lib/blog";
 
 // Update a page's date here when its content changes, so lastmod stays honest.
-const UPDATED = "2026-11-17";
+const UPDATED = "2026-12-16";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string) => `${facts.url}${path}`;
@@ -40,6 +40,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/blog"), lastModified: UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: url("/how-it-works"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/solutions"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/clipping-benchmarks"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/privacy"), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
+    { url: url("/terms"), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
     ...locations.map((l) => ({
       url: url(`/clipping-agency/${l.slug}`),
       lastModified: UPDATED,

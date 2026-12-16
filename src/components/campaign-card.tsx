@@ -10,11 +10,11 @@ export function CampaignCard({ campaign, first = false }: { campaign: Campaign; 
       <p className="mt-6 font-label text-[9px] tracking-[0.14em] text-muted uppercase">{campaign.category}</p>
       <p className="mt-2 font-display text-lg font-semibold transition-colors group-hover:text-accent">{campaign.client}</p>
       <p className="mt-5 font-display text-5xl font-bold tracking-tight tabular-nums">{campaign.viewsLabel}</p>
-      <p className="mt-1 font-label text-[9px] tracking-[0.14em] text-muted uppercase">Verified views</p>
+      <p className="mt-1 font-label text-[9px] tracking-[0.14em] text-muted uppercase">Views</p>
       <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
         {cpmText(campaign) && (
           <div>
-            <dt className="text-muted">CPM</dt>
+            <dt className="text-muted">Per 1,000 views</dt>
             <dd className="font-display font-semibold tabular-nums">{cpmText(campaign)}</dd>
           </div>
         )}

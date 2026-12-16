@@ -58,7 +58,7 @@ export default function Solutions() {
         lead={
           <p>
             NovaEyes is a clipping agency: {facts.clippersLabel} clippers turn your content into short clips on TikTok, Instagram Reels,
-            YouTube Shorts and X, and you pay only for verified views from the audience you choose. Pick your kind of content, your market,
+            YouTube Shorts and X, and your budget pays out per verified view from the audience you choose. Pick your kind of content, your market,
             or both.
           </p>
         }

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: facts.name,
   },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
+  // No canonical here either: every page sets its own, and a layout-level one would also land on the 404 page.
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

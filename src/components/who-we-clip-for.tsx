@@ -30,7 +30,7 @@ function Sport() {
         <circle cx="42" cy="104" r="3.2" fill="#fff" className="wc-shot" style={{ filter: "drop-shadow(0 0 4px rgb(255 255 255 / 0.6))" }} />
       </svg>
       <div className="absolute inset-x-0 bottom-6 flex justify-center" aria-hidden>
-        <span className="wc-pill rounded-full bg-accent px-2 py-0.5 text-[7px] font-semibold whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]" style={{ animationDelay: "-3.28s" }}>
+        <span className="wc-pill rounded-full bg-[#2563eb] px-2 py-0.5 text-[7px] font-semibold whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]" style={{ animationDelay: "-3.28s" }}>
           Goal
         </span>
       </div>
@@ -118,7 +118,7 @@ function AppSlides() {
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-6 flex justify-center" aria-hidden>
-        <span className="rounded-full bg-accent px-2 py-0.5 text-[7px] font-semibold whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]">
+        <span className="rounded-full bg-[#2563eb] px-2 py-0.5 text-[7px] font-semibold whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]">
           Get the app
         </span>
       </div>
@@ -211,7 +211,7 @@ function LogoSpot() {
         <path fill="currentColor" d="M8 5.5v13l10-6.5-10-6.5Z" />
       </svg>
       <div className="absolute inset-x-0 bottom-6 flex justify-center" aria-hidden>
-        <span className="wc-pill rounded-full bg-accent px-2 py-0.5 font-[family-name:var(--font-geist-mono)] text-[7px] whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]">
+        <span className="wc-pill rounded-full bg-[#2563eb] px-2 py-0.5 font-[family-name:var(--font-geist-mono)] text-[7px] whitespace-nowrap text-white shadow-[0_0_12px_rgb(var(--glow)/0.7)]">
           code SAVE20
         </span>
       </div>
