@@ -125,7 +125,7 @@ export function ResultsShowcase({ campaigns }: { campaigns: Campaign[] }) {
                 on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
               }`}
             >
-              {c.visual && <Visual visual={c.visual} on={on} />}
+              {c.visual?.kind === "portrait" && <Visual visual={c.visual} on={on} />}
               <p className="font-label text-[10px] tracking-[0.14em] text-accent uppercase">{c.category}</p>
               <h3 className="mt-3 text-3xl tracking-tight sm:text-4xl">{c.client}</h3>
 

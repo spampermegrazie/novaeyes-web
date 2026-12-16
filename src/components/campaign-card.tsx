@@ -21,18 +21,17 @@ export function CaseCard({ campaign: c, as: Heading = "h2", wide = false }: { ca
       className="group relative isolate flex min-h-[23rem] flex-col overflow-hidden rounded-3xl border border-line bg-bg-raised p-7 transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_0_50px_rgb(var(--glow)/0.12)] sm:min-h-[26rem] sm:p-9"
     >
       <div aria-hidden className="pointer-events-none absolute -top-32 -right-20 -z-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--glow)/0.18),transparent)]" />
-      {v && (
+      {v && portrait && (
         <ClientVisual
           visual={v}
           fade={fade}
-          sizes="(min-width: 768px) 360px, 60vw"
-          box={`transition-[scale,opacity] duration-700 group-hover:scale-[1.03] ${
-            portrait
-              ? `right-0 bottom-0 h-[82%] opacity-45 group-hover:opacity-75 sm:opacity-60 ${wide ? "w-[62%] md:h-[100%] md:w-[46%]" : "w-[62%]"}`
-              : "top-20 right-7 h-36 w-[58%] opacity-45 group-hover:opacity-75 sm:right-9"
+          top={v.card?.top}
+          sizes="(min-width: 768px) 420px, 70vw"
+          box={`transition-[scale,opacity] duration-700 group-hover:scale-[1.03] opacity-45 group-hover:opacity-75 sm:opacity-60 ${
+            v.card?.box ?? `right-0 bottom-0 h-[82%] ${wide ? "w-[62%] md:h-[100%] md:w-[46%]" : "w-[62%]"}`
           }`}
           glow={`transition-opacity duration-700 opacity-70 group-hover:opacity-100 ${
-            portrait ? `-right-[12%] -bottom-[18%] h-[105%] ${wide ? "w-[80%] md:w-[60%]" : "w-[80%]"}` : "top-4 -right-[6%] h-64 w-[70%]"
+            v.card?.glow ?? `-right-[12%] -bottom-[18%] h-[105%] ${wide ? "w-[80%] md:w-[60%]" : "w-[80%]"}`
           }`}
         />
       )}

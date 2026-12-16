@@ -15,6 +15,7 @@ export function ClientVisual({
   fade,
   sizes,
   priority = false,
+  top = false,
 }: {
   visual: Visual;
   // Position, size and opacity of the image box, and of the larger glow area around it.
@@ -24,6 +25,8 @@ export function ClientVisual({
   fade: string;
   sizes: string;
   priority?: boolean;
+  // Anchor the photo at the top of its box instead of the bottom.
+  top?: boolean;
 }) {
   const portrait = visual.kind === "portrait";
   return (
@@ -44,14 +47,14 @@ export function ClientVisual({
         {portrait ? (
           // Inset at the top and right, so the shadow around the head and shoulders has room
           // inside the box and never ends in a straight line.
-          <div className="absolute top-[6%] right-[5%] bottom-0 left-0">
+          <div className={`absolute right-[5%] bottom-0 left-0 ${top ? "top-0" : "top-[6%]"}`}>
             <Image
               src={visual.src}
               alt=""
               fill
               priority={priority}
               sizes={sizes}
-              className="object-contain object-right-bottom drop-shadow-[0_24px_32px_rgb(59_130_246/0.22)]"
+              className={`object-contain ${top ? "object-right-top" : "object-right-bottom"} drop-shadow-[0_24px_32px_rgb(59_130_246/0.22)]`}
             />
           </div>
         ) : (

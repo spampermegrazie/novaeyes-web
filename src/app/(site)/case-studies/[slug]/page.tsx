@@ -89,7 +89,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
       <article>
         {/* The result, like the homepage results panel: the client in the glow, the views counting up. */}
         <header className={`relative isolate ${CONTAINER} pt-16 pb-8 lg:pt-20`}>
-          {v && (
+          {v && portrait && (
             <ClientVisual
               visual={v}
               fade={fade}

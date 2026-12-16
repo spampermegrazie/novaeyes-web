@@ -51,7 +51,16 @@ export type Campaign = {
   videos?: WistiaClip[];
   // Homepage visual: a tinted cut-out portrait for people, a white logo for brands.
   // Files live in public/clients. avatar is the small round image in the list.
-  visual?: { kind: "portrait" | "logo"; src: string; avatar: string; width: number; height: number };
+  // Logos only show as the small round avatar; the big visuals are people (or, later, a product shot).
+  // card: optional placement on the case studies cards, for photos that need to sit higher or larger.
+  visual?: {
+    kind: "portrait" | "logo";
+    src: string;
+    avatar: string;
+    width: number;
+    height: number;
+    card?: { box: string; glow?: string; top?: boolean };
+  };
   // A campaign still running: shown as live, with numbers so far and no final cost per 1,000 views.
   ongoing?: boolean;
   // Whether the client has approved naming them with figures in public material.
@@ -280,7 +289,15 @@ export const campaigns: Campaign[] = [
       "Clippers pulled the funniest exchanges, the most relatable stories and the debates from episodes with Big Zuu, JME, Harry Pinero, Max Khadar and Calfreezy, and cut them for TikTok and Instagram Reels.",
     outcome:
       "7,218,697 views from 1,067 clips in 19 days at $0.42 per 1,000 views, with 7.2% engagement. The top 10 clips brought 53% of the views, and the show's YouTube channel gained 2M+ extra views.",
-    visual: { kind: "portrait", src: "/clients/familyties-v2.webp", avatar: "/clients/familyties-avatar-v2.webp", width: 1081, height: 900 },
+    visual: {
+      kind: "portrait",
+      src: "/clients/familyties-v2.webp",
+      avatar: "/clients/familyties-avatar-v2.webp",
+      width: 1081,
+      height: 900,
+      // Three people side by side: wider and anchored at the top, so the faces sit high and large.
+      card: { box: "right-0 top-[9%] h-[80%] w-[76%]", glow: "-right-[10%] top-0 h-[90%] w-[88%]", top: true },
+    },
     publicApproved: true,
   },
   {
@@ -359,7 +376,14 @@ export const campaigns: Campaign[] = [
     next:
       "Test formats with a small group of clippers before the full launch, so the slow start happens before the budget does.",
     // Photo from Andrea's Dec 16 set (the portrait with the horse), placed on Dardan as the one client without a portrait.
-    visual: { kind: "portrait", src: "/clients/dardan.webp", avatar: "/clients/dardan-avatar.webp", width: 900, height: 900 },
+    visual: {
+      kind: "portrait",
+      src: "/clients/dardan-v2.webp",
+      avatar: "/clients/dardan-avatar.webp",
+      width: 866,
+      height: 900,
+      card: { box: "right-0 top-[6%] h-[88%] w-[66%]", glow: "-right-[10%] top-0 h-[95%] w-[80%]", top: true },
+    },
     publicApproved: true,
   },
   {
