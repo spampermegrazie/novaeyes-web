@@ -4,21 +4,13 @@
 // on Dec 16, 2026 (views include every clip posted for the campaign, paid or not).
 
 // A case study section: a question or a step as the heading, then plain paragraphs and/or short
-// points, optional figures (a small stat row) and optional media.
-export type Figure = { value: string; label: string };
-export type StoryVideo = { src: string; poster: string; label: string; landscape?: boolean };
-export type StoryMedia =
-  | { kind: "videos"; items: StoryVideo[] }
-  | { kind: "people"; items: { name: string; img: string; note: string }[] }
-  | { kind: "page"; name: string; img: string; note: string; stats: Figure[]; links: { label: string; href: string }[] };
+// points, and optionally clips played through Wistia (media ids from the Wistia account).
+export type WistiaClip = { id: string; poster: string; label: string; landscape?: boolean };
 export type StorySection = {
   heading: string;
-  // Steps of the system we ran, numbered on the page.
-  step?: number;
   body?: string[];
   points?: string[];
-  figures?: Figure[];
-  media?: StoryMedia;
+  clips?: WistiaClip[];
 };
 
 export type PlatformName = "YouTube Shorts" | "TikTok" | "Instagram Reels" | "X";
@@ -48,8 +40,6 @@ export type Campaign = {
   outcomes: string[];
   // One short result line, shown with the blue dot on the homepage.
   highlight: string;
-  // The headline business result, shown large on the case study (e.g. Spotify listeners before and after).
-  spotlight?: { label: string; from?: string; to: string; note?: string };
   // Long-form case study, rendered on /case-studies/[slug].
   story?: StorySection[];
   // Homepage visual: a tinted cut-out portrait for people, a white logo for brands.
@@ -79,12 +69,6 @@ export const campaigns: Campaign[] = [
     source: FINAL,
     outcomes: ["Spotify monthly listeners grew from 170K to 650K"],
     highlight: "Spotify monthly listeners from 170K to 650K",
-    spotlight: {
-      label: "Spotify monthly listeners",
-      from: "170K",
-      to: "650K",
-      note: "3.8 times in about two months. Much of the output used his songs and lyrics, so the campaign also worked as a streaming engine.",
-    },
     story: [
       {
         heading: "Who is Alex Schor?",
@@ -101,7 +85,6 @@ export const campaigns: Campaign[] = [
       },
       {
         heading: "The content engine",
-        step: 1,
         body: [
           "Instead of one fixed format, clippers worked from a set of repeatable formats that can be made fast and at volume. Production stayed quick by reusing the same editing style and rotating the topics and angles on top of it.",
         ],
@@ -115,14 +98,12 @@ export const campaigns: Campaign[] = [
       },
       {
         heading: "The distribution engine",
-        step: 2,
         body: [
           "Clips went out across Instagram, TikTok and YouTube through our creator network. Every clipper was paid per view, so the whole network had a reason to make clips that performed, not just clips that got posted.",
         ],
       },
       {
         heading: "Conversion and optimization",
-        step: 3,
         body: [
           "Views only matter if they turn into something. Alex was tagged in every clip and the song name was in every caption. When a viewer asked in the comments what the song was, the answer came fast, so a curious viewer could find the track without searching for it.",
         ],
@@ -135,22 +116,8 @@ export const campaigns: Campaign[] = [
       {
         heading: "Alex Core: dedicated pages from zero",
         body: [
-          "Alongside the network, we launched and grew dedicated pages for Alex from scratch, building an audience on Instagram and TikTok that follows his content directly.",
+          "Alongside the network, we launched and grew dedicated pages for Alex from scratch, building an audience on Instagram and TikTok that follows his content directly. Alex Core went from zero to 670K followers.",
         ],
-        media: {
-          kind: "page",
-          name: "Alex Core",
-          img: "/case-studies/alex-schor/alex-core.webp",
-          note: "Dedicated pages for Alex on Instagram and TikTok",
-          stats: [
-            { value: "0", label: "Followers at launch" },
-            { value: "670K", label: "Followers grown" },
-          ],
-          links: [
-            { label: "Instagram", href: "https://www.instagram.com/alex_core111/" },
-            { label: "TikTok", href: "https://www.tiktok.com/@alex_core11" },
-          ],
-        },
       },
       {
         heading: "What were the results?",
@@ -159,12 +126,7 @@ export const campaigns: Campaign[] = [
           "$0.13 per 1,000 views",
           "Spotify monthly listeners grew from 170K to 650K, 3.8 times, in about two months",
           "670K followers on the Alex Core pages, grown from zero",
-        ],
-        figures: [
-          { value: "$24,286", label: "Paid out to clippers" },
-          { value: "77,731", label: "Views per clip" },
-          { value: "$9.94", label: "Cost per clip" },
-          { value: "7,822", label: "Views per $1" },
+          "$24,286 paid out to clippers: $9.94 per clip and 77,731 views per clip on average",
         ],
       },
     ],
@@ -187,11 +149,6 @@ export const campaigns: Campaign[] = [
     source: FINAL,
     outcomes: ["An estimated $700K in revenue impact across BRAVE 100 and BRAVE 101"],
     highlight: "An estimated $700K in revenue impact",
-    spotlight: {
-      label: "Revenue impact",
-      to: "$700K",
-      note: "Estimated, from ticket and pay-per-view sales across BRAVE 100 and BRAVE 101.",
-    },
     story: [
       {
         heading: "Who is BRAVE CF?",
@@ -213,19 +170,10 @@ export const campaigns: Campaign[] = [
           "The president: a campaign built around BRAVE President Mohammad Shahid, the vision behind BRAVE and why BRAVE 100 mattered",
           "BRAVE 100 itself: behind-the-scenes fighter footage, storylines, the fight card and the build-up in the final weeks",
         ],
-        figures: [
-          { value: "43,463,970", label: "Views" },
-          { value: "3,815", label: "Clips" },
-          { value: "$6,025", label: "Paid out" },
-          { value: "$0.14", label: "Per 1,000 views" },
+        clips: [
+          { id: "ayyis4hk4x", poster: "/case-studies/brave-cf/view-rewards-1.webp", label: "A clip from the view rewards program" },
+          { id: "t4bslzto8b", poster: "/case-studies/brave-cf/view-rewards-2.webp", label: "A clip from the view rewards program" },
         ],
-        media: {
-          kind: "videos",
-          items: [
-            { src: "/case-studies/brave-cf/view-rewards-1.mp4", poster: "/case-studies/brave-cf/view-rewards-1.webp", label: "A clip from the view rewards program" },
-            { src: "/case-studies/brave-cf/view-rewards-2.mp4", poster: "/case-studies/brave-cf/view-rewards-2.webp", label: "A clip from the view rewards program" },
-          ],
-        },
       },
       {
         heading: "The Clip Games",
@@ -233,19 +181,10 @@ export const campaigns: Campaign[] = [
           "For the live event we ran a competition we called the Clip Games. Clippers cut the event in real time, so clips went out while interest was at its peak. Each clipper was ranked on a points system for volume, views and quality, and the top-ranked clippers got a fixed payout.",
           "The cost per 1,000 views was higher than the rest of the campaign, in exchange for speed on fight night and a cost that was fixed and capped in advance.",
         ],
-        figures: [
-          { value: "1,836,671", label: "Views" },
-          { value: "879", label: "Clips" },
-          { value: "$2,200", label: "Paid out" },
-          { value: "$1.20", label: "Per 1,000 views" },
+        clips: [
+          { id: "dg0oxmmg07", poster: "/case-studies/brave-cf/clip-games-1.webp", label: "A fight night clip from the Clip Games" },
+          { id: "56xsw9q0o3", poster: "/case-studies/brave-cf/clip-games-2.webp", label: "A fight night clip from the Clip Games" },
         ],
-        media: {
-          kind: "videos",
-          items: [
-            { src: "/case-studies/brave-cf/clip-games-1.mp4", poster: "/case-studies/brave-cf/clip-games-1.webp", label: "A fight night clip from the Clip Games" },
-            { src: "/case-studies/brave-cf/clip-games-2.mp4", poster: "/case-studies/brave-cf/clip-games-2.webp", label: "A fight night clip from the Clip Games" },
-          ],
-        },
       },
       {
         heading: "Creator collaborations",
@@ -253,25 +192,11 @@ export const campaigns: Campaign[] = [
           "We also ran editing competitions with established editors and CGI artists. The WernerVFX challenge was built to get many cinematic BRAVE 100 trailers in a cost-efficient way. It drew top editors and produced several high-quality versions.",
           "The Florin Flammer collaboration was built for creative depth rather than raw views. His CGI community produced visual pieces BRAVE could reuse in promos, after-movies and long-term brand content.",
         ],
-        figures: [
-          { value: "6,699,359", label: "Views" },
-          { value: "553", label: "Clips" },
-          { value: "$2,850", label: "Paid out" },
-          { value: "$0.43", label: "Per 1,000 views" },
+        clips: [
+          { id: "j4ki5az936", poster: "/case-studies/brave-cf/wernervfx-trailer.webp", label: "A BRAVE 100 trailer from the WernerVFX challenge", landscape: true },
+          { id: "8pmo6bcdkz", poster: "/case-studies/brave-cf/florin-flammer-1.webp", label: "CGI piece from the Florin Flammer community" },
+          { id: "gmv4mlsysv", poster: "/case-studies/brave-cf/florin-flammer-2.webp", label: "CGI piece from the Florin Flammer community" },
         ],
-        media: {
-          kind: "videos",
-          items: [
-            {
-              src: "/case-studies/brave-cf/wernervfx-trailer.mp4",
-              poster: "/case-studies/brave-cf/wernervfx-trailer.webp",
-              label: "A BRAVE 100 trailer from the WernerVFX challenge, first 45 seconds",
-              landscape: true,
-            },
-            { src: "/case-studies/brave-cf/florin-flammer-1.mp4", poster: "/case-studies/brave-cf/florin-flammer-1.webp", label: "CGI piece from the Florin Flammer community" },
-            { src: "/case-studies/brave-cf/florin-flammer-2.mp4", poster: "/case-studies/brave-cf/florin-flammer-2.webp", label: "CGI piece from the Florin Flammer community" },
-          ],
-        },
       },
       {
         heading: "What were the results?",
@@ -381,11 +306,6 @@ export const campaigns: Campaign[] = [
     source: FINAL,
     outcomes: ["$186K to $267K in revenue impact"],
     highlight: "$186K to $267K in revenue impact",
-    spotlight: {
-      label: "Revenue impact",
-      to: "$186K to $267K",
-      note: "From digital product sales over four months.",
-    },
     story: [
       {
         heading: "Who is Rob The Bank?",
@@ -402,14 +322,12 @@ export const campaigns: Campaign[] = [
       },
       {
         heading: "A branded page network",
-        step: 1,
         body: [
           "Instead of posting through an existing network, we built dedicated fan pages from scratch, each fully branded to Rob with consistent visuals, tone and messaging. That gave us complete control over how he showed up on every platform.",
         ],
       },
       {
         heading: "A curated content strategy",
-        step: 2,
         body: ["Content ran in three lines, each showing a different side of Rob's brand:"],
         points: [
           "Motivation: clips from his speeches, podcast appearances and takes on discipline, money and mindset",
@@ -419,25 +337,10 @@ export const campaigns: Campaign[] = [
       },
       {
         heading: "The attention funnel",
-        step: 3,
         body: [
           "Every clip was treated as the top of a funnel. Bios, captions and pinned comments on every page pointed to Rob's main profile and his product links, so a viewer could go from a clip to a purchase in a few taps.",
+          "The main page, RTB REELZ, ran on TikTok, Instagram and YouTube and reached 4K+ followers and 2M+ likes.",
         ],
-        media: {
-          kind: "page",
-          name: "RTB REELZ",
-          img: "/case-studies/rob-the-bank/rtb-reelz.webp",
-          note: "The main page we built for Rob, on TikTok, Instagram and YouTube",
-          stats: [
-            { value: "4K+", label: "Followers" },
-            { value: "2M+", label: "Likes" },
-          ],
-          links: [
-            { label: "TikTok", href: "https://www.tiktok.com/@rtb.reelz" },
-            { label: "Instagram", href: "https://www.instagram.com/rtblifestyle_" },
-            { label: "YouTube", href: "https://www.youtube.com/@rtbreelz" },
-          ],
-        },
       },
       {
         heading: "What were the results?",
@@ -487,22 +390,19 @@ export const campaigns: Campaign[] = [
         ],
       },
       {
-        heading: "Source",
-        step: 1,
+        heading: "Source: finding the moments",
         body: [
           "Nothing new was filmed. We went through his archive and pulled the strongest moments: supercar walkarounds and reveals, raw business takes and deal breakdowns, and Dubai lifestyle moments built to stop a scroll.",
         ],
       },
       {
-        heading: "Surface",
-        step: 2,
+        heading: "Surface: cutting for each feed",
         body: [
           "Each moment was cut for YouTube Shorts, Instagram Reels and TikTok, with tighter hooks and pacing built for short-form retention.",
         ],
       },
       {
-        heading: "Saturate",
-        step: 3,
+        heading: "Saturate: posting at volume",
         body: [
           "Clippers posted on their own pages and output ramped up fast: 5 clips on day one, then around 90 to 100 clips a day from day four through the second week. Every clip was reviewed before it could earn, and clippers were only paid on approved clips.",
         ],
@@ -555,11 +455,6 @@ export const campaigns: Campaign[] = [
     source: DASHBOARD,
     outcomes: ["2M+ additional views on the Family Ties YouTube channel"],
     highlight: "2M+ additional YouTube views",
-    spotlight: {
-      label: "Family Ties YouTube channel",
-      to: "+2M views",
-      note: "Extra views on the show's own channel, driven by the clips.",
-    },
     story: [
       {
         heading: "Who is Family Ties?",
@@ -572,34 +467,28 @@ export const campaigns: Campaign[] = [
         body: [
           "The brief was to get as much reach as possible out of very little source material. We worked from five guest episodes.",
         ],
-        media: {
-          kind: "people",
-          items: [
-            { name: "Big Zuu", img: "/case-studies/family-ties/big-zuu.webp", note: "Episode 8. BAFTA-winning chef, rapper and TV presenter, known for Big Zuu's Big Eats." },
-            { name: "JME", img: "/case-studies/family-ties/jme.webp", note: "Episode 13. Grime artist and co-founder of Boy Better Know." },
-            { name: "Harry Pinero", img: "/case-studies/family-ties/harry-pinero.webp", note: "Episode 29. Comedian and presenter, known for his viral street interviews." },
-            { name: "Max Khadar", img: "/case-studies/family-ties/max-khadar.webp", note: "Episode 30. Content creator and personality." },
-            { name: "Calfreezy", img: "/case-studies/family-ties/calfreezy.webp", note: "Episode 42. YouTuber from the Sidemen extended universe, known for football and lifestyle content." },
-          ],
-        },
+        points: [
+          "Episode 8 with Big Zuu, BAFTA-winning chef, rapper and TV presenter",
+          "Episode 13 with JME, grime artist and co-founder of Boy Better Know",
+          "Episode 29 with Harry Pinero, comedian and presenter known for his street interviews",
+          "Episode 30 with Max Khadar, content creator",
+          "Episode 42 with Calfreezy, YouTuber from the Sidemen extended universe",
+        ],
       },
       {
-        heading: "Source",
-        step: 1,
+        heading: "Source: finding the moments",
         body: [
           "Clippers pulled the strongest moments from each episode: the funniest exchanges, the most relatable stories and the debates most likely to stop a scroll.",
         ],
       },
       {
-        heading: "Surface",
-        step: 2,
+        heading: "Surface: cutting for each feed",
         body: [
           "Those moments were cut for fast feeds, with stronger hooks, tighter pacing and formats built for TikTok and Instagram Reels. Instead of betting on a handful of edits, the show got hundreds of angles on the same five episodes, each with a chance to reach a different audience.",
         ],
       },
       {
-        heading: "Saturate",
-        step: 3,
+        heading: "Saturate: posting at volume",
         body: [
           "The clips went out across a wide network of pages over 19 days, so the show kept showing up in the feeds where its audience already spends time. Every clip was reviewed before it could earn, and 495 were approved.",
         ],
@@ -672,22 +561,19 @@ export const campaigns: Campaign[] = [
         ],
       },
       {
-        heading: "Source",
-        step: 1,
+        heading: "Source: finding the moments",
         body: [
           "Clippers picked the strongest moments in both songs: the hooks, the chord changes and the lines most likely to make someone ask what they were listening to.",
         ],
       },
       {
-        heading: "Surface",
-        step: 2,
+        heading: "Surface: cutting for each feed",
         body: [
           "119 clips were built around those moments, with the artist and track name on every clip, so a viewer could find the song without searching for it.",
         ],
       },
       {
-        heading: "Saturate",
-        step: 3,
+        heading: "Saturate: posting at volume",
         body: [
           "The clips went out over five days, almost all on Instagram Reels, where the songs clearly landed. Every clip was reviewed before it could earn.",
         ],

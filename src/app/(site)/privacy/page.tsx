@@ -82,6 +82,11 @@ const sections: LegalSection[] = [
           The booking calendar on the <Link href="/book">book a call</Link> page is provided by Cal.com and loads from their servers. Cal.com
           may set cookies it needs for the booking to work, under its own privacy policy.
         </p>
+        <p>
+          Some case studies play video clips through Wistia. Nothing loads from Wistia until you press play. The player then runs with
+          viewer tracking turned off, and Wistia may store a small amount of data in your browser to play the video, under its own
+          privacy policy.
+        </p>
       </>
     ),
   },
@@ -95,6 +100,7 @@ const sections: LegalSection[] = [
           <li>Supabase, our database (servers in Frankfurt)</li>
           <li>Resend, which sends our emails</li>
           <li>Cal.com, which runs call booking</li>
+          <li>Wistia, which plays the video clips in some case studies</li>
           <li>Google Workspace, our email</li>
           <li>Cloudflare, which stores campaign videos shown in the dashboard</li>
         </ul>
