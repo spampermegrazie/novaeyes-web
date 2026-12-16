@@ -145,7 +145,8 @@ export const campaigns: Campaign[] = [
       { id: "8pmo6bcdkz", poster: "/case-studies/brave-cf/florin-flammer-1.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
       { id: "gmv4mlsysv", poster: "/case-studies/brave-cf/florin-flammer-2.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
     ],
-    visual: { kind: "logo", src: "/clients/brave-logo.webp", avatar: "/clients/brave-avatar-v2.webp", width: 1200, height: 294 },
+    // The big visual is BRAVE's champion with the belt (photo from Andrea, Dec 16); the small icon stays the logo.
+    visual: { kind: "portrait", src: "/clients/brave-fighter.webp", avatar: "/clients/brave-avatar-v2.webp", width: 896, height: 900 },
     publicApproved: true,
   },
   {
@@ -184,7 +185,8 @@ export const campaigns: Campaign[] = [
       "24,767,336 views from 5,297 clips at €0.30 per 1,000 views, inside our projection. Clips posted on day 7, the first day the footage was free, brought 10.19M views, 9.41M of them from a single YouTube Short.",
     next:
       "Start five to seven days before the event, and brief clippers on the locked footage in advance so the first free day hits even harder.",
-    visual: { kind: "logo", src: "/clients/oktagon-logo.webp", avatar: "/clients/oktagon-avatar-v2.webp", width: 700, height: 675 },
+    // The big visual is Oktagon's champion with the belt (photo from Andrea, Dec 16); the small icon stays the logo.
+    visual: { kind: "portrait", src: "/clients/oktagon-fighter.webp", avatar: "/clients/oktagon-avatar-v2.webp", width: 854, height: 900 },
     // Andrea confirmed Patrick's OK on Nov 12, 2026.
     publicApproved: true,
   },
@@ -295,8 +297,8 @@ export const campaigns: Campaign[] = [
       avatar: "/clients/familyties-avatar-v2.webp",
       width: 1081,
       height: 900,
-      // Three people side by side: wider and anchored at the top, so the faces sit high and large.
-      card: { box: "right-0 top-[9%] h-[80%] w-[76%]", glow: "-right-[10%] top-0 h-[90%] w-[88%]", top: true },
+      // Three people side by side: a wider box, so the group is as tall as the single portraits.
+      card: { box: "right-0 bottom-0 h-[82%] w-[72%]", glow: "-right-[12%] -bottom-[18%] h-[105%] w-[88%]" },
     },
     publicApproved: true,
   },
@@ -378,11 +380,10 @@ export const campaigns: Campaign[] = [
     // Photo from Andrea's Dec 16 set (the portrait with the horse), placed on Dardan as the one client without a portrait.
     visual: {
       kind: "portrait",
-      src: "/clients/dardan-v2.webp",
+      src: "/clients/dardan-v3.webp",
       avatar: "/clients/dardan-avatar.webp",
-      width: 866,
+      width: 672,
       height: 900,
-      card: { box: "right-0 top-[6%] h-[88%] w-[66%]", glow: "-right-[10%] top-0 h-[95%] w-[80%]", top: true },
     },
     publicApproved: true,
   },
