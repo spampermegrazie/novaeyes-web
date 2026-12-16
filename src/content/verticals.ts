@@ -311,11 +311,11 @@ export const verticals: Vertical[] = [
     campaignSlugs: ["family-ties"],
     title: "Podcast Clipping: Turn Episodes Into Reach",
     description:
-      "We turn podcast episodes into hundreds of clips across TikTok, Reels, Shorts and X. 5 Family Ties episodes became 1,083 clips and 7.2M views for $3,000.",
+      "We turn podcast episodes into hundreds of clips across TikTok, Reels, Shorts and X. 5 Family Ties episodes became 1,067 clips and 7.2M views for $3,000.",
     h1: "Podcast clipping",
     lead: [
       "Podcast clipping means turning your episodes into short clips that thousands of creators post on their own pages, so new people find your show. Your budget pays out per verified view.",
-      "We did this for the Family Ties podcast with Tobi Brown. Five episodes became 1,083 clips and 7.2 million views on a $3,000 budget, and the show's YouTube channel picked up 2 million extra views.",
+      "We did this for the Family Ties podcast with Tobi Brown. Five episodes became 1,067 clips and 7.2 million views on a $3,000 budget, and the show's YouTube channel picked up 2 million extra views.",
     ],
     sections: [
       {

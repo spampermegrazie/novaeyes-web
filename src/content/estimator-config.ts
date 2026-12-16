@@ -33,11 +33,11 @@ export const estimatorConfig = {
     { id: "logo", label: "Logo campaign", cpmLowUsd: 0.05, cpmHighUsd: 0.4 },
     // BRAVE CF $0.21, Oktagon 94 €0.36.
     { id: "sports", label: "Sports", cpmLowUsd: 0.2, cpmHighUsd: 0.6 },
-    // Family Ties $0.41.
+    // Family Ties $0.42.
     { id: "podcast", label: "Podcast", cpmLowUsd: 0.3, cpmHighUsd: 0.8 },
-    // Alex Schor $0.13, Sparkle $0.20, Dardan €0.79.
+    // Alex Schor $0.13, Sparkle $0.20, Dardan €0.75.
     { id: "music", label: "Music", cpmLowUsd: 0.15, cpmHighUsd: 0.9 },
-    // Alex Schor $0.13, Ahmed Amwell $0.31.
+    // Alex Schor $0.13, Ahmed Amwell $0.27.
     { id: "creator", label: "Creator or personal brand", cpmLowUsd: 0.15, cpmHighUsd: 0.6 },
     // No finished product campaign yet: product clips are made new, so priced above repurposed footage.
     { id: "product", label: "Product", cpmLowUsd: 0.3, cpmHighUsd: 1.2 },

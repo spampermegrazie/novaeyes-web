@@ -16,6 +16,11 @@ export const TAGS: Record<TagId, { label: string; icon: string }> = {
     label: "Podcast",
     icon: "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v3",
   },
+  legal: {
+    label: "Legal",
+    // Scales of justice: the post, the beam and two pans.
+    icon: "M12 3v18 M7 21h10 M4 7h16 M12 3l1.2 1.2 M6.5 7 3.5 13a3 3 0 0 0 6 0Z M17.5 7l-3 6a3 3 0 0 0 6 0Z",
+  },
   creator: {
     label: "Creator",
     icon: "M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z M4 21a8 8 0 0 1 16 0 M19 3l.6 1.4L21 5l-1.4.6L19 7l-.6-1.4L17 5l1.4-.6Z",
@@ -37,6 +42,19 @@ export function CaseTag({ tag }: { tag: TagId }) {
         <TagIcon tag={tag} />
       </span>
       {TAGS[tag].label}
+    </span>
+  );
+}
+
+/** A campaign that is still running. */
+export function LiveChip() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
+      <span aria-hidden className="relative flex h-1.5 w-1.5">
+        <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 motion-reduce:animate-none" />
+        <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      </span>
+      Ongoing
     </span>
   );
 }

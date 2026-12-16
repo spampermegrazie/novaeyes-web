@@ -34,13 +34,13 @@ Updated: 2026-11-17
 - What moves the CPM: your content, your niche, the platforms, how tight the audience targeting is, and how strict the brand rules are.
 
 ## What past campaigns cost
-- Past campaigns ran $0.13 to €0.79 per 1,000 views.
+- Past campaigns ran $0.13 to €0.75 per 1,000 views.
 - Alex Schor (music): $0.13 per 1,000 views, 189,974,866 views.
 - BRAVE CF (combat sports): $0.21 per 1,000 views, 52,131,046 views.
-- Sparkle (music): $0.20 per 1,000 views, 5.1M views from 119 clips in 5 days on a $1,000 budget.
-- Ahmed Amwell: $0.31 per 1,000 views, 8.0M views from 1,701 clips in 26 days.
-- Family Ties (podcast): $0.41 per 1,000 views, 7.2M views on a $3,000 budget.
-- Dardan (German rap): €0.79 per 1,000 views, 3.2M views from 559 clips in 24 days.
+- Sparkle (music): $0.20 per 1,000 views, 5.1M views from 118 clips in 5 days on a $1,000 budget.
+- Ahmed Amwell: $0.27 per 1,000 views, 9.2M views from 1,699 clips in 26 days.
+- Family Ties (podcast): $0.42 per 1,000 views, 7.2M views on a $3,000 budget.
+- Dardan (German rap): €0.75 per 1,000 views, 3.3M views from 559 clips in 24 days.
 
 ## Timing
 - Campaigns launch within 24 hours of the onboarding call.

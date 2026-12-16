@@ -8,7 +8,7 @@
 export type WistiaClip = { id: string; poster: string; group: string; label: string; landscape?: boolean };
 
 // The category tag shown with an icon on the case study cards and pages.
-export type TagId = "music" | "combat-sports" | "podcast" | "creator";
+export type TagId = "music" | "combat-sports" | "podcast" | "creator" | "legal";
 
 export type PlatformName = "YouTube Shorts" | "TikTok" | "Instagram Reels" | "X";
 
@@ -52,6 +52,8 @@ export type Campaign = {
   // Homepage visual: a tinted cut-out portrait for people, a white logo for brands.
   // Files live in public/clients. avatar is the small round image in the list.
   visual?: { kind: "portrait" | "logo"; src: string; avatar: string; width: number; height: number };
+  // A campaign still running: shown as live, with numbers so far and no final cost per 1,000 views.
+  ongoing?: boolean;
   // Whether the client has approved naming them with figures in public material.
   // The live site already names the approved ones; new ones need approval first.
   publicApproved: boolean;
@@ -216,32 +218,33 @@ export const campaigns: Campaign[] = [
     category: "Business, luxury lifestyle",
     vertical: "business",
     summary:
-      "We turned the YouTube catalog of Dubai supercar entrepreneur Ahmed Amwell into 8 million views across YouTube Shorts, Instagram Reels and TikTok, from 1,701 clips in 26 days.",
-    views: 8_000_170,
-    viewsLabel: "8.0M",
-    cpmUsd: 0.31,
-    clips: 1_701,
+      "We turned the YouTube catalog of Dubai supercar entrepreneur Ahmed Amwell into 9.2 million views across YouTube Shorts, TikTok and Instagram Reels, from 1,699 clips in 26 days.",
+    views: 9_273_584,
+    viewsLabel: "9.2M",
+    // Same spend as before the December 16 re-import, over the new view count.
+    cpmUsd: 0.27,
+    clips: 1_699,
     timeframe: "26 days",
-    period: "April 25 to May 20, 2026",
+    period: "April 26 to May 21, 2026",
     platforms: [
-      { name: "YouTube Shorts", views: 5_914_112, clips: 1_087 },
-      { name: "Instagram Reels", views: 1_143_189, clips: 365 },
-      { name: "TikTok", views: 942_869, clips: 249 },
+      { name: "YouTube Shorts", views: 6_135_049, clips: 1_092 },
+      { name: "TikTok", views: 1_923_430, clips: 248 },
+      { name: "Instagram Reels", views: 1_215_105, clips: 359 },
     ],
-    engagementPct: 1.6,
+    engagementPct: 1.7,
     source: DASHBOARD,
     outcomes: [],
-    highlight: "An existing YouTube catalog turned into 8M short-form views",
+    highlight: "An existing YouTube catalog turned into 9.2M short-form views",
     tag: "creator",
-    headline: "8M views from videos he had already made.",
+    headline: "9.2M views from videos he had already made.",
     challenge:
       "Ahmed Amwell, founder of Luxury Supercar Rentals Dubai, had a full YouTube catalog and over 2 million followers on both Instagram and TikTok. His long videos were only reaching people who already followed him.",
     read:
       "Most creators are sitting on hours of footage that has already proven itself. The fastest reach is not new content, it is the catalog, cut short and put in front of people who have never seen it.",
     play:
-      "Clippers cut his supercar reveals, deal breakdowns and Dubai lifestyle moments for YouTube Shorts, Instagram Reels and TikTok, reaching about 100 clips a day by day four. Only approved clips were paid.",
+      "Clippers cut his supercar reveals, deal breakdowns and Dubai lifestyle moments for YouTube Shorts, TikTok and Instagram Reels, reaching about 100 clips a day by day four. Only approved clips were paid.",
     outcome:
-      "8,000,170 views from 1,701 clips in 26 days at $0.31 per 1,000 views. 1,551 clips were never paid and still brought in 4.2M views, more than half the total.",
+      "9,273,584 views from 1,699 clips in 26 days at $0.27 per 1,000 views. 1,594 clips were never paid and still brought in 5.0M views, more than half the total.",
     visual: { kind: "portrait", src: "/clients/ahmed.webp", avatar: "/clients/ahmed-avatar.webp", width: 785, height: 900 },
     publicApproved: true,
   },
@@ -251,24 +254,24 @@ export const campaigns: Campaign[] = [
     category: "Entertainment, podcast",
     vertical: "podcast",
     summary:
-      "We clipped five episodes of the Family Ties podcast, with Tobi Brown of the Sidemen, into 1,083 short clips. They brought in 7.2 million views in 19 days.",
-    views: 7_235_433,
+      "We clipped five episodes of the Family Ties podcast, with Tobi Brown of the Sidemen, into 1,067 short clips. They brought in 7.2 million views in 19 days.",
+    views: 7_218_697,
     viewsLabel: "7.2M",
-    cpmUsd: 0.41,
+    cpmUsd: 0.42,
     spendUsd: 3_000,
-    clips: 1_083,
+    clips: 1_067,
     timeframe: "19 days",
     period: "March 12 to 30, 2026",
     platforms: [
-      { name: "TikTok", views: 5_076_880, clips: 654 },
-      { name: "Instagram Reels", views: 2_158_553, clips: 429 },
+      { name: "TikTok", views: 5_083_474, clips: 648 },
+      { name: "Instagram Reels", views: 2_135_223, clips: 419 },
     ],
     engagementPct: 7.2,
     source: DASHBOARD,
     outcomes: ["2M+ additional views on the Family Ties YouTube channel"],
     highlight: "2M+ additional YouTube views",
     tag: "podcast",
-    headline: "Five episodes, 1,083 clips, 7.2M views.",
+    headline: "Five episodes, 1,067 clips, 7.2M views.",
     challenge:
       "Family Ties, the weekly podcast hosted by brothers Manny, Jed and Tobi Brown, Tobi being one of the Sidemen, wanted as much reach as possible out of five guest episodes.",
     read:
@@ -276,7 +279,7 @@ export const campaigns: Campaign[] = [
     play:
       "Clippers pulled the funniest exchanges, the most relatable stories and the debates from episodes with Big Zuu, JME, Harry Pinero, Max Khadar and Calfreezy, and cut them for TikTok and Instagram Reels.",
     outcome:
-      "7,235,433 views from 1,083 clips in 19 days at $0.41 per 1,000 views, with 7.2% engagement. The top 10 clips brought 53% of the views, and the show's YouTube channel gained 2M+ extra views.",
+      "7,218,697 views from 1,067 clips in 19 days at $0.42 per 1,000 views, with 7.2% engagement. The top 10 clips brought 53% of the views, and the show's YouTube channel gained 2M+ extra views.",
     visual: { kind: "portrait", src: "/clients/familyties.webp", avatar: "/clients/familyties-avatar.webp", width: 900, height: 581 },
     publicApproved: true,
   },
@@ -286,22 +289,22 @@ export const campaigns: Campaign[] = [
     category: "Music, R&B",
     vertical: "music",
     summary:
-      "We took two singles from Sparkle's Obstacle Course EP, Easy and We Are Ready, and ran a short audio clipping campaign. 119 clips brought in 5.1 million views on a $1,000 budget.",
-    views: 5_118_917,
+      "We took two singles from Sparkle's Obstacle Course EP, Easy and We Are Ready, and ran a short audio clipping campaign. 118 clips brought in 5.1 million views on a $1,000 budget.",
+    views: 5_118_893,
     viewsLabel: "5.1M",
     cpmUsd: 0.2,
     spendUsd: 1_000,
-    clips: 119,
+    clips: 118,
     timeframe: "5 days",
     period: "May 25 to 29, 2026",
     platforms: [
-      { name: "Instagram Reels", views: 5_099_928, clips: 109 },
+      { name: "Instagram Reels", views: 5_099_904, clips: 108 },
       { name: "TikTok", views: 18_989, clips: 10 },
     ],
     engagementPct: 3.9,
     source: DASHBOARD,
     outcomes: [],
-    highlight: "43,016 average views per clip",
+    highlight: "43,380 average views per clip",
     tag: "music",
     headline: "A $1,000 campaign that reached 190 times her following.",
     challenge:
@@ -309,9 +312,9 @@ export const campaigns: Campaign[] = [
     read:
       "In music the clip exists to get the song heard. With strong hooks, a small and focused campaign can move faster than a big one, as long as every clip names the artist and the track.",
     play:
-      "119 clips built around the hooks of Easy and We Are Ready, with the artist and track name on every clip, posted over five days, almost all on Instagram Reels.",
+      "118 clips built around the hooks of Easy and We Are Ready, with the artist and track name on every clip, posted over five days, almost all on Instagram Reels.",
     outcome:
-      "5,118,917 views on a $1,000 budget, at $0.20 per 1,000 views. 93% of the views came from clips posted on two days.",
+      "5,118,893 views on a $1,000 budget, at $0.20 per 1,000 views. 93% of the views came from clips posted on two days.",
     visual: { kind: "portrait", src: "/clients/sparkle.webp", avatar: "/clients/sparkle-avatar.webp", width: 356, height: 510 },
     publicApproved: true,
   },
@@ -323,23 +326,24 @@ export const campaigns: Campaign[] = [
     category: "Music, German rap",
     vertical: "music",
     summary:
-      "We ran a music clipping campaign for Erinnerung, the single and music video by German rapper Dardan. 559 clips brought in 3.2 million views in 24 days, mostly on Instagram Reels.",
-    views: 3_172_152,
-    viewsLabel: "3.2M",
-    cpmLabel: "€0.79",
+      "We ran a music clipping campaign for Erinnerung, the single and music video by German rapper Dardan. 559 clips brought in 3.3 million views in 24 days, mostly on Instagram Reels.",
+    views: 3_326_056,
+    viewsLabel: "3.3M",
+    // Same spend as before the December 16 re-import, over the new view count.
+    cpmLabel: "€0.75",
     clips: 559,
     timeframe: "24 days",
     period: "September 2 to 25, 2026",
     platforms: [
-      { name: "Instagram Reels", views: 2_900_343, clips: 282 },
-      { name: "TikTok", views: 271_809, clips: 277 },
+      { name: "Instagram Reels", views: 3_047_273, clips: 282 },
+      { name: "TikTok", views: 278_783, clips: 277 },
     ],
-    engagementPct: 4.1,
+    engagementPct: 4.2,
     source: DASHBOARD,
     outcomes: [],
-    highlight: "3.2M views for a German rap single in 24 days",
+    highlight: "3.3M views for a German rap single in 24 days",
     tag: "music",
-    headline: "3.2M views for a German rap single, and a lesson in testing formats first.",
+    headline: "3.3M views for a German rap single, and a lesson in testing formats first.",
     challenge:
       "Erinnerung is a German rap song about love and loss, with its own music video. The client asked us to lean into the love theme, and every edit had to match the mood of the song.",
     read:
@@ -352,9 +356,53 @@ export const campaigns: Campaign[] = [
       "Late night drive POV clips with the lyrics",
     ],
     outcome:
-      "3,172,152 views from 559 clips in 24 days at €0.79 per 1,000 views. 69% of the views came in the final week, once the formats clicked.",
+      "3,326,056 views from 559 clips in 24 days at €0.75 per 1,000 views. 70% of the views came in the final week, once the formats clicked.",
     next:
       "Test formats with a small group of clippers before the full launch, so the slow start happens before the budget does.",
+    publicApproved: true,
+  },
+  {
+    // Ongoing. Written from the dashboard (client Meta-Klage) and the clipper brief, numbers as of Dec 16, 2026.
+    // Views count every posted clip, as on the other case studies; only approved clips are paid.
+    // No visual yet: add a white logo at public/clients/metaklage.webp and metaklage-avatar.webp, then a visual line.
+    slug: "meta-klage",
+    client: "Meta-Klage",
+    category: "Legal, consumer class action",
+    vertical: "brand",
+    ongoing: true,
+    summary:
+      "An ongoing German-language clipping campaign for Meta-Klage, which helps people in Germany check whether they can claim compensation from Meta over how their data was tracked. Since October 9, 2026, 2,197 clips have brought in 2.75 million views, each one reviewed against a strict brief.",
+    views: 2_750_303,
+    viewsLabel: "2.7M",
+    clips: 2_197,
+    timeframe: "Live since October 2026",
+    period: "Since October 9, 2026",
+    platforms: [
+      { name: "Instagram Reels", views: 1_533_388, clips: 415 },
+      { name: "TikTok", views: 790_950, clips: 627 },
+      { name: "YouTube Shorts", views: 425_965, clips: 1_155 },
+    ],
+    engagementPct: 1.7,
+    source: `${DASHBOARD} Ongoing, numbers as of December 16, 2026.`,
+    outcomes: [],
+    highlight: "Live since October: 2.7M views in German, every clip reviewed",
+    tag: "legal",
+    headline: "A class action in 30 seconds, in German, without a single false promise.",
+    challenge:
+      "Meta-Klage helps people in Germany check, for free, whether they can claim compensation from Meta over how their personal data was tracked on Facebook and Instagram. It needed reach in Germany, in German, without one clip overpromising what a lawsuit can deliver.",
+    read:
+      "In legal, a viral clip that overpromises does more damage than no clip at all. Reach only counts when the hook is true and the people watching can actually sign up.",
+    play:
+      "Clippers work only from Meta-Klage's own footage, for an audience in Germany, with the Meta-Klage logo on every video and the sign-up link in every bio. Every clip is reviewed before it is paid.",
+    playPoints: [
+      "Hooks must be factually correct: no promise that everyone gets money, no euro amounts",
+      "Accurate German subtitles, kept away from faces",
+      "Most of the audience has to be in Germany, or the clip is not paid",
+      "At least 1% engagement before a clip is approved",
+    ],
+    outcome:
+      "So far 2,750,303 views from 2,197 clips across Instagram Reels, TikTok and YouTube Shorts. 397 clips met every rule and were approved, 1,276 are in review and 524 were turned down. Only approved clips are paid; the views include every clip posted.",
+    next: "New scripted shorts, streamer clips and creator footage are on the way, and each drop opens a new round of clips.",
     publicApproved: true,
   },
 ];

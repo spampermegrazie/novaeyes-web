@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "Which platform is best for clipping?",
-    a: `It depends on the goal. YouTube Shorts brought the most views (${m(b.platforms[0].views)}) and the highest median per clip (${n(b.platforms[0].median)}), so it is the steadiest. Instagram Reels had the highest average per clip (${n(b.platforms[1].avg)}) but the lowest median (${n(b.platforms[1].median)}), so it is the most hit-driven. TikTok had by far the best engagement at ${eng(b.platforms[2].engagement, b.platforms[2].views)}.`,
+    a: `It depends on the goal. YouTube Shorts brought the most views (${m(b.platforms[0].views)}) and the highest median per clip (${n(b.platforms[0].median)}), so it is the steadiest. Instagram Reels had the lowest median (${n(b.platforms[1].median)}) against an average of ${n(b.platforms[1].avg)}, so it is the most hit-driven. TikTok had by far the best engagement at ${eng(b.platforms[2].engagement, b.platforms[2].views)}.`,
   },
   {
     q: "Why do clipping campaigns post so many clips?",
@@ -101,7 +101,7 @@ export default function ClippingBenchmarks() {
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
             <p>
-              The median clip got {n(b.medianViewsPerClip)} views. The average was {n(b.avgViewsPerClip)}, sixteen times higher, because a
+              The median clip got {n(b.medianViewsPerClip)} views. The average was {n(b.avgViewsPerClip)}, {Math.round(b.avgViewsPerClip / b.medianViewsPerClip)} times higher, because a
               small number of clips break out and pull it up. {pctOf(b.zeroViewClips, b.clips)}% of clips got no views at all.
             </p>
             <p>
@@ -156,7 +156,7 @@ export default function ClippingBenchmarks() {
               },
               {
                 t: "Instagram Reels: the most hit-driven",
-                d: `The highest average per clip but the lowest median (${n(b.platforms[1].median)}). Most Reels stay small and a few go very big. Music campaigns did best here.`,
+                d: `The lowest median clip (${n(b.platforms[1].median)} views) against an average of ${n(b.platforms[1].avg)}. Most Reels stay small and a few go very big. Music campaigns did best here.`,
               },
               {
                 t: "TikTok: the most engaged",

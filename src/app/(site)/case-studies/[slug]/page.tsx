@@ -9,7 +9,7 @@ import { Breadcrumb, CONTAINER, Eyebrow, H1_CLASS } from "@/components/page-kit"
 import { CountUp } from "@/components/ui/count-up";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { CaseCard } from "@/components/campaign-card";
-import { CaseTag } from "@/components/case-tag";
+import { CaseTag, LiveChip } from "@/components/case-tag";
 import { WistiaClips } from "@/components/wistia-clips";
 import { caseGraphics } from "@/components/case-graphics/graphics";
 
@@ -35,7 +35,7 @@ export async function generateMetadata(props: PageProps<"/case-studies/[slug]">)
   const cpm = cpmText(c);
   return {
     title: `${c.client} Clipping Case Study: ${c.viewsLabel} Views`,
-    description: `How NovaEyes delivered ${c.viewsLabel} short-form views for ${c.client}${cpm ? ` at ${cpm} per 1,000 views` : ""}. ${c.highlight}.`,
+    description: `${c.ongoing ? "Ongoing: how NovaEyes is delivering" : "How NovaEyes delivered"} ${c.viewsLabel} short-form views for ${c.client}${cpm ? ` at ${cpm} per 1,000 views` : ""}. ${c.highlight}.`,
     alternates: { canonical: `/case-studies/${c.slug}` },
   };
 }
@@ -49,7 +49,8 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
   const stats = [
     cpm ? { label: "per 1,000 views", value: cpm } : null,
     c.clips !== undefined ? { label: "clips", value: c.clips.toLocaleString("en-US") } : null,
-    c.timeframe ? { label: "timeframe", value: c.timeframe } : null,
+    c.timeframe && !c.ongoing ? { label: "timeframe", value: c.timeframe } : null,
+    c.ongoing && c.engagementPct !== undefined ? { label: "engagement", value: `${c.engagementPct}%` } : null,
   ].filter((s): s is { label: string; value: string } => s !== null);
   const exact = c.views % 100_000 !== 0 ? c.views.toLocaleString("en-US") : c.viewsLabel;
   const v = c.visual;
@@ -109,6 +110,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
           <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies" }, { name: c.client }]} />
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <CaseTag tag={c.tag} />
+            {c.ongoing && <LiveChip />}
             {c.period && <span className="text-sm text-muted">{c.period}</span>}
           </div>
           <h1 className={`mt-5 ${H1_CLASS}`}>{c.client}</h1>
@@ -116,7 +118,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
           <p className="mt-12 font-display text-6xl leading-none font-bold tracking-tight tabular-nums sm:text-8xl">
             <CountUp value={exact} />
           </p>
-          <p className="mt-3 text-muted">views</p>
+          <p className="mt-3 text-muted">{c.ongoing ? "views so far" : "views"}</p>
           {stats.length > 0 && (
             <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
               {stats.map((s) => (
@@ -137,8 +139,8 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
               { label: "The challenge", body: c.challenge },
               { label: "Our read", body: c.read, lead: true },
               { label: "The play", body: c.play, points: c.playPoints },
-              { label: "The outcome", body: c.outcome },
-              ...(c.next ? [{ label: "Next time", body: c.next }] : []),
+              { label: c.ongoing ? "So far" : "The outcome", body: c.outcome },
+              ...(c.next ? [{ label: c.ongoing ? "Coming up" : "Next time", body: c.next }] : []),
             ].map((row) => (
               <div key={row.label} className="grid grid-cols-1 gap-3 border-b border-line py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 md:py-12">
                 <dt className={`font-display text-sm font-semibold ${row.lead ? "text-accent" : "text-muted"}`}>{row.label}</dt>

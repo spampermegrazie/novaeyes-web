@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cpmText, type Campaign } from "@/content/campaigns";
-import { CaseTag } from "./case-tag";
+import { CaseTag, LiveChip } from "./case-tag";
 
 // A case study as a big card: the client's portrait or logo in the glow, the tag, the views,
 // one result line. Two to a row on the case studies page.
@@ -42,10 +42,11 @@ export function CaseCard({ campaign: c, as: Heading = "h2", wide = false }: { ca
       )}
       <div className="flex items-center gap-3">
         <CaseTag tag={c.tag} />
+        {c.ongoing && <LiveChip />}
       </div>
       <Heading className="mt-5 font-display text-2xl font-semibold transition-colors group-hover:text-accent">{c.client}</Heading>
       <p className={`mt-auto pt-12 font-display font-bold tracking-tight tabular-nums ${wide ? "text-6xl sm:text-8xl" : "text-6xl sm:text-7xl"}`}>{c.viewsLabel}</p>
-      <p className="mt-1 text-sm text-muted">views</p>
+      <p className="mt-1 text-sm text-muted">{c.ongoing ? "views so far" : "views"}</p>
       <p className="mt-5 max-w-[19rem] leading-relaxed text-fg/85">{c.highlight}</p>
       <p className="mt-3 text-sm text-muted">{facts.join(", ")}</p>
     </Link>

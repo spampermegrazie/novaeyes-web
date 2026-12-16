@@ -146,7 +146,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How is this different from paid ads?",
-        a: "Paid social ads often cost several dollars per 1,000 impressions. Our past campaigns ran between $0.13 and $0.41 per 1,000 views. The clips are organic posts on real creator pages, so the best ones keep getting pushed by the algorithm after they go up.",
+        a: "Paid social ads often cost several dollars per 1,000 impressions. Our past campaigns ran between $0.13 and €0.75 per 1,000 views. The clips are organic posts on real creator pages, so the best ones keep getting pushed by the algorithm after they go up.",
       },
       {
         q: "Why not build a clipping team in house?",

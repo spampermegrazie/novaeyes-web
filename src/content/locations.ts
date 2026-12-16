@@ -119,7 +119,7 @@ export const locations: Location[] = [
     faqs: [
       {
         q: "Have you run campaigns for UK creators?",
-        a: "Yes. The Family Ties podcast, with Tobi Brown of the Sidemen, reached 7.2 million views at $0.41 per 1,000 views from 1,083 clips, and picked up more than 2 million extra YouTube views.",
+        a: "Yes. The Family Ties podcast, with Tobi Brown of the Sidemen, reached 7.2 million views at $0.42 per 1,000 views from 1,067 clips, and picked up more than 2 million extra YouTube views.",
       },
       {
         q: "Can I target only viewers in the UK?",
@@ -170,7 +170,7 @@ export const locations: Location[] = [
       },
       {
         q: "Have you run campaigns in Germany?",
-        a: "Yes. Oktagon MMA reached 20.8 million views in 19 days around its Frankfurt event, from 5,297 clips. We also run German-language campaigns for brands in the DACH region.",
+        a: "Yes. Oktagon MMA reached 20.8 million views in 19 days around its Frankfurt event, from 5,297 clips. Dardan's German rap single Erinnerung reached 3.3 million views, and our ongoing campaign for Meta-Klage, a German class action against Meta, has passed 2.7 million views in German, with every clip checked for factual hooks.",
       },
       {
         q: "How do German ad rules affect clips?",

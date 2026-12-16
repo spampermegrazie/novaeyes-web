@@ -172,15 +172,16 @@ function Rob() {
 /* Ahmed Amwell: his catalog runs as a film strip, and splits into three feeds. */
 const AHMED_FRAMES = ["Supercar reveal", "Deal breakdown", "Dubai lifestyle", "Business take", "Walkaround", "Real estate"];
 const AHMED_FEEDS = [
-  { name: "YouTube Shorts", views: 5_914_112, clips: 1_087 },
-  { name: "Instagram Reels", views: 1_143_189, clips: 365 },
-  { name: "TikTok", views: 942_869, clips: 249 },
+  { name: "YouTube Shorts", views: 6_135_049, clips: 1_092 },
+  { name: "TikTok", views: 1_923_430, clips: 248 },
+  { name: "Instagram Reels", views: 1_215_105, clips: 359 },
 ];
+const AHMED_TOTAL = 9_273_584;
 
 function Ahmed() {
   const frames = [...AHMED_FRAMES, ...AHMED_FRAMES, ...AHMED_FRAMES, ...AHMED_FRAMES];
   return (
-    <Frame title="One catalog, three feeds." muted="8 million views without filming anything new." source={DASH}>
+    <Frame title="One catalog, three feeds." muted="9.2 million views without filming anything new." source={DASH}>
       <div aria-hidden className="relative overflow-hidden rounded-xl border border-line bg-bg py-3 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
         <div className="cg-loop flex w-max gap-3 px-3 [animation:cg-strip_36s_linear_infinite]">
           {frames.map((f, i) => (
@@ -202,7 +203,7 @@ function Ahmed() {
             <div className="mt-2 h-3 overflow-hidden rounded-full bg-line">
               <div
                 className={`cg-w h-full rounded-full ${i === 0 ? "bg-accent shadow-[0_0_14px_rgb(var(--glow)/0.55)]" : "bg-accent/45"}`}
-                style={{ width: `${(f.views / 8_000_170) * 100}%`, ...v({ "--d": `${0.3 + i * 0.2}s` }) }}
+                style={{ width: `${(f.views / AHMED_TOTAL) * 100}%`, ...v({ "--d": `${0.3 + i * 0.2}s` }) }}
               />
             </div>
           </div>
@@ -212,23 +213,23 @@ function Ahmed() {
   );
 }
 
-/* Family Ties: every clip as a square; ten of them carry half the views. 57 x 19 = 1,083. */
+/* Family Ties: every clip as a square; ten of them carry half the views. 1,067 squares, 57 to a row. */
 function FamilyTies() {
   const COLS = 57;
-  const kinds = [...Array<string>(10).fill("top"), ...Array<string>(646).fill("tiktok"), ...Array<string>(427).fill("ig")];
+  const kinds = [...Array<string>(10).fill("top"), ...Array<string>(640).fill("tiktok"), ...Array<string>(417).fill("ig")];
   const path = (kind: string) =>
     kinds.map((k, i) => (k === kind ? `M${(i % COLS) * 10} ${Math.floor(i / COLS) * 10}h8v8h-8z` : "")).join("");
   return (
-    <Frame title="Five episodes, 1,083 clips." muted="Ten of them brought more than half the views." source={DASH}>
+    <Frame title="Five episodes, 1,067 clips." muted="Ten of them brought more than half the views." source={DASH}>
       <div className="cg-wipe">
-        <svg viewBox="0 0 568 188" role="img" aria-label="1,083 clips: 654 on TikTok, 429 on Instagram Reels. The top 10 clips brought 53% of the 7.2 million views." className="w-full">
+        <svg viewBox="0 0 568 188" role="img" aria-label="1,067 clips: 648 on TikTok, 419 on Instagram Reels. The top 10 clips brought 53% of the 7.2 million views." className="w-full">
           <path d={path("tiktok")} fill="rgb(59 130 246 / 0.42)" />
           <path d={path("ig")} fill="rgb(59 130 246 / 0.15)" />
           <path d={path("top")} fill="#bfdbfe" className="cg-loop [animation:cg-pulse_2.2s_ease-in-out_infinite]" style={{ filter: "drop-shadow(0 0 4px rgb(59 130 246))" }} />
         </svg>
       </div>
       <div className="mt-8 flex items-end justify-between gap-6">
-        <Stat value="1,083" label="clips from five episodes" />
+        <Stat value="1,067" label="clips from five episodes" />
         <div className="cg-fade text-right" style={v({ "--d": "1.6s" })}>
           <Stat value="53%" label="of views from the top 10" accent />
         </div>
@@ -240,7 +241,7 @@ function FamilyTies() {
 /* Sparkle: her following as a dot, the campaign's reach as the circle around it. */
 function Sparkle() {
   const followers = 27_000;
-  const views = 5_118_917;
+  const views = 5_118_893;
   const small = Math.sqrt(followers / views);
   return (
     <Frame title="27K followers. 5.1M views." muted="An audience 190 times her own." source={`${DASH} Follower count at launch from the original NovaEyes case study.`}>
@@ -265,7 +266,7 @@ function Sparkle() {
           </div>
           <div className="cg-fade flex items-center gap-4" style={v({ "--d": "1.2s" })}>
             <span aria-hidden className="h-3 w-3 shrink-0 rounded-full border border-accent bg-accent/30" />
-            <Stat value="5.1M" label="views from 119 clips in five days" accent />
+            <Stat value="5.1M" label="views from 118 clips in five days" accent />
           </div>
         </div>
       </div>
@@ -275,8 +276,8 @@ function Sparkle() {
 
 /* Dardan: cumulative views, flat for ten days, then the climb. */
 const DARDAN = [
-  1_261, 4_141, 4_278, 10_533, 21_842, 16_664, 35_743, 7_520, 56_678, 9_501, 105_596, 87_561, 110_168, 147_223, 173_188, 125_913,
-  67_524, 336_946, 247_587, 255_181, 392_231, 387_566, 485_480, 81_827,
+  1_261, 3_469, 4_950, 9_707, 21_920, 17_313, 35_561, 7_801, 55_188, 10_991, 105_596, 87_561, 111_061, 155_988, 175_011, 126_537,
+  76_887, 322_345, 277_171, 264_034, 373_760, 433_867, 556_682, 91_395,
 ];
 
 function Dardan() {
@@ -289,8 +290,8 @@ function Dardan() {
   const [ex, ey] = pts[pts.length - 1];
   const [tx, ty] = pts[9];
   return (
-    <Frame title="Slow, then all at once." muted="69% of the views came in the final week." source={DASH}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative views, September 2 to 25, 2026: 168,161 after ten days, 3,172,152 by the end" className="w-full overflow-visible">
+    <Frame title="Slow, then all at once." muted="70% of the views came in the final week." source={DASH}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative views, September 2 to 25, 2026: 168,161 after ten days, 3,326,056 by the end" className="w-full overflow-visible">
         <path d={`${line}L${W} ${H}L0 ${H}Z`} className="cg-fade" fill="rgb(59 130 246 / 0.12)" style={v({ "--d": "1.6s" })} />
         <path d={line} pathLength={1} className="cg-draw" fill="none" stroke="#3b82f6" strokeWidth={3} strokeLinejoin="round" style={v({ "--len": 1 })} />
         <circle cx={tx} cy={ty} r={5} fill="#0d0d12" stroke="#3b82f6" strokeWidth={2} />
@@ -299,7 +300,56 @@ function Dardan() {
       <div className="mt-6 flex items-end justify-between gap-6">
         <Stat value="168K" label="views after ten days" />
         <div className="text-right">
-          <Stat value="3.17M" label="views after 24 days" accent />
+          <Stat value="3.33M" label="views after 24 days" accent />
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+/* Meta-Klage, ongoing: the brief every clip is checked against, and where the clips stand today. */
+const MK_RULES = [
+  "Audience mostly in Germany",
+  "Hook factually correct, no promised payouts",
+  "Accurate German subtitles",
+  "Meta-Klage logo and sign-up link",
+];
+const MK_STATUS = [
+  { label: "approved and paid", value: 397, tone: "bg-accent shadow-[0_0_10px_rgb(var(--glow))]" },
+  { label: "in review", value: 1_276, tone: "bg-accent/40 cg-loop [animation:cg-pulse_2.2s_ease-in-out_infinite]" },
+  { label: "turned down", value: 524, tone: "bg-white/15" },
+];
+
+function MetaKlage() {
+  return (
+    <Frame title="Every clip checked against the brief." muted="Still running. Numbers as of December 16, 2026." source={DASH}>
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
+        <ul className="space-y-5">
+          {MK_RULES.map((r, i) => (
+            <li key={r} className="cg-fade flex items-center gap-4" style={v({ "--d": `${0.2 + i * 0.18}s` })}>
+              <span className="cg-pop flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/60 bg-accent/15 shadow-[0_0_18px_rgb(var(--glow)/0.35)]" style={v({ "--d": `${0.35 + i * 0.18}s` })}>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 text-accent" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+              <span className="text-fg/85">{r}</span>
+            </li>
+          ))}
+        </ul>
+        <div>
+          <p className="cg-fade font-display text-6xl font-bold tracking-tight tabular-nums sm:text-7xl" style={v({ "--d": "1s" })}>
+            2,197
+          </p>
+          <p className="mt-2 text-muted">clips posted since October 9</p>
+          <ul className="mt-8 space-y-4">
+            {MK_STATUS.map((st, i) => (
+              <li key={st.label} className="cg-fade flex items-baseline gap-3" style={v({ "--d": `${1.2 + i * 0.15}s` })}>
+                <span aria-hidden className={`relative top-[-0.1em] h-2.5 w-2.5 shrink-0 rounded-full ${st.tone}`} />
+                <span className="font-display text-xl font-bold tabular-nums">{fmt(st.value)}</span>
+                <span className="text-sm text-muted">{st.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Frame>
@@ -315,4 +365,5 @@ export const caseGraphics: Record<string, () => JSX.Element> = {
   "family-ties": FamilyTies,
   sparkle: Sparkle,
   dardan: Dardan,
+  "meta-klage": MetaKlage,
 };
