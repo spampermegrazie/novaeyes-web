@@ -25,11 +25,10 @@ function stats(c: Campaign) {
   const cpm = cpmText(c);
   if (cpm) out.push({ label: "Per 1,000 views", value: cpm });
   if (c.clips !== undefined) out.push({ label: "Clips", value: c.clips.toLocaleString("en-US") });
-  // A running campaign has no timeframe yet: show its engagement and that it is still live instead.
-  if (c.ongoing) {
-    if (c.engagementPct !== undefined) out.push({ label: "Engagement", value: `${c.engagementPct}%` });
-    out.push({ label: "Status", value: "Ongoing" });
-  } else if (c.timeframe) out.push({ label: "Timeframe", value: c.timeframe });
+  if (c.extraStat) out.push(c.extraStat);
+  // A running campaign has no timeframe yet: show that it is still live instead.
+  if (c.ongoing) out.push({ label: "Status", value: "Ongoing" });
+  else if (c.timeframe) out.push({ label: "Timeframe", value: c.timeframe });
   return out;
 }
 

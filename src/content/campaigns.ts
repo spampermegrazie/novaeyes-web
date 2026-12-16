@@ -63,6 +63,8 @@ export type Campaign = {
   };
   // A campaign still running: shown as live, with numbers so far and no final cost per 1,000 views.
   ongoing?: boolean;
+  // One more headline number, shown after clips on the homepage and the case study, so every campaign has three.
+  extraStat?: { label: string; value: string };
   // Whether the client has approved naming them with figures in public material.
   // The live site already names the approved ones; new ones need approval first.
   publicApproved: boolean;
@@ -198,6 +200,8 @@ export const campaigns: Campaign[] = [
     summary:
       "We built Rob The Bank a fully branded content engine from scratch: dedicated pages, 430 hand-picked clips and a funnel that turned attention into digital product sales.",
     views: 9_771_551,
+    // 9,771,551 views over 430 clips.
+    extraStat: { label: "Views per clip", value: "22.7K" },
     viewsLabel: "9.7M",
     clips: 430,
     timeframe: "4 months",
@@ -408,6 +412,8 @@ export const campaigns: Campaign[] = [
       { name: "YouTube Shorts", views: 425_965, clips: 1_155 },
     ],
     engagementPct: 1.7,
+    // Distinct clippers who posted for the campaign, from the dashboard on Dec 16, 2026.
+    extraStat: { label: "Clippers", value: "285" },
     source: `${DASHBOARD} Ongoing, numbers as of December 16, 2026.`,
     outcomes: [],
     highlight: "Live since October: 2.7M views in German, every clip reviewed",

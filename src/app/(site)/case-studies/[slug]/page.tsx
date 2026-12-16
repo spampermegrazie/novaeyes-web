@@ -49,8 +49,8 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
   const stats = [
     cpm ? { label: "per 1,000 views", value: cpm } : null,
     c.clips !== undefined ? { label: "clips", value: c.clips.toLocaleString("en-US") } : null,
+    c.extraStat ? { label: c.extraStat.label.toLowerCase(), value: c.extraStat.value } : null,
     c.timeframe && !c.ongoing ? { label: "timeframe", value: c.timeframe } : null,
-    c.ongoing && c.engagementPct !== undefined ? { label: "engagement", value: `${c.engagementPct}%` } : null,
   ].filter((s): s is { label: string; value: string } => s !== null);
   const exact = c.views % 100_000 !== 0 ? c.views.toLocaleString("en-US") : c.viewsLabel;
   const v = c.visual;
