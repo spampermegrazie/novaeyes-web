@@ -1,3 +1,4 @@
+import { getBlackouts, isBlackedOut } from "@/lib/blackouts";
 import { createCalBooking, getCalEvent } from "@/lib/cal";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
@@ -46,8 +47,11 @@ export async function POST(request: Request) {
   }
   if (!validZone(timeZone)) return Response.json({ error: "Pick a time zone." }, { status: 400 });
 
-  const event = await getCalEvent();
+  const [event, blackouts] = await Promise.all([getCalEvent(), getBlackouts()]);
   if (!event) return Response.json({ error: `The calendar is not reachable right now. Email us at ${facts.email}.` }, { status: 502 });
+  if (isBlackedOut(start, blackouts)) {
+    return Response.json({ error: "We are closed that day. Pick another one.", reason: "taken" }, { status: 409 });
+  }
 
   // Only the questions the Cal event really has, checked the way Cal would check them.
   const answers = body.answers ?? {};

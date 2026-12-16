@@ -19,7 +19,7 @@ export default function ThankYou() {
         <BookedTime />
       </Suspense>
       <p className="mt-6 text-lg text-muted">
-        A calendar invite with the meeting link is on its way from Cal.com. Bring the content you want to push, and we will come with a view estimate and a
+        A calendar invite with the meeting link is on its way. Bring the content you want to push, and we will come with a view estimate and a
         campaign outline.
       </p>
       <Link href="/case-studies" className="font-display font-semibold mt-10 inline-block rounded-xl border border-line px-6 py-3 text-sm hover:border-muted/50">

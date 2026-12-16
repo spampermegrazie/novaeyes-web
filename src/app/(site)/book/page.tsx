@@ -36,7 +36,9 @@ export default async function Book() {
         }
       />
       <section className={`${CONTAINER} pb-24`}>
-        <BookingCalendar event={event} />
+        <div className="mx-auto max-w-4xl">
+          <BookingCalendar event={event} />
+        </div>
       </section>
     </>
   );

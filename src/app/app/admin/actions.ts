@@ -209,6 +209,36 @@ export async function saveLeadStage(id: string, stage: string): Promise<ActionSt
   }
 }
 
+// Booking: closed days on the website calendar
+
+export async function addBlackout(_prev: ActionState, form: FormData): Promise<ActionState> {
+  try {
+    const token = await master();
+    const start = str(form, "start_date");
+    const end = str(form, "end_date") || start;
+    if (!start) return { error: "Pick the first closed day." };
+    if (end < start) return { error: "The last day can't be before the first." };
+    await backend("api/booking-blackouts", { token, method: "POST", body: { start_date: start, end_date: end, label: str(form, "label") } });
+    updateTag("booking-blackouts");
+    refresh();
+    return { ok: true, message: "Closed. Those days no longer show on the website." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function removeBlackout(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/booking-blackouts/${id}`, { token, method: "DELETE" });
+    updateTag("booking-blackouts");
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
 // Blog
 
 export async function saveBlogPost(_prev: ActionState, form: FormData): Promise<ActionState> {

@@ -160,6 +160,13 @@ export const LeadsIcon = () => (
   </svg>
 );
 
+export const CalendarIcon = () => (
+  <svg {...base}>
+    <rect x="2.5" y="3.5" width="11" height="10" rx="1.6" />
+    <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3M5.5 9.5h1M9.5 9.5h1M5.5 11.5h1" />
+  </svg>
+);
+
 export const BlogIcon = () => (
   <svg {...base}>
     <path d="M3 13.5V3.5a1 1 0 0 1 1-1h6l3 3v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" />

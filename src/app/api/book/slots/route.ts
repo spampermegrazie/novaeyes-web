@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { getBlackouts, isBlackedOut } from "@/lib/blackouts";
 import { getCalSlots } from "@/lib/cal";
 
 // Open times for the booking calendar, between two days (inclusive) in the visitor's time zone.
@@ -25,8 +26,14 @@ export async function GET(request: NextRequest) {
   if (!(span >= 0 && span <= 62)) return Response.json({ error: "Invalid range." }, { status: 400 });
 
   try {
-    const slots = await getCalSlots(start, end, tz);
-    if (!slots) return Response.json({ error: "The calendar is not reachable right now." }, { status: 502 });
+    const [raw, blackouts] = await Promise.all([getCalSlots(start, end, tz), getBlackouts()]);
+    if (!raw) return Response.json({ error: "The calendar is not reachable right now." }, { status: 502 });
+    // Closed days (holidays, travel) come off before the visitor sees them.
+    const slots: Record<string, string[]> = {};
+    for (const [day, times] of Object.entries(raw)) {
+      const open = times.filter((t) => !isBlackedOut(t, blackouts));
+      if (open.length) slots[day] = open;
+    }
     // A short shared cache: many visitors look at the same month, availability changes slowly.
     return Response.json({ slots }, { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" } });
   } catch (err) {
