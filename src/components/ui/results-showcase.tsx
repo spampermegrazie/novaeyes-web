@@ -15,7 +15,7 @@ import { CountUp } from "./count-up";
 
 const SLIDE_MS = 7000;
 
-// Exact counts read better in full (189,974,866); rounded ones keep their label (9M+).
+// Exact counts read better in full (189,974,866); rounded ones keep their label.
 function viewsText(c: Campaign) {
   return c.views % 100_000 !== 0 ? c.views.toLocaleString("en-US") : c.viewsLabel;
 }

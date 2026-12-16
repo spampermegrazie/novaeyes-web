@@ -119,10 +119,10 @@ export const campaigns: Campaign[] = [
     timeframe: "6 weeks",
     period: "Mid-September to November 2025",
     source: FINAL,
-    outcomes: ["An estimated $700K in revenue impact across BRAVE 100 and BRAVE 101"],
-    highlight: "An estimated $700K in revenue impact",
+    outcomes: ["$700K in revenue across the two fight nights, BRAVE 100 and BRAVE 101"],
+    highlight: "$700K in revenue across the two fight nights",
     tag: "combat-sports",
-    headline: "Three programs, six weeks, and an estimated $700K in revenue impact.",
+    headline: "Three programs, six weeks, and two fight nights that brought in $700K.",
     challenge:
       "BRAVE 100 on November 7, 2025 was the biggest event in BRAVE's history, and the in-house team had hit a ceiling on how much content it could put out before fight week.",
     read:
@@ -135,7 +135,7 @@ export const campaigns: Campaign[] = [
       "Creator collaborations: trailer and CGI challenges with WernerVFX and Florin Flammer",
     ],
     outcome:
-      "52,131,046 views from 5,247 clips at $0.21 per 1,000 views, and an estimated $700K in ticket and pay-per-view revenue impact across BRAVE 100 and BRAVE 101.",
+      "52,131,046 views from 5,247 clips at $0.21 per 1,000 views. The two fight nights the campaign ran around, BRAVE 100 and BRAVE 101, brought in $700K in revenue. That is the events' revenue, not a number we credit to the clips: a fight night sells for many reasons.",
     videos: [
       { id: "j4ki5az936", poster: "/case-studies/brave-cf/wernervfx-trailer.webp", group: "WernerVFX challenge", label: "One of the BRAVE 100 trailers from the editing challenge", landscape: true },
       { id: "ayyis4hk4x", poster: "/case-studies/brave-cf/view-rewards-1.webp", group: "View rewards", label: "A clip from the view rewards program, paid per view" },
@@ -197,8 +197,8 @@ export const campaigns: Campaign[] = [
     vertical: "business",
     summary:
       "We built Rob The Bank a fully branded content engine from scratch: dedicated pages, 430 hand-picked clips and a funnel that turned attention into digital product sales.",
-    views: 9_000_000,
-    viewsLabel: "9M+",
+    views: 9_771_551,
+    viewsLabel: "9.7M",
     clips: 430,
     timeframe: "4 months",
     period: "April to July 2025",
@@ -219,7 +219,7 @@ export const campaigns: Campaign[] = [
       "Lifestyle: the cars, the travel and the work behind it",
     ],
     outcome:
-      "9M+ views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
+      "9,771,551 views from 430 hand-picked clips between April and July 2025, and $186K to $267K in revenue impact from digital product sales.",
     visual: { kind: "portrait", src: "/clients/robthebank-v2.webp", avatar: "/clients/robthebank-avatar-v2.webp", width: 676, height: 900 },
     publicApproved: true,
   },
@@ -440,7 +440,6 @@ export function getCampaign(slug: string) {
   return publicCampaigns.find((c) => c.slug === slug);
 }
 
-export const totalPublicViews = publicCampaigns.reduce((sum, c) => sum + c.views, 0);
 
 // Cost per 1,000 views as displayed: dollars by default, or the campaign's own label.
 export function cpmText(c: Campaign) {

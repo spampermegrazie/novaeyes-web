@@ -156,8 +156,8 @@ export const verticals: Vertical[] = [
         a: "Campaigns start at $3,000 and you pay per verified view. NovaEyes also charges a management fee: a percentage of the budget, added on top of it or taken out of it, depending on the campaign's complexity, deadlines and scale. At the $0.21 CPM from the BRAVE CF campaign, a $3,000 view pool would buy about 14 million views, but your CPM depends on your footage and your goals.",
       },
       {
-        q: "How was the $700,000 revenue figure for BRAVE CF worked out?",
-        a: "It is an estimate based on revenue across tracked channels during the campaign period. It is not a directly tracked conversion number.",
+        q: "What is the $700,000 revenue figure for BRAVE CF?",
+        a: "It is the revenue from the two fight nights the campaign ran around, BRAVE 100 and BRAVE 101. We do not credit it to the clips: a fight night sells for many reasons, and clipping is one of them.",
       },
     ],
   },

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { publicCampaigns, totalPublicViews } from "@/content/campaigns";
+import { publicCampaigns } from "@/content/campaigns";
+import { facts } from "@/content/facts";
 import { CaseCard } from "@/components/campaign-card";
 import { Cta } from "@/components/cta";
 import { CONTAINER, PageHeader, Rule } from "@/components/page-kit";
 import { breadcrumbJsonLd, itemListJsonLd, JsonLd } from "@/components/json-ld";
-import { formatCompact } from "@/lib/estimator";
 
 export const metadata: Metadata = {
   title: "Clipping Campaign Case Studies",
@@ -41,7 +41,7 @@ export default function CaseStudies() {
       <PageHeader
         crumbs={[{ name: "Home", href: "/" }, { name: "Case studies" }]}
         title="Case studies."
-        muted={`${formatCompact(totalPublicViews)} views across ${publicCampaigns.length} published campaigns.`}
+        muted={`A few of the campaigns behind ${facts.stats.find((s) => s.label === "Views delivered")?.value ?? "600M+"} views.`}
         lead={
           <p>
             Real campaigns, real numbers. Every figure comes from the campaign dashboard or the final campaign tracking, and each case

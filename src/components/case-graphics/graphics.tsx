@@ -64,7 +64,7 @@ const BRAVE = [
 function Brave() {
   const total = BRAVE.reduce((s, p) => s + p.views, 0);
   return (
-    <Frame title="Three programs, one fight night." muted="Each paid for a different job." source={`${FINAL} Revenue impact is an estimate across BRAVE 100 and BRAVE 101.`}>
+    <Frame title="Three programs, one fight night." muted="Each paid for a different job." source={`${FINAL} Revenue is the total of BRAVE 100 and BRAVE 101, not credited to clipping.`}>
       <div className="relative h-16 overflow-hidden rounded-2xl bg-line sm:h-20">
         <div className="cg-w flex h-full" style={{ width: "100%" }}>
           {BRAVE.map((p) => (
@@ -87,7 +87,7 @@ function Brave() {
       <div className="mt-10 flex items-end justify-between gap-6">
         <Stat value="52.1M" label="views in six weeks" />
         <div className="text-right">
-          <Stat value="$700K" label="estimated revenue impact" accent />
+          <Stat value="$700K" label="revenue across the two fight nights" accent />
         </div>
       </div>
     </Frame>
@@ -131,7 +131,7 @@ function Alex() {
 /* Rob The Bank: a path from clip to sale, with a light travelling along it. */
 const ROB = [
   { value: "430", label: "hand-picked clips" },
-  { value: "9M+", label: "views on fan pages we built" },
+  { value: "9.7M", label: "views on fan pages we built" },
   { value: "Every page", label: "bio, caption and pinned comment link to his products" },
   { value: "$186K to $267K", label: "revenue impact" },
 ];
