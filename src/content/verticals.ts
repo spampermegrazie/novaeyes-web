@@ -33,7 +33,7 @@ export const verticals: Vertical[] = [
     h1: "Sports clipping",
     lead: [
       "Sports clipping means turning your match footage, highlights and behind-the-scenes video into short clips that thousands of creators post on their own pages. It works for any sport: football, basketball, tennis, motorsport, combat sports and more. Your budget pays out per verified view.",
-      "Our published sports results so far come from combat sports. BRAVE CF reached 52.1 million views at $0.21 per thousand views, and Oktagon MMA reached 20.8 million views in 19 days.",
+      "Our published sports results so far come from combat sports. BRAVE CF reached 52.1 million views at $0.21 per thousand views, and Oktagon MMA reached 24.7 million views in 19 days.",
     ],
     sections: [
       {

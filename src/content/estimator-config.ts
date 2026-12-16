@@ -31,7 +31,7 @@ export const estimatorConfig = {
   niches: [
     // No finished logo campaign yet: logos ride on existing clips, so priced at the low end.
     { id: "logo", label: "Logo campaign", cpmLowUsd: 0.05, cpmHighUsd: 0.4 },
-    // BRAVE CF $0.21, Oktagon 94 €0.36.
+    // BRAVE CF $0.21, Oktagon 94 €0.30.
     { id: "sports", label: "Sports", cpmLowUsd: 0.2, cpmHighUsd: 0.6 },
     // Family Ties $0.42.
     { id: "podcast", label: "Podcast", cpmLowUsd: 0.3, cpmHighUsd: 0.8 },

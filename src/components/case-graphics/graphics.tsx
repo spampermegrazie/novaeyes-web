@@ -11,28 +11,28 @@ const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 /* Oktagon MMA: daily views, and the day the fight footage was released. */
 const OKTAGON: [string, number][] = [
-  ["Sep 24", 122_066], ["Sep 25", 333_836], ["Sep 26", 959_363], ["Sep 27", 1_408_765], ["Sep 28", 1_040_604],
-  ["Sep 29", 1_554_618], ["Sep 30", 1_300_349], ["Oct 1", 1_806_946], ["Oct 2", 431_592], ["Oct 3", 6_489_516],
-  ["Oct 4", 676_724], ["Oct 5", 1_174_190], ["Oct 6", 1_148_077], ["Oct 7", 648_973], ["Oct 8", 806_186],
-  ["Oct 9", 501_752], ["Oct 10", 240_414], ["Oct 11", 128_743], ["Oct 12", 61_245],
+  ["Sep 24", 105_370], ["Sep 25", 267_567], ["Sep 26", 946_918], ["Sep 27", 1_456_536], ["Sep 28", 1_099_222],
+  ["Sep 29", 1_576_954], ["Sep 30", 1_315_167], ["Oct 1", 1_313_405], ["Oct 2", 877_756], ["Oct 3", 10_186_402],
+  ["Oct 4", 587_778], ["Oct 5", 1_343_719], ["Oct 6", 1_163_315], ["Oct 7", 681_523], ["Oct 8", 820_398],
+  ["Oct 9", 575_768], ["Oct 10", 243_734], ["Oct 11", 140_989], ["Oct 12", 64_815],
 ];
 
 function Oktagon() {
-  const max = 6_489_516;
+  const max = 10_186_402;
   return (
     <Frame
       title="Day 7 changed the campaign."
-      muted="57% of all views came after the fight footage was released."
+      muted="64% of all views came after the fight footage was released."
       source={`${DASH} Each bar is the views of the clips posted that day.`}
     >
-      <div role="img" aria-label="Views from clips posted each day, September 24 to October 12, 2026. Clips posted on October 3, day 7, brought 6.49 million views." className="relative flex h-64 items-end gap-1 sm:h-80 sm:gap-1.5">
+      <div role="img" aria-label="Views from clips posted each day, September 24 to October 12, 2026. Clips posted on October 3, day 7, brought 10.19 million views." className="relative flex h-64 items-end gap-1 sm:h-80 sm:gap-1.5">
         {OKTAGON.map(([day, views], i) => {
           const spike = i === 9;
           return (
             <div key={day} className="relative flex h-full min-w-0 flex-1 flex-col justify-end">
               {spike && (
                 <div className="cg-fade absolute -top-2 left-1/2 z-10 -translate-x-1/2 text-center whitespace-nowrap" style={v({ "--d": "1.1s" })}>
-                  <p className="font-display text-2xl font-bold tabular-nums sm:text-3xl">6.49M</p>
+                  <p className="font-display text-2xl font-bold tabular-nums sm:text-3xl">10.19M</p>
                   <p className="text-xs text-accent">Day 7</p>
                 </div>
               )}
@@ -47,7 +47,7 @@ function Oktagon() {
       <div className="mt-8 flex items-end justify-between gap-6">
         <Stat value="8.96M" label="views before day 7" />
         <div className="text-right">
-          <Stat value="11.88M" label="views from day 7 on" accent />
+          <Stat value="15.81M" label="views from day 7 on" accent />
         </div>
       </div>
     </Frame>

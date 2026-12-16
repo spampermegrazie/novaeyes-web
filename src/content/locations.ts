@@ -142,7 +142,7 @@ export const locations: Location[] = [
       "NovaEyes runs clipping campaigns in Germany, in German or English: short clips on TikTok, Reels, Shorts and X, paid per verified view from German viewers.",
     lead: [
       "NovaEyes is a clipping agency for brands, artists, sports and events that want reach in Germany. Our network of 20,000 clippers cuts your long videos into short clips and posts them on TikTok, Instagram Reels, YouTube Shorts and X, in German or English, and your budget pays out per verified view from viewers in Germany.",
-      "We have run campaigns across the DACH region in German and English, including Oktagon MMA, which reached 20.8 million views in 19 days around its Frankfurt event.",
+      "We have run campaigns across the DACH region in German and English, including Oktagon MMA, which reached 24.7 million views in 19 days around its Frankfurt event.",
     ],
     languages: "German and English",
     timeZone: "Central European Time (CET, UTC+1)",
@@ -170,7 +170,7 @@ export const locations: Location[] = [
       },
       {
         q: "Have you run campaigns in Germany?",
-        a: "Yes. Oktagon MMA reached 20.8 million views in 19 days around its Frankfurt event, from 5,297 clips. Dardan's German rap single Erinnerung reached 3.3 million views, and our ongoing campaign for Meta-Klage, a German class action against Meta, has passed 2.7 million views in German, with every clip checked for factual hooks.",
+        a: "Yes. Oktagon MMA reached 24.7 million views in 19 days around its Frankfurt event, from 5,297 clips. Dardan's German rap single Erinnerung reached 3.3 million views, and our ongoing campaign for Meta-Klage, a German class action against Meta, has passed 2.7 million views in German, with every clip checked for factual hooks.",
       },
       {
         q: "How do German ad rules affect clips?",

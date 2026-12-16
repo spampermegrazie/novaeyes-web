@@ -140,31 +140,31 @@ export const campaigns: Campaign[] = [
     publicApproved: true,
   },
   {
-    // Source: Oktagon 94 campaign report (Oct 19, 2026), same numbers as the dashboard.
+    // Source: the campaign dashboard, every clip counted, recounted Dec 16, 2026 (the Oct 19 report said 20.8M).
     // Never publish the budget or how it splits; the CPM below is on what went to creators.
     slug: "oktagon-mma",
     client: "Oktagon MMA",
     category: "Sports, combat sports",
     vertical: "combat-sports",
     summary:
-      "We ran short-form distribution for Oktagon 94, the MMA stadium show at Deutsche Bank Park in Frankfurt. 5,297 clips across YouTube Shorts, TikTok and Instagram Reels brought in 20.8 million views in 19 days.",
-    views: 20_833_959,
-    viewsLabel: "20.8M",
-    cpmLabel: "€0.36",
+      "We ran short-form distribution for Oktagon 94, the MMA stadium show at Deutsche Bank Park in Frankfurt. 5,297 clips across YouTube Shorts, TikTok and Instagram Reels brought in 24.7 million views in 19 days.",
+    views: 24_767_336,
+    viewsLabel: "24.7M",
+    cpmLabel: "€0.30",
     clips: 5_297,
     timeframe: "19 days",
     period: "September 24 to October 12, 2026",
     platforms: [
-      { name: "YouTube Shorts", views: 14_881_055, clips: 2_376 },
-      { name: "TikTok", views: 5_271_391, clips: 1_811 },
-      { name: "Instagram Reels", views: 681_513, clips: 1_110 },
+      { name: "YouTube Shorts", views: 18_669_482, clips: 2_376 },
+      { name: "TikTok", views: 5_404_296, clips: 1_811 },
+      { name: "Instagram Reels", views: 693_558, clips: 1_110 },
     ],
-    engagementPct: 2.2,
+    engagementPct: 2.1,
     source: DASHBOARD,
-    outcomes: ["20.8M views, inside the 15M to 25M we projected before launch", "One YouTube Short reached 5,788,676 views on its own"],
+    outcomes: ["24.7M views, inside the 15M to 25M we projected before launch", "One YouTube Short reached 9,411,472 views on its own"],
     highlight: "Inside the 15M to 25M views we projected before launch",
     tag: "combat-sports",
-    headline: "20.8M views in 19 days, inside the range we projected before launch.",
+    headline: "24.7M views in 19 days, inside the range we projected before launch.",
     challenge:
       "Oktagon 94 was a stadium show at Deutsche Bank Park in Frankfurt and the biggest night on Oktagon's calendar. The goal was reach around fight night, but the broadcaster held the biggest fight footage for the first seven days.",
     read:
@@ -172,7 +172,7 @@ export const campaigns: Campaign[] = [
     play:
       "Clippers posted on YouTube Shorts, TikTok and Instagram Reels from two days before the event to sixteen days after it, with Oktagon tagged in every caption and named in the hook. Every clip was reviewed before it could earn.",
     outcome:
-      "20,833,959 views from 5,297 clips at €0.36 per 1,000 views, inside our projection. Clips posted on day 7, the first day the footage was free, brought 6.49M views, 5.79M of them from a single YouTube Short.",
+      "24,767,336 views from 5,297 clips at €0.30 per 1,000 views, inside our projection. Clips posted on day 7, the first day the footage was free, brought 10.19M views, 9.41M of them from a single YouTube Short.",
     next:
       "Start five to seven days before the event, and brief clippers on the locked footage in advance so the first free day hits even harder.",
     visual: { kind: "logo", src: "/clients/oktagon-logo.png", avatar: "/clients/oktagon-avatar.webp", width: 600, height: 600 },
