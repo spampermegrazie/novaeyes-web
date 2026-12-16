@@ -296,7 +296,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How long is the call?",
-        a: "15 minutes. We look at your content, goals and budget and tell you what a campaign could do for you.",
+        a: "30 minutes. We look at your content, goals and budget and tell you what a campaign could do for you.",
       },
       {
         q: "How fast do you reply?",

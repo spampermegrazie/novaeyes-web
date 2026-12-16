@@ -16,9 +16,9 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 - Vercel Web Analytics on (no cookies). Attribution is kept in memory only, so the public site stores nothing in the browser and needs no cookie banner.
 
 **Andrea, before the domain switch**
-1. Vercel env: add `RESEND_API_KEY`, `LEADS_FROM_EMAIL` and `NEXT_PUBLIC_CAL_LINK`. `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_ALLOW_UNSAVED` and `DASHBOARD_ORIGIN` are no longer used and can be deleted.
+1. Vercel env: add `RESEND_API_KEY` and `LEADS_FROM_EMAIL` (optional: `LEADS_NOTIFY_EMAIL`). `NEXT_PUBLIC_CAL_LINK`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_ALLOW_UNSAVED` and `DASHBOARD_ORIGIN` are no longer used and can be deleted.
 2. Resend: add nova-eyes.com and its DNS records in Namecheap. Without it leads still save, but visitors get no estimate email.
-3. Cal: confirm the event and the booking questions at the top of `src/components/book-call.tsx`.
+3. Cal: the booking calendar (`src/components/booking-calendar.tsx`) reads the event's length, location and booking questions live from Cal. Change questions, options and availability in Cal, not in code. Labels for known questions are reworded in `src/lib/cal.ts`.
 4. Legal details: fill `facts.legal.address` and `facts.legal.vatNumber` in `src/content/facts.ts`.
 5. Dashboard catch-up: re-import the latest CSV for every live campaign, re-create anything added in Lovable since Dec 3, test one admin and one client login.
 
@@ -56,7 +56,7 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 | --- | --- |
 | `BACKEND_URL`, `BACKEND_ANON_KEY` | Dashboard backend (new Supabase project): dashboard, blog posts and leads |
 | `RESEND_API_KEY`, `LEADS_FROM_EMAIL` | Estimate emails |
-| `NEXT_PUBLIC_CAL_LINK` | Cal event, e.g. `novaeyes/novaeyes-intro-call` |
+| `CAL_LINK` | Optional. Cal event as username/event-slug. Defaults to `novaeyes/novaeyes-intro-call` |
 | `REVALIDATE_SECRET` | `/api/revalidate` for blog changes |
 
 In production the estimator refuses a lead it can't save and asks the visitor to email instead, so no lead is dropped silently.

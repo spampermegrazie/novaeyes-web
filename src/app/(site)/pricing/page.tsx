@@ -263,7 +263,7 @@ export default function Pricing() {
       </article>
       <Cta
         title="Get your exact cost"
-        body="Book a 15-minute call. You get the view pool, the fee and the full cost in writing before anything is signed."
+        body="Book a 30-minute call. You get the view pool, the fee and the full cost in writing before anything is signed."
       />
     </>
   );

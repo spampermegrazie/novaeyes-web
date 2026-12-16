@@ -12,10 +12,10 @@
 - [Pricing](https://nova-eyes.com/pricing): the $3,000 minimum, the view pool and the management fee, what changes the CPM, and CPMs from past campaigns
 - [Reach estimator](https://nova-eyes.com/reach-estimator): views for a budget, or the budget for a view target
 - [All solutions](https://nova-eyes.com/solutions): every kind of content we clip and every market we run campaigns in, on one page
-- [Working with us](https://nova-eyes.com/working-with-us): the client side, from a 15-minute reach audit to the final report: timeline, what the dashboard shows, what we need from you
+- [Working with us](https://nova-eyes.com/working-with-us): the client side, from a 30-minute reach audit to the final report: timeline, what the dashboard shows, what we need from you
 - [How it works](https://nova-eyes.com/how-it-works): how a campaign runs from brief to final report, who does what and when, where the budget goes and how views are verified
 - [FAQ](https://nova-eyes.com/faq): pricing, results, reporting, brand safety and rights
-- [Book a call](https://nova-eyes.com/book): a 15-minute reach audit
+- [Book a call](https://nova-eyes.com/book): a 30-minute reach audit
 - [Pricing in plain text](https://nova-eyes.com/pricing.md)
 - [Privacy policy](https://nova-eyes.com/privacy) and [terms of use](https://nova-eyes.com/terms)
 

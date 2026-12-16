@@ -105,7 +105,7 @@ export async function POST(request: Request) {
       "",
       "Based on ranges from past campaigns, not a guarantee.",
       "",
-      `Want the exact plan? Book a 15-minute reach audit: ${bookUrl}`,
+      `Want the exact plan? Book a 30-minute reach audit: ${bookUrl}`,
     ].join("\n");
 
     const sent = await fetch("https://api.resend.com/emails", {

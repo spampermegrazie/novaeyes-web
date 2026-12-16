@@ -14,7 +14,7 @@ import { estimatorConfig } from "@/content/estimator-config";
 import { estimate, formatCompact, formatRange, formatUsd, type Estimate } from "@/lib/estimator";
 import { BUDGET_SCALE, VIEWS_SCALE, parseAmount, positionOf, stepFrom, valueAt } from "@/lib/scale";
 import { getAttribution } from "@/lib/attribution";
-import { BookCall } from "./book-call";
+import { BookingCalendar } from "./booking-calendar";
 import { EstimatorPhone } from "./estimator-phone";
 import { ShinyButton } from "./ui/shiny-button";
 import { CountUp } from "./ui/count-up";
@@ -297,7 +297,7 @@ export function ReachEstimator() {
                             onClick={() => setShowBooking(true)}
                             className="rounded-xl bg-accent px-6 py-3 font-display text-sm font-semibold text-accent-ink shadow-[0_0_32px_rgb(var(--glow)/0.35)] hover:opacity-90"
                           >
-                            Book a 15-minute reach audit
+                            Book a 30-minute reach audit
                           </button>
                         )}
                         <button type="button" onClick={() => go(1)} className="font-display text-sm font-semibold text-muted hover:text-fg">
@@ -306,7 +306,7 @@ export function ReachEstimator() {
                       </div>
                       {showBooking && !isDesktop && (
                         <div className="mt-8">
-                          <BookCall prefill={{ email, company, estimate: summary }} />
+                          <BookingCalendar prefill={{ email, company, estimate: summary }} />
                         </div>
                       )}
                     </>
@@ -347,14 +347,14 @@ export function ReachEstimator() {
             <ResultStats result={result} className="mt-8 w-full text-left" />
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">Based on past campaign ranges, not a guarantee.{emailed && ` A copy is on its way to ${email}.`}</p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-              {!showBooking && <ShinyButton onClick={() => setShowBooking(true)}>Book a 15-minute reach audit</ShinyButton>}
+              {!showBooking && <ShinyButton onClick={() => setShowBooking(true)}>Book a 30-minute reach audit</ShinyButton>}
               <button type="button" onClick={() => go(1)} className="font-display text-sm font-semibold text-muted hover:text-fg">
                 Try other numbers
               </button>
             </div>
             {showBooking && isDesktop && (
               <div className="mt-10 w-full text-left">
-                <BookCall prefill={{ email, company, estimate: summary }} />
+                <BookingCalendar prefill={{ email, company, estimate: summary }} />
               </div>
             )}
           </motion.div>

@@ -38,7 +38,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
 export const H1_CLASS = "text-[2.6rem] leading-[1.02] font-bold tracking-tight text-balance break-words min-[400px]:text-5xl sm:text-6xl";
 
 /** The two calls to action every page ends its header with. */
-export function HeaderActions({ primary = "Book a 15-minute reach audit" }: { primary?: string }) {
+export function HeaderActions({ primary = "Book a 30-minute reach audit" }: { primary?: string }) {
   return (
     <div className="mt-10 flex flex-col gap-3 sm:flex-row">
       <ShinyButton href="/book">{primary}</ShinyButton>

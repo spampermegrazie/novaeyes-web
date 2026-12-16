@@ -4,7 +4,7 @@ import { LogoMark } from "@/components/brand";
 
 export function Cta({
   title = "See what your budget buys",
-  body = "Get a reach estimate in under a minute, or book a 15-minute reach audit.",
+  body = "Get a reach estimate in under a minute, or book a 30-minute reach audit.",
 }: {
   title?: string;
   body?: string;
@@ -27,7 +27,7 @@ export function Cta({
           <h2 className="mx-auto mt-6 max-w-2xl text-3xl tracking-tight text-balance sm:text-5xl">{title}</h2>
           <p className="mx-auto mt-4 max-w-xl text-balance text-muted sm:text-lg">{body}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <ShinyButton href="/book">Book a 15-minute reach audit</ShinyButton>
+            <ShinyButton href="/book">Book a 30-minute reach audit</ShinyButton>
             <Link
               href="/reach-estimator"
               className="font-display rounded-xl border border-line bg-bg/60 px-6 py-3 text-sm font-semibold backdrop-blur transition-colors hover:border-muted/50"

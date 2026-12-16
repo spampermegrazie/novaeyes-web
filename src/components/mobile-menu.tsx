@@ -112,7 +112,7 @@ export function MobileMenu() {
 
             <div className="mt-auto flex flex-col gap-3 pt-10">
               <ShinyButton href="/book" className="w-full py-3.5 text-center text-sm">
-                Book a 15-minute reach audit
+                Book a 30-minute reach audit
               </ShinyButton>
               <AccountLink className="rounded-xl border border-line px-6 py-3.5 text-center font-display text-sm font-semibold text-muted hover:text-fg" />
             </div>

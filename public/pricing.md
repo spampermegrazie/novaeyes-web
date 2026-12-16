@@ -47,5 +47,5 @@ Updated: 2026-11-17
 
 ## Next step
 - Estimate your reach: https://nova-eyes.com/reach-estimator
-- Book a 15-minute reach audit: https://nova-eyes.com/book
+- Book a 30-minute reach audit: https://nova-eyes.com/book
 - Full pricing page: https://nova-eyes.com/pricing

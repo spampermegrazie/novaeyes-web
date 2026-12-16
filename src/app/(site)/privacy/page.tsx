@@ -5,7 +5,7 @@ import { facts } from "@/content/facts";
 
 // Plain-language privacy policy for an EU (Italian) business under the GDPR.
 // Keep it in step with what the site actually does: forms in components/reach-estimator.tsx and
-// app/api/leads, booking in components/book-call.tsx, analytics in (site)/layout.tsx,
+// app/api/leads, booking in components/booking-calendar.tsx and app/api/book, analytics in (site)/layout.tsx,
 // dashboard cookies in proxy.ts and lib/dashboard. Change UPDATED whenever the text changes.
 const UPDATED = "December 16, 2026";
 
@@ -46,7 +46,7 @@ const sections: LegalSection[] = [
             by writing to us. Legal basis: your consent.
           </li>
           <li>
-            <strong>Booking a call.</strong> Your name, email and answers to the booking questions, collected through Cal.com. Legal basis:
+            <strong>Booking a call.</strong> Your name, email, the time you pick and your answers to the booking questions. Our calendar sends them to Cal.com, which schedules the call and sends the invite, and we keep a copy to prepare the call. Legal basis:
             steps you asked for before a contract.
           </li>
           <li>
@@ -79,8 +79,8 @@ const sections: LegalSection[] = [
           signed in, and your time zone so greetings and dates show correctly. They are not used for anything else.
         </p>
         <p>
-          The booking calendar on the <Link href="/book">book a call</Link> page is provided by Cal.com and loads from their servers. Cal.com
-          may set cookies it needs for the booking to work, under its own privacy policy.
+          The booking calendar on the <Link href="/book">book a call</Link> page is our own and sets no cookies. It reads open times from
+          Cal.com through our server, so your browser does not load anything from Cal.com.
         </p>
         <p>
           Some case studies play video clips through Wistia. Nothing loads from Wistia until you press play. The player then runs with

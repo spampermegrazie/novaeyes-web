@@ -53,6 +53,15 @@ export function sourceOf(l: Lead) {
   return "Direct";
 }
 
+/** The booking questions, as one line: the answers in the order Cal asked them. */
+export function bookingAnswers(l: Lead) {
+  const a = l.booking?.answers ?? {};
+  return Object.values(a)
+    .map((v) => (v === true ? "Yes" : String(v)))
+    .filter(Boolean)
+    .join(" / ");
+}
+
 const CSV_COLUMNS: [string, (l: Lead) => string | number | boolean | null | undefined][] = [
   ["Date", (l) => l.created_at],
   ["Email", (l) => l.email],
@@ -60,6 +69,14 @@ const CSV_COLUMNS: [string, (l: Lead) => string | number | boolean | null | unde
   ["Name", (l) => l.name],
   ["Phone", (l) => l.phone],
   ["Stage", (l) => stageLabel(l.stage)],
+  ["Call booked for", (l) => l.booked_for],
+  ["Link", (l) => l.booking?.answers?.link as string | undefined],
+  ["Brief", (l) => l.booking?.answers?.brief as string | undefined],
+  ["Budget (booking)", (l) => l.booking?.answers?.budget as string | undefined],
+  ["Other answers", (l) => {
+    const rest = Object.entries(l.booking?.answers ?? {}).filter(([k]) => !["link", "brief", "budget"].includes(k));
+    return rest.map(([k, v]) => `${k}: ${v === true ? "Yes" : v}`).join(" / ");
+  }],
   ["Niche", nicheLabel],
   ["Mode", (l) => l.estimate_input?.mode],
   ["Budget asked (USD)", (l) => l.estimate_input?.budgetUsd],

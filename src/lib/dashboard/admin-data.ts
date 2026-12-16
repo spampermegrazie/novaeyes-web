@@ -54,6 +54,15 @@ export type Lead = {
   } | null;
   attribution: Record<string, string | undefined>;
   notes: string | null;
+  booked_for?: string | null;
+  booking?: {
+    uid?: string;
+    start?: string;
+    end?: string;
+    time_zone?: string;
+    answers?: Record<string, string | boolean>;
+    estimate?: string;
+  } | null;
 };
 export async function listLeads() {
   return masterRead<Lead[]>("api/leads");

@@ -11,14 +11,14 @@ import { InView } from "@/components/case-graphics/in-view";
 
 export const metadata: Metadata = {
   title: "Working With NovaEyes: From First Call to Final Report",
-  description: `What working with NovaEyes looks like: a 15-minute reach audit, a written agreement, launch within 24 hours of onboarding, a live dashboard and a final report. Campaigns from ${facts.minimumBudgetLabel}.`,
+  description: `What working with NovaEyes looks like: a 30-minute reach audit, a written agreement, launch within 24 hours of onboarding, a live dashboard and a final report. Campaigns from ${facts.minimumBudgetLabel}.`,
   alternates: { canonical: "/working-with-us" },
 };
 
 const STEPS = [
   {
     when: "Day 0",
-    title: "A 15-minute reach audit",
+    title: "A 30-minute reach audit",
     body: "You show us your content and your goal. We tell you straight whether clipping fits, which platforms and formats we would use, and what view range your budget can buy.",
   },
   {

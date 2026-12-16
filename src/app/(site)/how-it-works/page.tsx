@@ -157,7 +157,7 @@ export default function HowItWorks() {
                 pays out only for the views that are.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <ShinyButton href="/book">Book a 15-minute reach audit</ShinyButton>
+                <ShinyButton href="/book">Book a 30-minute reach audit</ShinyButton>
                 <Link
                   href="/reach-estimator"
                   className="rounded-xl border border-line bg-bg/60 px-6 py-3 text-center font-display text-sm font-semibold backdrop-blur transition-colors hover:border-muted/50"

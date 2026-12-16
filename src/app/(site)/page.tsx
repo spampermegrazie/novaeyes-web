@@ -65,7 +65,7 @@ export default function Home() {
           verified view.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ShinyButton href="/book">Book a 15-minute reach audit</ShinyButton>
+          <ShinyButton href="/book">Book a 30-minute reach audit</ShinyButton>
           <Link
             href="/reach-estimator"
             className="font-display font-semibold rounded-xl border border-line bg-bg/60 px-6 py-3 text-center text-sm backdrop-blur hover:border-muted/50"
