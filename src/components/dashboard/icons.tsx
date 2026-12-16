@@ -159,3 +159,10 @@ export const LeadsIcon = () => (
     <path d="M2 3.5h12l-4.5 5.2v4.3l-3 1.5V8.7L2 3.5Z" />
   </svg>
 );
+
+export const BlogIcon = () => (
+  <svg {...base}>
+    <path d="M3 13.5V3.5a1 1 0 0 1 1-1h6l3 3v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" />
+    <path d="M5.5 7.5h5M5.5 10h5M9.5 2.5V5.5h3" />
+  </svg>
+);

@@ -17,6 +17,8 @@ export type BlogAuthor = {
 export type BlogPostListItem = {
   id: string;
   title: string;
+  // A shorter title for search results; the page shows the full title.
+  seo_title?: string | null;
   slug: string;
   excerpt: string;
   cover_image_url: string | null;
@@ -24,6 +26,7 @@ export type BlogPostListItem = {
   author?: BlogAuthor | null;
   tags: string[];
   published_at: string | null;
+  updated_at?: string;
 };
 
 export type BlogPost = BlogPostListItem & {

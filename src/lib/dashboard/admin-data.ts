@@ -58,3 +58,39 @@ export type Lead = {
 export async function listLeads() {
   return masterRead<Lead[]>("api/leads");
 }
+
+// The blog, edited in the dashboard and shown on nova-eyes.com/blog.
+export type AdminBlogPost = {
+  id: string;
+  title: string;
+  seo_title: string | null;
+  slug: string;
+  excerpt: string;
+  body: string;
+  cover_image_url: string | null;
+  author_name: string;
+  author_id: string | null;
+  tags: string[];
+  status: "draft" | "published";
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+  cta_id: string | null;
+  cta_hidden: boolean;
+};
+export type BlogAuthorRow = { id: string; name: string; role: string | null };
+export type BlogCtaRow = { id: string; name: string; headline: string | null };
+
+export async function listBlogPosts() {
+  const [, data] = await Promise.all([requireMaster(), read<AdminBlogPost[]>("api/blog-posts", { admin: "1" })]);
+  return data;
+}
+export async function getBlogPost(id: string) {
+  return masterRead<AdminBlogPost>(`api/blog-posts/${encodeURIComponent(id)}`);
+}
+export async function listBlogAuthors() {
+  return masterRead<BlogAuthorRow[]>("api/blog-authors");
+}
+export async function listBlogCtas() {
+  return masterRead<BlogCtaRow[]>("api/blog-ctas");
+}

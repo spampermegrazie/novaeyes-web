@@ -4,7 +4,7 @@ import { AccountMenu } from "@/components/dashboard/account-menu";
 import { PendingVeil } from "@/components/dashboard/soft-nav";
 import { GlowPointer } from "@/components/ui/glow-pointer";
 import { SideNav, TopNav, type NavItem } from "@/components/dashboard/nav";
-import { AdminsIcon, ClientsIcon, FinanceIcon, FormIcon, CreatorsIcon, LeadsIcon } from "@/components/dashboard/icons";
+import { AdminsIcon, BlogIcon, ClientsIcon, FinanceIcon, FormIcon, CreatorsIcon, LeadsIcon } from "@/components/dashboard/icons";
 import { requireAdmin } from "@/lib/dashboard/session";
 import { logout } from "../login/actions";
 
@@ -19,6 +19,7 @@ const NAV: NavItem[] = [
 // Company-wide areas only the master admin sees (the api refuses them to everyone else too).
 const MASTER_NAV: NavItem[] = [
   { href: "/app/admin/leads", label: "Leads", icon: <LeadsIcon /> },
+  { href: "/app/admin/blog", label: "Blog", icon: <BlogIcon />, prefixes: ["/app/admin/blog/"] },
   { href: "/app/admin/finance", label: "Finance", icon: <FinanceIcon /> },
   { href: "/app/admin/admins", label: "Admins", icon: <AdminsIcon /> },
   { href: "/app/admin/onboarding", label: "Onboarding form", icon: <FormIcon /> },

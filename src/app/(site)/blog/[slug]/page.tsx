@@ -5,7 +5,6 @@ import { facts } from "@/content/facts";
 import { Cta } from "@/components/cta";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { Breadcrumb } from "@/components/page-kit";
-import { blogSeoTitles } from "@/content/blog-seo";
 import Link from "next/link";
 
 // Cache Components needs at least one param at build time. If the posts can't be
@@ -31,7 +30,7 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   // suffix (Google cuts at ~60 characters anyway); descriptions are cut at a word to ~155.
   const description = clip(post.excerpt ?? "", 155);
   // Short search title when there is one; the brand suffix only goes on when the total stays near 60.
-  const seo = blogSeoTitles[post.slug] ?? post.title;
+  const seo = post.seo_title?.trim() || post.title;
   return {
     title: seo.length > 49 ? { absolute: seo } : seo,
     description,

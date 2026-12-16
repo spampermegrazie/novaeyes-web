@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "What is a good CPM for a clipping campaign?",
-    a: `Published NovaEyes campaigns ran between ${facts.cpmRangeLabel} per 1,000 views, paid out to clippers. That is the view pool only, before the management fee. The three lowest were two music campaigns and a combat sports campaign.`,
+    a: `Published NovaEyes campaigns ran from ${facts.cpmRangeLabel} per 1,000 views, paid out to clippers. That is the view pool only, before the management fee. The three lowest were two music campaigns and a combat sports campaign.`,
   },
   {
     q: "Which platform is best for clipping?",

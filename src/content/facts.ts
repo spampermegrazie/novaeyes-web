@@ -37,7 +37,7 @@ export const facts = {
     "NovaEyes charges a management fee: a percentage of the budget, added on top of it or taken out of it, depending on the campaign's complexity, deadlines and scale.",
   pricingSummary:
     "Campaigns start at $3,000. Your view pool pays clippers per 1,000 verified views from your target audience, and NovaEyes charges a management fee: a percentage of the budget, added on top of it or taken out of it, depending on the campaign's complexity, deadlines and scale.",
-  cpmRangeLabel: "$0.13 to $0.41",
+  cpmRangeLabel: "$0.13 to €0.79",
   // Budgets are never refunded. Leftover budget only ever moves to a new campaign.
   noRefunds:
     "Budgets are not refundable. Once a campaign is funded, the budget stays with NovaEyes: if you stop a campaign early, or budget is left at the end, it moves to a new campaign.",

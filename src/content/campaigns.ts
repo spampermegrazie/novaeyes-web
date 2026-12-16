@@ -316,7 +316,8 @@ export const campaigns: Campaign[] = [
     publicApproved: true,
   },
   {
-    // Written from the dashboard (client m73lab, campaign Dardan - Erinnerung). Hidden until Andrea gives the OK to publish.
+    // Written from the dashboard (client m73lab, campaign Dardan - Erinnerung). Published Dec 16, 2026 on Andrea's OK.
+    // No visual yet: add a cut-out portrait at public/clients/dardan.webp and dardan-avatar.webp, then the visual line below.
     slug: "dardan",
     client: "Dardan",
     category: "Music, German rap",
@@ -336,7 +337,7 @@ export const campaigns: Campaign[] = [
     engagementPct: 4.1,
     source: DASHBOARD,
     outcomes: [],
-    highlight: "69% of the views came in the final week",
+    highlight: "3.2M views for a German rap single in 24 days",
     tag: "music",
     headline: "3.2M views for a German rap single, and a lesson in testing formats first.",
     challenge:
@@ -354,8 +355,7 @@ export const campaigns: Campaign[] = [
       "3,172,152 views from 559 clips in 24 days at €0.79 per 1,000 views. 69% of the views came in the final week, once the formats clicked.",
     next:
       "Test formats with a small group of clippers before the full launch, so the slow start happens before the budget does.",
-    visual: { kind: "portrait", src: "/clients/dardan.webp", avatar: "/clients/dardan-avatar.webp", width: 640, height: 571 },
-    publicApproved: false,
+    publicApproved: true,
   },
 ];
 

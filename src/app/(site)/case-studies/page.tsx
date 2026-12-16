@@ -51,12 +51,15 @@ export default function CaseStudies() {
       />
       <section className={`${CONTAINER} pb-24`}>
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* The biggest campaign leads across both columns; the rest sit two to a row. */}
-          {publicCampaigns.map((c, i) => (
-            <li key={c.slug} className={`min-w-0 ${i === 0 ? "md:col-span-2" : ""}`}>
-              <CaseCard campaign={c} wide={i === 0} />
-            </li>
-          ))}
+          {/* Two to a row. With an odd number of campaigns the biggest leads across both columns, so no row is left half empty. */}
+          {publicCampaigns.map((c, i) => {
+            const lead = i === 0 && publicCampaigns.length % 2 === 1;
+            return (
+              <li key={c.slug} className={`min-w-0 ${lead ? "md:col-span-2" : ""}`}>
+                <CaseCard campaign={c} wide={lead} />
+              </li>
+            );
+          })}
         </ul>
       </section>
       <section aria-labelledby="numbers" className={`${CONTAINER} pb-24`}>

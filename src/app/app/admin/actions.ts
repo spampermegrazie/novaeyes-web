@@ -1,8 +1,8 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { backend, BackendError } from "@/lib/dashboard/backend";
+import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
 import { getAccess, requireAdmin } from "@/lib/dashboard/session";
 
 // Writes for the master-admin areas: clients, finance, admins, onboarding questions.
@@ -206,5 +206,73 @@ export async function saveLeadStage(id: string, stage: string): Promise<ActionSt
     return { ok: true };
   } catch (e) {
     return fail(e);
+  }
+}
+
+// Blog
+
+export async function saveBlogPost(_prev: ActionState, form: FormData): Promise<ActionState> {
+  let createdId: string | null = null;
+  try {
+    const token = await master();
+    const id = str(form, "id");
+    const title = str(form, "title");
+    const slug = str(form, "slug");
+    if (!title) return { error: "Give the post a title." };
+    if (!slug) return { error: "Give the post a URL slug." };
+    const body = {
+      title,
+      seo_title: str(form, "seo_title"),
+      slug,
+      excerpt: str(form, "excerpt"),
+      body: String(form.get("body") ?? ""),
+      cover_image_url: str(form, "cover_image_url") || null,
+      author_id: str(form, "author_id") || null,
+      tags: str(form, "tags")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      cta_id: str(form, "cta_id") || null,
+      cta_hidden: form.get("cta_hidden") === "on",
+      status: str(form, "status") === "published" ? "published" : "draft",
+    };
+    if (id) await backend(`api/blog-posts/${id}`, { token, method: "PUT", body });
+    else createdId = (await backend<{ id: string }>("api/blog-posts", { token, method: "POST", body })).id;
+    // The public blog is cached; refresh it now so the change shows on the site straight away.
+    updateTag("blog");
+    if (!createdId) {
+      refresh();
+      return { ok: true, message: body.status === "published" ? "Saved. It's live on the blog." : "Saved as a draft." };
+    }
+  } catch (e) {
+    return fail(e);
+  }
+  redirect(`/app/admin/blog/${createdId}?created=1`);
+}
+
+export async function deleteBlogPost(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/blog-posts/${id}`, { token, method: "DELETE" });
+    updateTag("blog");
+  } catch (e) {
+    return fail(e);
+  }
+  redirect("/app/admin/blog");
+}
+
+export async function uploadBlogImage(form: FormData): Promise<{ url?: string; error?: string }> {
+  try {
+    const token = await master();
+    const file = form.get("file");
+    if (!(file instanceof File) || !file.size) return { error: "Pick an image first." };
+    if (!file.type.startsWith("image/")) return { error: "That file is not an image." };
+    if (file.size > 3.5 * 1024 * 1024) return { error: "Images can be up to 3.5MB." };
+    const out = new FormData();
+    out.set("file", file);
+    const r = await backendForm<{ url: string }>("api/blog-upload", token, out);
+    return { url: r.url };
+  } catch (e) {
+    return { error: e instanceof BackendError ? e.message : "The upload failed. Try again." };
   }
 }
