@@ -4,7 +4,8 @@
 // on Dec 16, 2026 (views include every clip posted for the campaign, paid or not).
 
 // Clips played through Wistia (media ids from the NovaEyes Wistia account), with our own poster frame.
-export type WistiaClip = { id: string; poster: string; label: string; landscape?: boolean };
+// group is the program the clip came from; label says what it is.
+export type WistiaClip = { id: string; poster: string; group: string; label: string; landscape?: boolean };
 
 // The category tag shown with an icon on the case study cards and pages.
 export type TagId = "music" | "combat-sports" | "podcast" | "creator";
@@ -125,13 +126,13 @@ export const campaigns: Campaign[] = [
     outcome:
       "52,131,046 views from 5,247 clips at $0.21 per 1,000 views, and an estimated $700K in ticket and pay-per-view revenue impact across BRAVE 100 and BRAVE 101.",
     videos: [
-      { id: "ayyis4hk4x", poster: "/case-studies/brave-cf/view-rewards-1.webp", label: "A clip from the view rewards program" },
-      { id: "t4bslzto8b", poster: "/case-studies/brave-cf/view-rewards-2.webp", label: "A clip from the view rewards program" },
-      { id: "dg0oxmmg07", poster: "/case-studies/brave-cf/clip-games-1.webp", label: "A fight night clip from the Clip Games" },
-      { id: "56xsw9q0o3", poster: "/case-studies/brave-cf/clip-games-2.webp", label: "A fight night clip from the Clip Games" },
-      { id: "j4ki5az936", poster: "/case-studies/brave-cf/wernervfx-trailer.webp", label: "A BRAVE 100 trailer from the WernerVFX challenge", landscape: true },
-      { id: "8pmo6bcdkz", poster: "/case-studies/brave-cf/florin-flammer-1.webp", label: "CGI piece from the Florin Flammer community" },
-      { id: "gmv4mlsysv", poster: "/case-studies/brave-cf/florin-flammer-2.webp", label: "CGI piece from the Florin Flammer community" },
+      { id: "j4ki5az936", poster: "/case-studies/brave-cf/wernervfx-trailer.webp", group: "WernerVFX challenge", label: "One of the BRAVE 100 trailers from the editing challenge", landscape: true },
+      { id: "ayyis4hk4x", poster: "/case-studies/brave-cf/view-rewards-1.webp", group: "View rewards", label: "A clip from the view rewards program, paid per view" },
+      { id: "t4bslzto8b", poster: "/case-studies/brave-cf/view-rewards-2.webp", group: "View rewards", label: "A clip from the view rewards program, paid per view" },
+      { id: "dg0oxmmg07", poster: "/case-studies/brave-cf/clip-games-1.webp", group: "The Clip Games", label: "Clipped live on fight night" },
+      { id: "56xsw9q0o3", poster: "/case-studies/brave-cf/clip-games-2.webp", group: "The Clip Games", label: "Clipped live on fight night" },
+      { id: "8pmo6bcdkz", poster: "/case-studies/brave-cf/florin-flammer-1.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
+      { id: "gmv4mlsysv", poster: "/case-studies/brave-cf/florin-flammer-2.webp", group: "Florin Flammer challenge", label: "A CGI piece from Florin Flammer's community" },
     ],
     visual: { kind: "logo", src: "/clients/brave-logo.png", avatar: "/clients/brave-avatar.webp", width: 1200, height: 268 },
     publicApproved: true,

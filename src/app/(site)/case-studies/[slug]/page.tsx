@@ -166,7 +166,7 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
           <section aria-labelledby="clips" className={`${CONTAINER} pb-20 sm:pb-24`}>
             <Eyebrow>Clips</Eyebrow>
             <h2 id="clips" className="mt-4 text-3xl tracking-tight sm:text-4xl">
-              From the campaign. <span className="text-muted">Press play.</span>
+              From the campaign. <span className="text-muted">Pick a clip to play it.</span>
             </h2>
             <div className="mt-10">
               <WistiaClips clips={c.videos} />
