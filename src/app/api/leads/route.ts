@@ -1,13 +1,14 @@
 import { estimate, formatCompact, formatRange, formatUsd, type EstimateInput } from "@/lib/estimator";
+import { backend } from "@/lib/dashboard/backend";
 
 // Lead capture for the reach estimator.
-// Storage: a `leads` table in the same database the Lovable app uses, written
-// through its REST API from the server. Email: Resend. Both configured in Vercel env.
+// Storage: the `leads` table in the NovaEyes Supabase project, through the dashboard backend
+// (POST api/leads, the same BACKEND_URL and BACKEND_ANON_KEY the dashboard uses). Master admins
+// see and export them at /app/admin/leads. Email: Resend, sent only when RESEND_API_KEY and
+// LEADS_FROM_EMAIL are set.
 //
-// TEST MODE (LEADS_ALLOW_UNSAVED=1 in Vercel, and always in local dev): if the lead can't be
-// saved (no `leads` table yet, missing keys), the form still unlocks the estimate and the lead
-// is only logged, then lost. Before launch: run supabase/leads.sql, set the Resend keys, and
-// remove LEADS_ALLOW_UNSAVED, so a lead that can't be saved shows an error instead of vanishing.
+// In production a lead that can't be saved shows the visitor an error (so they email us instead);
+// it is never dropped silently. Only local development unlocks the estimate without saving.
 
 type Body = {
   email?: string;
@@ -54,7 +55,6 @@ export async function POST(request: Request) {
     company,
     newsletter_consent: body.newsletter === true,
     source: body.source ?? "reach-estimator",
-    stage: "estimate_requested",
     estimate_input: body.input,
     estimate_result: {
       views: result.views,
@@ -70,33 +70,14 @@ export async function POST(request: Request) {
     attribution: body.attribution ?? {},
   };
 
-  const allowUnsaved = process.env.LEADS_ALLOW_UNSAVED === "1" || process.env.NODE_ENV !== "production";
-  const supabaseUrl = process.env.SUPABASE_URL;
-  // The publishable key works because the leads table allows insert-only for anonymous
-  // requests (see supabase/leads.sql). A service role key is used instead when available.
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY;
-
+  const allowUnsaved = process.env.NODE_ENV !== "production";
   let stored = false;
-  if (!supabaseUrl || !serviceKey) {
-    console.warn("[leads] storage not configured, lead not saved:", lead.email, lead.company);
-    // Outside test mode a lead must never be silently dropped.
-    if (!allowUnsaved) return Response.json({ error: "We could not save your request. Email us instead." }, { status: 503 });
-  } else {
-    const insert = await fetch(`${supabaseUrl}/rest/v1/leads`, {
-      method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify(lead),
-    });
-    if (insert.ok) stored = true;
-    else {
-      console.error("[leads] insert failed", insert.status, await insert.text());
-      if (!allowUnsaved) return Response.json({ error: "We could not save your request. Email us instead." }, { status: 502 });
-    }
+  try {
+    await backend<{ id: string }>("api/leads", { method: "POST", body: lead });
+    stored = true;
+  } catch (e) {
+    console.error("[leads] could not save lead:", e instanceof Error ? e.message : e);
+    if (!allowUnsaved) return Response.json({ error: "We could not save your request. Email us instead." }, { status: 502 });
   }
 
   // The estimate email answers the lead's own request, so it goes out now.

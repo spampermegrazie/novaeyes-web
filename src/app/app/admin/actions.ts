@@ -195,3 +195,16 @@ export async function saveClientPaid(campaignId: string, value: string): Promise
     return fail(e);
   }
 }
+
+// Leads
+
+export async function saveLeadStage(id: string, stage: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/leads/${id}`, { token, method: "PATCH", body: { stage } });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
