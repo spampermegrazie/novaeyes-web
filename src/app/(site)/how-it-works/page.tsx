@@ -19,13 +19,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
 };
 
-const AT_A_GLANCE = [
-  { k: "Live within", v: "24 hours" },
-  { k: "Campaigns from", v: facts.minimumBudgetLabel },
-  { k: "You pay for", v: "Verified views" },
-  { k: "You get", v: "Weekly reports" },
-];
-
 const TIMELINE = [
   {
     when: "Day 0",
@@ -145,9 +138,9 @@ export default function HowItWorks() {
             <span className="mx-2 text-muted/50">/</span>
             <span className="text-fg/80">How it works</span>
           </nav>
-          <div className="mt-8 grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-20">
+          <div className="mt-8">
             <div className="min-w-0">
-              <h1 className="text-[2.6rem] leading-[1.02] font-bold tracking-tight text-balance min-[400px]:text-5xl sm:text-6xl">
+              <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-bold tracking-tight text-balance min-[400px]:text-5xl sm:text-6xl">
                 How NovaEyes works. <span className="text-muted">One brief in, verified views out.</span>
               </h1>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
@@ -166,14 +159,6 @@ export default function HowItWorks() {
                 </Link>
               </div>
             </div>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-8">
-              {AT_A_GLANCE.map((f) => (
-                <div key={f.k} className="border-t border-line pt-4">
-                  <dt className="text-xs text-muted">{f.k}</dt>
-                  <dd className="mt-1.5 font-display text-xl font-bold tracking-tight sm:text-2xl">{f.v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </header>
 
