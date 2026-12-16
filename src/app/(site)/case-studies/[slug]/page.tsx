@@ -8,6 +8,7 @@ import { CountUp } from "@/components/ui/count-up";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/components/json-ld";
 import { facts } from "@/content/facts";
 import { CampaignCard } from "@/components/campaign-card";
+import { Figures, Spotlight, StoryMediaBlock } from "@/components/case-study-media";
 import Link from "next/link";
 
 // Where each kind of campaign is explained in full.
@@ -151,10 +152,14 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
             {c.period ? `${c.period}. ` : ""}
             {c.source}
           </p>
-          <p className="mt-6 flex max-w-2xl gap-3 text-lg leading-relaxed">
-            <span aria-hidden className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_rgb(var(--glow))]" />
-            {c.highlight}
-          </p>
+          {c.spotlight ? (
+            <Spotlight spotlight={c.spotlight} />
+          ) : (
+            <p className="mt-6 flex max-w-2xl gap-3 text-lg leading-relaxed">
+              <span aria-hidden className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_rgb(var(--glow))]" />
+              {c.highlight}
+            </p>
+          )}
 
           <section aria-labelledby="in-short" className="mt-16">
             <h2 id="in-short" className="font-label text-[10px] tracking-[0.14em] text-muted uppercase">
@@ -203,7 +208,15 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
             <div className="max-w-3xl py-10">
               {c.story.map((section) => (
                 <section key={section.heading} className="py-8">
-                  <h2 className="text-2xl tracking-tight sm:text-3xl">{section.heading}</h2>
+                  <h2 className="flex items-center gap-4 text-2xl tracking-tight sm:text-3xl">
+                    {section.step !== undefined && (
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/50 bg-accent/10 font-display text-base font-semibold text-accent shadow-[0_0_16px_rgb(var(--glow)/0.25)]">
+                        <span className="sr-only">Step </span>
+                        {section.step}
+                      </span>
+                    )}
+                    {section.heading}
+                  </h2>
                   {section.body?.map((p) => (
                     <p key={p} className="mt-4 text-lg leading-relaxed text-muted">
                       {p}
@@ -219,6 +232,8 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
                       ))}
                     </ul>
                   )}
+                  {section.figures && <Figures figures={section.figures} />}
+                  {section.media && <StoryMediaBlock media={section.media} />}
                 </section>
               ))}
             </div>
