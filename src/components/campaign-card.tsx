@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cpmText, type Campaign } from "@/content/campaigns";
 import { CaseTag, LiveChip } from "./case-tag";
+import { ClientVisual } from "./client-visual";
 
 // A case study as a big card: the client's portrait or logo in the glow, the tag, the views,
 // one result line. Two to a row on the case studies page.
@@ -22,23 +22,19 @@ export function CaseCard({ campaign: c, as: Heading = "h2", wide = false }: { ca
     >
       <div aria-hidden className="pointer-events-none absolute -top-32 -right-20 -z-20 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgb(var(--glow)/0.18),transparent)]" />
       {v && (
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute -z-10 transition-[scale,opacity] duration-700 group-hover:scale-[1.03] ${
+        <ClientVisual
+          visual={v}
+          fade={fade}
+          sizes="(min-width: 768px) 360px, 60vw"
+          box={`transition-[scale,opacity] duration-700 group-hover:scale-[1.03] ${
             portrait
-              ? `right-0 bottom-0 h-[82%] opacity-40 group-hover:opacity-70 sm:opacity-55 ${wide ? "w-[62%] md:h-[100%] md:w-[46%]" : "w-[62%]"}`
-              : "top-24 right-7 h-28 w-[58%] opacity-[0.16] group-hover:opacity-25 sm:right-9"
+              ? `right-0 bottom-0 h-[82%] opacity-45 group-hover:opacity-75 sm:opacity-60 ${wide ? "w-[62%] md:h-[100%] md:w-[46%]" : "w-[62%]"}`
+              : "top-20 right-7 h-36 w-[58%] opacity-[0.18] group-hover:opacity-30 sm:right-9"
           }`}
-          style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
-        >
-          <Image
-            src={v.src}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 360px, 60vw"
-            className={portrait ? "object-contain object-right-bottom" : "object-contain object-right drop-shadow-[0_0_40px_rgb(59_130_246/0.6)]"}
-          />
-        </div>
+          glow={`transition-opacity duration-700 opacity-70 group-hover:opacity-100 ${
+            portrait ? `-right-[12%] -bottom-[18%] h-[105%] ${wide ? "w-[80%] md:w-[60%]" : "w-[80%]"}` : "top-4 -right-[6%] h-64 w-[70%]"
+          }`}
+        />
       )}
       <div className="flex items-center gap-3">
         <CaseTag tag={c.tag} />

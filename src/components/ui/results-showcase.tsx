@@ -6,6 +6,7 @@
 // a time. Clicking a campaign takes over from the auto-advance.
 
 import Image from "next/image";
+import { ClientVisual } from "../client-visual";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
@@ -186,20 +187,14 @@ function Visual({ visual, on }: { visual: NonNullable<Campaign["visual"]>; on: b
     ? "linear-gradient(to bottom, #000 55%, transparent 95%), linear-gradient(to right, transparent 0%, #000 45%)"
     : "linear-gradient(to right, transparent 0%, #000 50%)";
   return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute right-0 -z-10 transition-[scale] duration-[1200ms] ease-out motion-reduce:transition-none ${
-        portrait ? "-top-8 h-[260px] w-[72%] opacity-45 sm:h-[320px] lg:-top-10 lg:h-[340px] lg:w-[62%] lg:opacity-80" : "top-16 h-[160px] w-[80%] opacity-[0.13] lg:h-[220px]"
+    <ClientVisual
+      visual={visual}
+      fade={fade}
+      sizes="(min-width: 1024px) 480px, 70vw"
+      box={`right-0 transition-[scale] duration-[1200ms] ease-out motion-reduce:transition-none ${
+        portrait ? "-top-8 h-[260px] w-[72%] opacity-50 sm:h-[320px] lg:-top-10 lg:h-[340px] lg:w-[62%] lg:opacity-85" : "top-12 h-[190px] w-[80%] opacity-[0.15] lg:h-[260px]"
       } ${on ? "scale-100" : "scale-105"}`}
-      style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
-    >
-      <Image
-        src={visual.src}
-        alt=""
-        fill
-        sizes="(min-width: 1024px) 480px, 70vw"
-        className={portrait ? "object-contain object-right-bottom" : "object-contain object-right drop-shadow-[0_0_40px_rgb(59_130_246/0.6)]"}
-      />
-    </div>
+      glow={portrait ? "-top-16 -right-[8%] h-[340px] w-[80%] sm:h-[400px] lg:h-[430px] lg:w-[70%]" : "-top-4 -right-[6%] h-[300px] w-[85%] lg:h-[360px]"}
+    />
   );
 }

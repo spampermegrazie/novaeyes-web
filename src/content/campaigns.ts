@@ -245,7 +245,7 @@ export const campaigns: Campaign[] = [
       "Clippers cut his supercar reveals, deal breakdowns and Dubai lifestyle moments for YouTube Shorts, TikTok and Instagram Reels, reaching about 100 clips a day by day four. Only approved clips were paid.",
     outcome:
       "9,273,584 views from 1,699 clips in 26 days at $0.27 per 1,000 views. 1,594 clips were never paid and still brought in 5.0M views, more than half the total.",
-    visual: { kind: "portrait", src: "/clients/ahmed.webp", avatar: "/clients/ahmed-avatar.webp", width: 785, height: 900 },
+    visual: { kind: "portrait", src: "/clients/ahmed.webp", avatar: "/clients/ahmed-avatar.webp", width: 735, height: 900 },
     publicApproved: true,
   },
   {

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cpmText, getCampaign, publicCampaigns, type TagId } from "@/content/campaigns";
@@ -10,6 +9,7 @@ import { CountUp } from "@/components/ui/count-up";
 import { JsonLd, breadcrumbJsonLd } from "@/components/json-ld";
 import { CaseCard } from "@/components/campaign-card";
 import { CaseTag, LiveChip } from "@/components/case-tag";
+import { ClientVisual } from "@/components/client-visual";
 import { WistiaClips } from "@/components/wistia-clips";
 import { caseGraphics } from "@/components/case-graphics/graphics";
 
@@ -90,22 +90,16 @@ export default async function CaseStudy(props: PageProps<"/case-studies/[slug]">
         {/* The result, like the homepage results panel: the client in the glow, the views counting up. */}
         <header className={`relative isolate ${CONTAINER} pt-16 pb-8 lg:pt-20`}>
           {v && (
-            <div
-              aria-hidden
-              className={`pointer-events-none absolute right-6 -z-10 sm:right-10 lg:right-12 ${
-                portrait ? "top-10 h-[320px] w-[62%] opacity-40 sm:h-[420px] lg:opacity-80" : "top-44 h-[120px] w-[55%] opacity-[0.12] sm:top-36 sm:h-[150px] lg:w-[40%]"
+            <ClientVisual
+              visual={v}
+              fade={fade}
+              priority
+              sizes="(min-width: 1024px) 600px, 62vw"
+              box={`right-6 sm:right-10 lg:right-12 ${
+                portrait ? "top-10 h-[320px] w-[62%] opacity-45 sm:h-[420px] lg:opacity-85" : "top-40 h-[150px] w-[55%] opacity-[0.14] sm:top-32 sm:h-[180px] lg:w-[40%]"
               }`}
-              style={{ maskImage: fade, WebkitMaskImage: fade, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
-            >
-              <Image
-                src={v.src}
-                alt=""
-                fill
-                priority
-                sizes="(min-width: 1024px) 600px, 62vw"
-                className={portrait ? "object-contain object-right-bottom" : "object-contain object-right drop-shadow-[0_0_40px_rgb(59_130_246/0.6)]"}
-              />
-            </div>
+              glow={portrait ? "-top-4 right-0 h-[380px] w-[66%] sm:h-[500px]" : "top-16 right-0 h-[320px] w-[60%] lg:w-[46%]"}
+            />
           )}
           <Breadcrumb items={[{ name: "Home", href: "/" }, { name: "Case studies", href: "/case-studies" }, { name: c.client }]} />
           <div className="mt-8 flex flex-wrap items-center gap-3">
