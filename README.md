@@ -9,14 +9,15 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 - `/clipping-benchmarks` (original data), `/privacy`, `/terms`, legal links in the footer.
 - Estimator CPM ranges and engagement rates from real campaigns (`src/content/estimator-config.ts`).
 - Pay-only-for-views wording changed to paid per verified view.
-- Leads table created in the new Supabase project.
+- Leads: the reach estimator saves every lead to the new Supabase project through the dashboard backend (no extra keys). Master admins see them at /app/admin/leads, set a stage per lead and export a CSV.
+- Blog posts now load from the new Supabase project too.
 - Old Lovable fallbacks removed; old dashboard paths redirect to the new ones.
 - `*.vercel.app` hosts send `X-Robots-Tag: noindex`.
 - Vercel Web Analytics on (no cookies). Attribution is kept in memory only, so the public site stores nothing in the browser and needs no cookie banner.
 
 **Andrea, before the domain switch**
-1. Vercel env: set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the new project, add `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `LEADS_FROM_EMAIL`, `NEXT_PUBLIC_CAL_LINK`. Delete `LEADS_ALLOW_UNSAVED` and `DASHBOARD_ORIGIN`.
-2. Resend: add nova-eyes.com and its DNS records in Namecheap.
+1. Vercel env: add `RESEND_API_KEY`, `LEADS_FROM_EMAIL` and `NEXT_PUBLIC_CAL_LINK`. `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LEADS_ALLOW_UNSAVED` and `DASHBOARD_ORIGIN` are no longer used and can be deleted.
+2. Resend: add nova-eyes.com and its DNS records in Namecheap. Without it leads still save, but visitors get no estimate email.
 3. Cal: confirm the event and the booking questions at the top of `src/components/book-call.tsx`.
 4. Legal details: fill `facts.legal.address` and `facts.legal.vatNumber` in `src/content/facts.ts`.
 5. Dashboard catch-up: re-import the latest CSV for every live campaign, re-create anything added in Lovable since Dec 3, test one admin and one client login.
@@ -53,11 +54,9 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 
 | Key | Purpose |
 | --- | --- |
-| `BACKEND_URL`, `BACKEND_ANON_KEY` | Dashboard backend (new Supabase project) |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Blog posts and lead storage |
-| `SUPABASE_SERVICE_ROLE_KEY` | Lead storage (server only) |
+| `BACKEND_URL`, `BACKEND_ANON_KEY` | Dashboard backend (new Supabase project): dashboard, blog posts and leads |
 | `RESEND_API_KEY`, `LEADS_FROM_EMAIL` | Estimate emails |
 | `NEXT_PUBLIC_CAL_LINK` | Cal event, e.g. `novaeyes/novaeyes-intro-call` |
 | `REVALIDATE_SECRET` | `/api/revalidate` for blog changes |
 
-In production the estimator refuses a lead it can't save, so no lead is dropped silently. With `LEADS_ALLOW_UNSAVED=1` (test mode) the form always unlocks the estimate and unsaved leads are only logged. Never set it in production.
+In production the estimator refuses a lead it can't save and asks the visitor to email instead, so no lead is dropped silently.

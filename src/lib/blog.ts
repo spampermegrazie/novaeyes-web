@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-// Blog posts come from the same database the admin blog builder writes to,
-// through the existing public endpoints of the Lovable app's `api` edge function:
+// Blog posts come from the NovaEyes Supabase project (the same backend as the dashboard),
+// through the public endpoints of its `api` edge function:
 //   GET /functions/v1/api/blog-posts             published posts
 //   GET /functions/v1/api/blog-posts/slug/:slug  one post
 // Results are cached for hours and tagged "blog", so /api/revalidate can refresh them on publish.
@@ -31,8 +31,9 @@ export type BlogPost = BlogPostListItem & {
   updated_at: string;
 };
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
+// The dashboard backend first; the old SUPABASE_URL pair only as a fallback while it is still set.
+const SUPABASE_URL = process.env.BACKEND_URL || process.env.SUPABASE_URL;
+const PUBLISHABLE_KEY = process.env.BACKEND_URL ? process.env.BACKEND_ANON_KEY : process.env.SUPABASE_PUBLISHABLE_KEY;
 
 async function callApi<T>(path: string): Promise<T | null> {
   if (!SUPABASE_URL || !PUBLISHABLE_KEY) return null;
