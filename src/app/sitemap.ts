@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/how-it-works"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/solutions"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/clipping-benchmarks"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/working-with-us"), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.6 },
     { url: url("/privacy"), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
     { url: url("/terms"), lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
     ...locations.map((l) => ({
@@ -49,6 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    // /best-clipping-agencies joins the sitemap once competitor rows are verified and it is indexable.
+    { url: url("/best-clipping-agencies"), lastModified: UPDATED, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

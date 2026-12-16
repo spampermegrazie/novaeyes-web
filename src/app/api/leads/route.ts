@@ -1,5 +1,6 @@
 import { estimate, formatCompact, formatRange, formatUsd, type EstimateInput } from "@/lib/estimator";
 import { backend } from "@/lib/dashboard/backend";
+import { facts } from "@/content/facts";
 
 // Lead capture for the reach estimator.
 // Storage: the `leads` table in the NovaEyes Supabase project, through the dashboard backend
@@ -114,6 +115,33 @@ export async function POST(request: Request) {
     });
     if (sent.ok) emailed = true;
     else console.error("[leads] estimate email failed", sent.status, await sent.text());
+
+    // A heads-up for NovaEyes, so a new lead gets a reply the same day. Goes to LEADS_NOTIFY_EMAIL,
+    // or the public contact address when that is not set.
+    const notify = process.env.LEADS_NOTIFY_EMAIL || facts.email;
+    const a = lead.attribution as Record<string, string | undefined>;
+    const cameFrom = a.utm_source ? [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(" / ") : a.referrer || "Direct";
+    const note = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: notify,
+        reply_to: email,
+        subject: `New lead: ${company}`,
+        text: [
+          `${company} (${email}) just unlocked an estimate.`,
+          "",
+          headline,
+          `Niche: ${result.niche.label}`,
+          `Came from: ${cameFrom}${a.landing_page ? `, landed on ${a.landing_page}` : ""}`,
+          `Newsletter: ${lead.newsletter_consent ? "yes" : "no"}`,
+          "",
+          "All leads: https://nova-eyes.com/app/admin/leads",
+        ].join("\n"),
+      }),
+    });
+    if (!note.ok) console.error("[leads] notification email failed", note.status);
   }
 
   return Response.json({ ok: true, stored, emailed });

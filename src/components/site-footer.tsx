@@ -18,6 +18,7 @@ const columns: FooterColumn[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "How it works", href: "/how-it-works" },
+      { label: "Working with us", href: "/working-with-us" },
       { label: "Case studies", href: "/case-studies" },
       { label: "Pricing", href: "/pricing" },
       { label: "Book a call", href: "/book" },

@@ -7,10 +7,12 @@
 - [Home](https://nova-eyes.com/): what a clipping agency is and how a NovaEyes campaign works
 - [About](https://nova-eyes.com/about): who runs NovaEyes, the founder and the campaigns we can show
 - [Case studies](https://nova-eyes.com/case-studies): campaign results with views, CPM, clip counts, platform splits and what we would change
+- [Best clipping agencies](https://nova-eyes.com/best-clipping-agencies): five managed clipping agencies compared on model, price, network, view checks and published proof, each from the agency's own site (checked December 2026)
 - [Clipping benchmarks](https://nova-eyes.com/clipping-benchmarks): original data from 10,550 clips and 46.8M views: average and median views per clip, how YouTube Shorts, TikTok and Instagram Reels compare, and cost per 1,000 views
 - [Pricing](https://nova-eyes.com/pricing): the $3,000 minimum, the view pool and the management fee, what changes the CPM, and CPMs from past campaigns
 - [Reach estimator](https://nova-eyes.com/reach-estimator): views for a budget, or the budget for a view target
 - [All solutions](https://nova-eyes.com/solutions): every kind of content we clip and every market we run campaigns in, on one page
+- [Working with us](https://nova-eyes.com/working-with-us): the client side, from a 15-minute reach audit to the final report: timeline, what the dashboard shows, what we need from you
 - [How it works](https://nova-eyes.com/how-it-works): how a campaign runs from brief to final report, who does what and when, where the budget goes and how views are verified
 - [FAQ](https://nova-eyes.com/faq): pricing, results, reporting, brand safety and rights
 - [Book a call](https://nova-eyes.com/book): a 15-minute reach audit
