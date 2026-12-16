@@ -104,7 +104,7 @@ export async function listBlogCtas() {
   return masterRead<BlogCtaRow[]>("api/blog-ctas");
 }
 
-export type BlackoutRow = { id: string; start_date: string; end_date: string; label: string | null };
+export type BlackoutRow = { id: string; start_date: string; end_date: string; label: string | null; cal_ooo_id: number | null };
 export async function listBlackouts() {
   return masterRead<BlackoutRow[]>("api/booking-blackouts?all=1");
 }

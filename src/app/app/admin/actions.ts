@@ -3,6 +3,7 @@
 import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
+import { addCalTimeOff, calSyncConfigured, removeCalTimeOff } from "@/lib/cal-admin";
 import { getAccess, requireAdmin } from "@/lib/dashboard/session";
 
 // Writes for the master-admin areas: clients, finance, admins, onboarding questions.
@@ -209,28 +210,54 @@ export async function saveLeadStage(id: string, stage: string): Promise<ActionSt
   }
 }
 
-// Booking: closed days on the website calendar
+// Booking: closed days on the website calendar, copied to Cal as time off when CAL_API_KEY is set
 
 export async function addBlackout(_prev: ActionState, form: FormData): Promise<ActionState> {
   try {
     const token = await master();
     const start = str(form, "start_date");
     const end = str(form, "end_date") || start;
+    const label = str(form, "label");
     if (!start) return { error: "Pick the first closed day." };
     if (end < start) return { error: "The last day can't be before the first." };
-    await backend("api/booking-blackouts", { token, method: "POST", body: { start_date: start, end_date: end, label: str(form, "label") } });
+    const cal = calSyncConfigured() ? await addCalTimeOff(start, end, label || null) : null;
+    await backend("api/booking-blackouts", {
+      token,
+      method: "POST",
+      body: { start_date: start, end_date: end, label, cal_ooo_id: cal?.ok ? cal.id : null },
+    });
     updateTag("booking-blackouts");
     refresh();
-    return { ok: true, message: "Closed. Those days no longer show on the website." };
+    if (cal && !cal.ok) return { ok: true, message: `Closed on the website. Cal did not take it: ${cal.message}` };
+    return { ok: true, message: cal ? "Closed on the website and in Cal." : "Closed on the website." };
   } catch (e) {
     return fail(e);
   }
 }
 
-export async function removeBlackout(id: string): Promise<ActionState> {
+export async function removeBlackout(id: string, calOooId: number | null): Promise<ActionState> {
   try {
     const token = await master();
+    if (calOooId && calSyncConfigured()) {
+      const cal = await removeCalTimeOff(calOooId);
+      if (!cal.ok) return { error: `Cal did not remove it: ${cal.message} Nothing changed.` };
+    }
     await backend(`api/booking-blackouts/${id}`, { token, method: "DELETE" });
+    updateTag("booking-blackouts");
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** Copies a closed day made before Cal sync was on. */
+export async function copyBlackoutToCal(id: string, start: string, end: string, label: string | null): Promise<ActionState> {
+  try {
+    const token = await master();
+    const cal = await addCalTimeOff(start, end, label);
+    if (!cal.ok) return { error: `Cal did not take it: ${cal.message}` };
+    await backend(`api/booking-blackouts/${id}`, { token, method: "PATCH", body: { cal_ooo_id: cal.id } });
     updateTag("booking-blackouts");
     refresh();
     return { ok: true };

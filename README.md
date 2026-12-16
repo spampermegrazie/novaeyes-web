@@ -57,6 +57,7 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 | `BACKEND_URL`, `BACKEND_ANON_KEY` | Dashboard backend (new Supabase project): dashboard, blog posts and leads |
 | `RESEND_API_KEY`, `LEADS_FROM_EMAIL` | Estimate emails |
 | `CAL_LINK` | Optional. Cal event as username/event-slug. Defaults to `novaeyes/novaeyes-intro-call` |
+| `CAL_API_KEY` | Optional. Cal API key (Cal, Settings, Developer, API keys). With it, closed days set in Admin, Booking are also copied to Cal as time off, so Cal's own link is blocked too. Sensitive |
 | `REVALIDATE_SECRET` | `/api/revalidate` for blog changes |
 
 In production the estimator refuses a lead it can't save and asks the visitor to email instead, so no lead is dropped silently.

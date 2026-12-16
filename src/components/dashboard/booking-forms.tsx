@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { addBlackout, removeBlackout, type ActionState } from "@/app/app/admin/actions";
-import { ActionButton, BTN_DANGER, BTN_PRIMARY, Field, INPUT, Notice } from "./forms";
+import { addBlackout, copyBlackoutToCal, removeBlackout, type ActionState } from "@/app/app/admin/actions";
+import { ActionButton, BTN, BTN_DANGER, BTN_PRIMARY, Field, INPUT, Notice } from "./forms";
 
 // Closed days for the website's booking calendar: add a day or a range, remove one.
 
@@ -29,10 +29,18 @@ export function AddBlackout({ today }: { today: string }) {
   );
 }
 
-export function RemoveBlackout({ id }: { id: string }) {
+export function RemoveBlackout({ id, calOooId }: { id: string; calOooId: number | null }) {
   return (
-    <ActionButton action={() => removeBlackout(id)} className={BTN_DANGER} confirm="Open these days again?" showResult={false}>
+    <ActionButton action={() => removeBlackout(id, calOooId)} className={BTN_DANGER} confirm="Open these days again?">
       Remove
+    </ActionButton>
+  );
+}
+
+export function CopyToCal({ id, start, end, label }: { id: string; start: string; end: string; label: string | null }) {
+  return (
+    <ActionButton action={() => copyBlackoutToCal(id, start, end, label)} className={BTN} pendingLabel="Copying">
+      Copy to Cal
     </ActionButton>
   );
 }
