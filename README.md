@@ -5,7 +5,7 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 ## Launch checklist (updated 16 Dec 2026)
 
 **Done in code**
-- Case studies rebuilt from the dashboard database and the old case study pages (`src/content/campaigns.ts`), each with its own infographic (`src/components/case-graphics/graphics.tsx`). BRAVE clips play through Wistia, loaded only when someone presses play.
+- Case studies rebuilt from the dashboard database and the old case study pages (`src/content/campaigns.ts`), each with its own animated graphic, all different (`src/components/case-graphics/graphics.tsx`), and a category tag with an icon (`src/components/case-tag.tsx`). BRAVE clips play through Wistia, loaded only when someone presses play.
 - `/clipping-benchmarks` (original data), `/privacy`, `/terms`, legal links in the footer.
 - Estimator CPM ranges and engagement rates from real campaigns (`src/content/estimator-config.ts`).
 - Pay-only-for-views wording changed to paid per verified view.

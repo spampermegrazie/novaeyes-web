@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { publicCampaigns, totalPublicViews } from "@/content/campaigns";
-import { CampaignCard } from "@/components/campaign-card";
+import { CaseCard } from "@/components/campaign-card";
 import { Cta } from "@/components/cta";
 import { CONTAINER, PageHeader, Rule } from "@/components/page-kit";
 import { breadcrumbJsonLd, itemListJsonLd, JsonLd } from "@/components/json-ld";
@@ -50,10 +50,11 @@ export default function CaseStudies() {
         }
       />
       <section className={`${CONTAINER} pb-24`}>
-        <ul className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* The biggest campaign leads across both columns; the rest sit two to a row. */}
           {publicCampaigns.map((c, i) => (
-            <li key={c.slug} className="min-w-0">
-              <CampaignCard campaign={c} first={i === 0} />
+            <li key={c.slug} className={`min-w-0 ${i === 0 ? "md:col-span-2" : ""}`}>
+              <CaseCard campaign={c} wide={i === 0} />
             </li>
           ))}
         </ul>

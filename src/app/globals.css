@@ -543,3 +543,31 @@ h2, h3, h4 { font-weight: 600; }
    Later changes roll by transition. Reduced motion shortens both to nothing (rule above). */
 .odo-reel { animation: odo-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @keyframes odo-in { from { transform: translateY(0); } }
+
+/* Case study graphics (src/components/case-graphics). The finished state is the default; once
+   InView arms a graphic, its pieces wait at their start state until it scrolls into view. */
+.cg .cg-bar { transition: height 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+.cg .cg-w { transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+.cg .cg-pop { transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s), opacity 0.5s ease var(--d, 0s); }
+.cg .cg-fade { transition: opacity 0.7s ease var(--d, 0s), translate 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+.cg .cg-draw { stroke-dasharray: var(--len); stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s); }
+.cg .cg-wipe { clip-path: inset(0 0 0 0); transition: clip-path 1.8s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s); }
+.cg[data-armed]:not([data-in]) .cg-bar { height: 0 !important; }
+.cg[data-armed]:not([data-in]) .cg-w { width: 0 !important; }
+.cg[data-armed]:not([data-in]) .cg-pop { transform: scale(var(--from, 0)); opacity: 0; }
+.cg[data-armed]:not([data-in]) .cg-fade { opacity: 0; translate: 0 12px; }
+.cg[data-armed]:not([data-in]) .cg-draw { stroke-dashoffset: var(--len); }
+.cg[data-armed]:not([data-in]) .cg-wipe { clip-path: inset(0 100% 0 0); }
+/* Loops only run once the graphic has played in. */
+.cg:not([data-in]) .cg-loop { animation-play-state: paused; }
+.cg:not([data-armed]) .cg-loop { animation: none; }
+@keyframes cg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes cg-ripple { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes cg-travel-x { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes cg-travel-y { 0% { top: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes cg-sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+@keyframes cg-strip { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes cg-breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.82); } }
+@media (prefers-reduced-motion: reduce) {
+  .cg .cg-loop { animation: none !important; }
+}

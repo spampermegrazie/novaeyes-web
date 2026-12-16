@@ -11,7 +11,7 @@ function Clip({ clip }: { clip: WistiaClip }) {
   const [playing, setPlaying] = useState(false);
   const shape = clip.landscape ? "aspect-video" : "aspect-[9/16]";
   return (
-    <figure className="min-w-0">
+    <figure className={`shrink-0 snap-start ${clip.landscape ? "w-[19rem] sm:w-[30rem]" : "w-44 sm:w-56"}`}>
       <div className={`relative ${shape} w-full overflow-hidden rounded-2xl border border-line bg-black`}>
         {playing ? (
           <iframe
@@ -38,26 +38,19 @@ function Clip({ clip }: { clip: WistiaClip }) {
           </button>
         )}
       </div>
-      <figcaption className="mt-2 text-sm text-muted">{clip.label}</figcaption>
+      <figcaption className="mt-3 text-sm leading-snug text-muted">{clip.label}</figcaption>
     </figure>
   );
 }
 
 export function WistiaClips({ clips }: { clips: WistiaClip[] }) {
-  const wide = clips.filter((c) => c.landscape);
-  const tall = clips.filter((c) => !c.landscape);
+  // One row that scrolls sideways: the trailer first, then the vertical clips.
+  const ordered = [...clips.filter((c) => c.landscape), ...clips.filter((c) => !c.landscape)];
   return (
-    <div className="mt-8 space-y-6">
-      {wide.map((c) => (
+    <div className="-mx-6 flex snap-x scroll-px-6 items-start gap-4 overflow-x-auto px-6 pb-4 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:-mx-12 lg:scroll-px-12 lg:px-12">
+      {ordered.map((c) => (
         <Clip key={c.id} clip={c} />
       ))}
-      {tall.length > 0 && (
-        <div className="grid max-w-xl grid-cols-2 gap-4">
-          {tall.map((c) => (
-            <Clip key={c.id} clip={c} />
-          ))}
-        </div>
-      )}
     </div>
   );
 }
