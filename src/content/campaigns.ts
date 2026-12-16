@@ -171,10 +171,10 @@ export const campaigns: Campaign[] = [
     ],
     engagementPct: 2.1,
     source: DASHBOARD,
-    outcomes: ["24.7M views, inside the 15M to 25M we projected before launch", "One YouTube Short reached 9,411,472 views on its own"],
-    highlight: "Inside the 15M to 25M views we projected before launch",
+    outcomes: ["24.7M views around a stadium show for nearly 60,000 fans in Frankfurt", "One YouTube Short reached 9,411,472 views on its own"],
+    highlight: "A stadium show for nearly 60,000 fans in Frankfurt",
     tag: "combat-sports",
-    headline: "24.7M views in 19 days, inside the range we projected before launch.",
+    headline: "24.7M views in 19 days, around a stadium show for nearly 60,000 fans.",
     challenge:
       "Oktagon 94 was a stadium show at Deutsche Bank Park in Frankfurt and the biggest night on Oktagon's calendar. The goal was reach around fight night, but the broadcaster held the biggest fight footage for the first seven days.",
     read:
@@ -359,9 +359,9 @@ export const campaigns: Campaign[] = [
     engagementPct: 4.2,
     source: DASHBOARD,
     outcomes: [],
-    highlight: "3.3M views for a German rap single in 24 days",
+    highlight: "Erinnerung, his single about love and loss",
     tag: "music",
-    headline: "3.3M views for a German rap single, and a lesson in testing formats first.",
+    headline: "3.3M views for Erinnerung, and a lesson in testing formats first.",
     challenge:
       "Erinnerung is a German rap song about love and loss, with its own music video. The client asked us to lean into the love theme, and every edit had to match the mood of the song.",
     read:
