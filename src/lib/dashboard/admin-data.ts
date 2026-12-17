@@ -59,6 +59,9 @@ export type Lead = {
   inquiry?: { link?: string; budget?: string; message?: string; page?: string } | null;
   // The automatic 3-day follow-up held in Resend, until it goes out or is cancelled.
   followup_email_id?: string | null;
+  // Marketing email permission: opt_in (ticked the box) or notice (told on the form, outside consent countries).
+  marketing_basis?: "opt_in" | "notice" | null;
+  country?: string | null;
   followup_at?: string | null;
   booking?: {
     uid?: string;

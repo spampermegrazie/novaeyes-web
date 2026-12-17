@@ -3,6 +3,7 @@ import { facts } from "@/content/facts";
 import { cancelEmails, emailConfigured, sendEmail } from "@/lib/email";
 import { inquiryReply, notifyAddress, siteUrl } from "@/lib/email-templates";
 import { INQUIRY_BUDGETS, INQUIRY_LIMITS } from "@/lib/inquiry";
+import { marketingDecision } from "@/lib/consent";
 
 // The inquiry form (under the calendar on /book, and in the footer everywhere else).
 // Storage: the `leads` table, source "inquiry", through the dashboard backend, so it shows up at
@@ -15,6 +16,7 @@ type Body = {
   link?: string;
   budget?: string;
   message?: string;
+  newsletter?: boolean;
   page?: string;
   website?: string; // honeypot
   attribution?: Record<string, string>;
@@ -58,7 +60,7 @@ export async function POST(request: Request) {
   try {
     const saved = await backend<{ cancel?: string[] }>("api/leads", {
       method: "POST",
-      body: { kind: "inquiry", email, company: link, inquiry: { link, budget, message, page }, attribution },
+      body: { kind: "inquiry", email, company: link, inquiry: { link, budget, message, page }, attribution, ...marketingDecision(request.headers, body.newsletter) },
     });
     // They wrote in: the 3-day estimate follow-up would now be noise.
     await cancelEmails(saved?.cancel);

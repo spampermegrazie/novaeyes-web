@@ -3,6 +3,7 @@ import { createCalBooking, getCalEvent } from "@/lib/cal";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
 import { cancelEmails } from "@/lib/email";
+import { marketingDecision } from "@/lib/consent";
 
 // Books a call through the Cal.com API, then records it as a lead (stage call_booked) so it shows
 // up in /app/admin/leads next to the estimates. Cal sends the invite, the Meet link and reminders.
@@ -17,6 +18,7 @@ type Body = {
   code?: string;
   prefill?: { company?: string; estimate?: string };
   attribution?: Record<string, unknown>;
+  newsletter?: boolean;
   website?: string; // honeypot
 };
 
@@ -119,6 +121,7 @@ export async function POST(request: Request) {
       method: "POST",
       body: {
         kind: "booking",
+        ...marketingDecision(request.headers, body.newsletter),
         email,
         name,
         company: company || clip(responses.link, 200) || name,

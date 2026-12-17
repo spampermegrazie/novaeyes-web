@@ -7,7 +7,7 @@ import { LeadStage } from "@/components/dashboard/lead-stage";
 import { BackLink, PageTitle, Tile } from "@/components/dashboard/ui";
 import { listLeads } from "@/lib/dashboard/admin-data";
 import { nextStep } from "@/lib/dashboard/crm";
-import { askedFor, estimateShown, nicheLabel, sourceOf, stageLabel } from "@/lib/dashboard/leads";
+import { askedFor, estimateShown, marketingLabel, nicheLabel, sourceOf, stageLabel } from "@/lib/dashboard/leads";
 
 export const metadata: Metadata = { title: "Lead" };
 export const instant = false;
@@ -92,7 +92,7 @@ export default async function LeadPage({ params }: PageProps<"/app/admin/leads/[
               ["Landed on", a.landing_page],
               ["Campaign", [a.utm_source, a.utm_medium, a.utm_campaign].filter(Boolean).join(" / ") || undefined],
               ["First seen", when(l.created_at)],
-              ["Newsletter", l.newsletter_consent ? "Opted in" : "No"],
+              ["Marketing emails", marketingLabel(l)],
             ]}
           />
         </Tile>

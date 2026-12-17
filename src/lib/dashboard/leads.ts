@@ -53,6 +53,13 @@ export function sourceOf(l: Lead) {
   return "Direct";
 }
 
+/** Why we may send this lead marketing email, in words. */
+export function marketingLabel(l: Lead) {
+  if (!l.newsletter_consent) return "No";
+  if (l.marketing_basis === "notice") return `Notice on the form${l.country ? ` (${l.country})` : ""}`;
+  return `Ticked the box${l.country ? ` (${l.country})` : ""}`;
+}
+
 /** The booking questions, as one line: the answers in the order Cal asked them. */
 export function bookingAnswers(l: Lead) {
   const a = l.booking?.answers ?? {};
@@ -89,7 +96,9 @@ const CSV_COLUMNS: [string, (l: Lead) => string | number | boolean | null | unde
   ["Views high", (l) => l.estimate_result?.views?.high],
   ["Budget low (USD)", (l) => l.estimate_result?.budget_usd?.low],
   ["Budget high (USD)", (l) => l.estimate_result?.budget_usd?.high],
-  ["Newsletter", (l) => l.newsletter_consent],
+  ["Marketing emails", (l) => (l.newsletter_consent ? "Yes" : "No")],
+  ["Marketing basis", (l) => marketingLabel(l)],
+  ["Country", (l) => l.country],
   ["Source", (l) => l.source],
   ["UTM source", (l) => l.attribution?.utm_source],
   ["UTM medium", (l) => l.attribution?.utm_medium],

@@ -29,6 +29,7 @@ import {
 import { useGlowPointer } from "./ui/glow-pointer";
 import { ShinyButton } from "./ui/shiny-button";
 import { Chips, Field, INPUT } from "./form-bits";
+import { MarketingConsent } from "./marketing-consent";
 
 // The NovaEyes booking calendar. Cal.com runs underneath (availability, invites, the Meet link),
 // through our own API routes; what people see is ours: the month first, the hours once a day is
@@ -394,6 +395,7 @@ function Details({
   const [email, setEmail] = useState(prefill.email ?? "");
   const [answers, setAnswers] = useState<Record<string, string | boolean>>({});
   const [honeypot, setHoneypot] = useState("");
+  const [marketing, setMarketing] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -413,6 +415,7 @@ function Details({
           name,
           email,
           answers,
+          newsletter: marketing,
           code: code || undefined,
           prefill: { company: prefill.company, estimate: prefill.estimate },
           attribution: getAttribution(),
@@ -544,6 +547,7 @@ function Details({
           </div>
         ))}
       </div>
+      <MarketingConsent checked={marketing} onChange={setMarketing} className="mt-8" />
       {/* Honeypot: hidden from people, filled by bots. */}
       <input
         type="text"

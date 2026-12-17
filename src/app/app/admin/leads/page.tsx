@@ -7,7 +7,7 @@ import { BTN, TILE } from "@/components/dashboard/styles";
 import { Empty, PageTitle, Tile } from "@/components/dashboard/ui";
 import { listLeads, type Lead } from "@/lib/dashboard/admin-data";
 import { byEntry, bySource, funnel, inRange, insights, pctText, RANGES, todos, type Range, type Todo } from "@/lib/dashboard/crm";
-import { askedFor, bookingAnswers, estimateShown, LEAD_STAGES, nicheLabel, sourceOf } from "@/lib/dashboard/leads";
+import { askedFor, bookingAnswers, estimateShown, LEAD_STAGES, marketingLabel, nicheLabel, sourceOf } from "@/lib/dashboard/leads";
 
 export const metadata: Metadata = { title: "Leads" };
 export const instant = false;
@@ -234,7 +234,7 @@ function LeadRow({ l }: { l: Lead }) {
         <a href={`mailto:${l.email}`} className="block truncate text-muted hover:text-fg">
           {l.email}
         </a>
-        {l.newsletter_consent && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[11px] text-accent">Newsletter</span>}
+        {l.newsletter_consent && <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[11px] text-accent" title={marketingLabel(l)}>Marketing ok</span>}
       </span>
       <span className="min-w-0">
         {l.booked_for && (

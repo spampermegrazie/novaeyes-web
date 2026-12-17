@@ -10,6 +10,7 @@ import { facts } from "@/content/facts";
 import { getAttribution } from "@/lib/attribution";
 import { INQUIRY_BUDGETS, INQUIRY_LIMITS } from "@/lib/inquiry";
 import { Chips, Field, INPUT } from "./form-bits";
+import { MarketingConsent } from "./marketing-consent";
 import { ShinyButton } from "./ui/shiny-button";
 
 export function InquiryForm({ id = "inquiry" }: { id?: string }) {
@@ -18,6 +19,7 @@ export function InquiryForm({ id = "inquiry" }: { id?: string }) {
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [marketing, setMarketing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [field, setField] = useState("");
@@ -32,7 +34,7 @@ export function InquiryForm({ id = "inquiry" }: { id?: string }) {
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, link, budget, message, website: honeypot, page: window.location.pathname, attribution: getAttribution() }),
+        body: JSON.stringify({ email, link, budget, message, newsletter: marketing, website: honeypot, page: window.location.pathname, attribution: getAttribution() }),
       });
       const d = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; field?: string };
       if (!res.ok || !d.ok) {
@@ -99,6 +101,7 @@ export function InquiryForm({ id = "inquiry" }: { id?: string }) {
           </Field>
         </div>
       </div>
+      <MarketingConsent checked={marketing} onChange={setMarketing} className="mt-7" />
       {/* Honeypot: hidden from people, filled by bots. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" aria-hidden />
       {error && (

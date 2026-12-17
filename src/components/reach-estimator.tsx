@@ -1,5 +1,6 @@
 "use client";
 
+import { MarketingConsent } from "./marketing-consent";
 import Link from "next/link";
 // Reach estimator as a short process: 1 start from budget or views, 2 set the
 // amount, 3 pick the niche, 4 leave an email and see the estimate.
@@ -244,10 +245,7 @@ export function ReachEstimator() {
                         className="hidden"
                         aria-hidden
                       />
-                      <label className="flex items-start gap-3 text-sm text-muted">
-                        <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
-                        Send me campaign results and clipping insights every two weeks. Unsubscribe anytime.
-                      </label>
+                      <MarketingConsent checked={newsletter} onChange={setNewsletter} />
                       <p className="text-xs leading-relaxed text-muted">
                         We use your details to send your estimate and follow up on it. See the{" "}
                         <Link href="/privacy" className="text-fg/80 underline underline-offset-4 hover:text-fg">

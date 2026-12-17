@@ -43,8 +43,11 @@ const sections: LegalSection[] = [
             legitimate interest in replying to business enquiries.
           </li>
           <li>
-            <strong>Marketing emails.</strong> Only if you tick the box to receive them. You can unsubscribe at any time from any email or
-            by writing to us. Legal basis: your consent.
+            <strong>Marketing emails.</strong> New case studies and CPM benchmarks, about once a month. In the EU and EEA, the UK,
+            Switzerland, Canada, Australia and New Zealand you only get them if you tick the box on the form (legal basis: your consent).
+            Elsewhere the form tells you that you will get them (legal basis: our legitimate interest in telling business contacts about
+            similar services). We work out the country from your connection when you send the form. Every marketing email has an
+            unsubscribe link, and you can also just reply or write to us to stop them.
           </li>
           <li>
             <strong>Booking a call.</strong> Your name, email, the time you pick and your answers to the booking questions. Our calendar sends them to Cal.com, which schedules the call and sends the invite, and we keep a copy to prepare the call. We email you a reminder the day before and an

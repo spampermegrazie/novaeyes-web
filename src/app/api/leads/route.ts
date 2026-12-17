@@ -1,6 +1,7 @@
 import { estimate, formatCompact, formatRange, formatUsd, type EstimateInput } from "@/lib/estimator";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
+import { marketingDecision } from "@/lib/consent";
 import { cancelEmail, emailConfigured, sendEmail } from "@/lib/email";
 import { estimateEmail, estimateFollowup, notifyAddress, siteUrl } from "@/lib/email-templates";
 
@@ -26,6 +27,7 @@ type Body = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: Request) {
+  const consent = (b: Body) => marketingDecision(request.headers, b.newsletter);
   let body: Body;
   try {
     body = (await request.json()) as Body;
@@ -56,7 +58,7 @@ export async function POST(request: Request) {
   const lead = {
     email,
     company,
-    newsletter_consent: body.newsletter === true,
+    ...consent(body),
     source: body.source ?? "reach-estimator",
     estimate_input: body.input,
     estimate_result: {
@@ -133,7 +135,7 @@ export async function POST(request: Request) {
         headline,
         `Niche: ${result.niche.label}`,
         `Came from: ${cameFrom}${a.landing_page ? `, landed on ${a.landing_page}` : ""}`,
-        `Newsletter: ${lead.newsletter_consent ? "yes" : "no"}`,
+        `Marketing emails: ${lead.newsletter_consent ? (lead.marketing_basis === "notice" ? `yes, by notice (${lead.country})` : "yes, ticked the box") : "no"}`,
         followup ? "A follow-up goes to them in 3 days unless they book or write in first." : "",
         "",
         `All leads: ${siteUrl()}/app/admin/leads`,
