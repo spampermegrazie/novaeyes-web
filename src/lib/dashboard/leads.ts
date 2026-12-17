@@ -77,6 +77,10 @@ const CSV_COLUMNS: [string, (l: Lead) => string | number | boolean | null | unde
     const rest = Object.entries(l.booking?.answers ?? {}).filter(([k]) => !["link", "brief", "budget"].includes(k));
     return rest.map(([k, v]) => `${k}: ${v === true ? "Yes" : v}`).join(" / ");
   }],
+  ["Question", (l) => l.inquiry?.message],
+  ["Budget (question)", (l) => l.inquiry?.budget],
+  ["Link (question)", (l) => l.inquiry?.link],
+  ["Question sent from", (l) => l.inquiry?.page],
   ["Niche", nicheLabel],
   ["Mode", (l) => l.estimate_input?.mode],
   ["Budget asked (USD)", (l) => l.estimate_input?.budgetUsd],

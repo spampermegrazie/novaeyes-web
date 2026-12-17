@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { BookingCalendar } from "@/components/booking-calendar";
+import { InquiryIntro } from "@/components/footer-inquiry";
+import { InquiryForm } from "@/components/inquiry-form";
 import { getCalEvent } from "@/lib/cal";
 import { CONTAINER, PageHeader, Rule } from "@/components/page-kit";
 
@@ -36,8 +38,12 @@ export default async function Book() {
         }
       />
       <section className={`${CONTAINER} pb-24`}>
-        <div className="mx-auto max-w-4xl">
-          <BookingCalendar event={event} />
+        <BookingCalendar event={event} />
+      </section>
+      <section className={`${CONTAINER} pb-24`}>
+        <div className="grid gap-10 border-t border-line pt-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20 lg:pt-20">
+          <InquiryIntro id="book-inquiry" />
+          <InquiryForm id="book-q" />
         </div>
       </section>
     </>

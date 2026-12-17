@@ -31,7 +31,7 @@ export async function listQuestions() {
   return masterRead<Question[]>("api/onboarding-questions");
 }
 
-// Leads from the website's reach estimator, newest first.
+// Leads from the website (reach estimator, inquiry form, booking calendar), newest first.
 export type LeadStage = "estimate_requested" | "call_booked" | "no_show" | "call_done" | "won" | "lost";
 export type Lead = {
   id: string;
@@ -55,6 +55,8 @@ export type Lead = {
   attribution: Record<string, string | undefined>;
   notes: string | null;
   booked_for?: string | null;
+  // A question sent through the website inquiry form.
+  inquiry?: { link?: string; budget?: string; message?: string; page?: string } | null;
   booking?: {
     uid?: string;
     start?: string;

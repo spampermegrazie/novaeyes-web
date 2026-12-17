@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { facts } from "@/content/facts";
 import { getAttribution } from "@/lib/attribution";
 import {
@@ -28,6 +28,7 @@ import {
 } from "@/lib/booking";
 import { useGlowPointer } from "./ui/glow-pointer";
 import { ShinyButton } from "./ui/shiny-button";
+import { Chips, Field, INPUT } from "./form-bits";
 
 // The NovaEyes booking calendar. Cal.com runs underneath (availability, invites, the Meet link),
 // through our own API routes; what people see is ours: the month first, the hours once a day is
@@ -45,9 +46,6 @@ const noop = () => () => {};
 // $5000 - $10,000 reads as $5,000 to $10,000. Only the label changes; Cal gets its own value back.
 const optionLabel = (o: string) => o.replace(/\d{4,}/g, (n) => Number(n).toLocaleString("en-US")).replace(/\s+-\s+/g, " to ");
 const monthName = ({ y, m }: Month) => new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(y, m, 1)));
-
-const INPUT =
-  "w-full border-b border-white/10 bg-transparent py-3 text-base outline-none transition-colors placeholder:text-muted/50 focus:border-accent";
 
 export function BookingCalendar({ event = null, prefill = {} }: { event?: CalEvent | null; prefill?: Prefill }) {
   useGlowPointer();
@@ -534,10 +532,10 @@ function Details({
         Almost booked. <span className="text-muted">Tell us what to clip.</span>
       </h3>
       <div className="mt-10 grid gap-x-8 gap-y-7 @xl:grid-cols-2">
-        <Field label="Your name" error={field === "name"}>
+        <Field label="Your name" required error={field === "name"}>
           <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={INPUT} />
         </Field>
-        <Field label="Work email" error={field === "email"}>
+        <Field label="Work email" required error={field === "email"}>
           <input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={INPUT} />
         </Field>
         {event.fields.map((f) => (
@@ -628,6 +626,7 @@ function Question({
   const text = typeof value === "string" ? value : "";
   const label = `${f.label}${f.required ? "" : " (optional)"}`;
 
+
   if (f.type === "checkbox") {
     return (
       <label className="flex items-start gap-3 text-sm text-fg/85">
@@ -638,7 +637,14 @@ function Question({
           onChange={(e) => onChange(e.target.checked)}
           className="mt-1 accent-[var(--accent)]"
         />
-        {label}
+        <span>
+          {label}
+          {f.required && (
+            <span aria-hidden className="ml-0.5 text-accent">
+              *
+            </span>
+          )}
+        </span>
       </label>
     );
   }
@@ -646,29 +652,21 @@ function Question({
   // A handful of options reads faster as chips than as a dropdown.
   if ((f.type === "select" || f.type === "radio") && f.options && f.options.length <= 6) {
     return (
-      <fieldset>
-        <legend className={`text-xs ${error ? "text-red-400" : "text-muted"}`}>{label}</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {f.options.map((o) => (
-            <label
-              key={o}
-              className={`cursor-pointer rounded-full border px-4 py-2.5 font-display text-sm font-semibold tabular-nums transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
-                text === o
-                  ? "border-accent bg-accent/15 text-fg shadow-[0_0_20px_rgb(var(--glow)/0.25)]"
-                  : "border-white/10 text-fg/75 hover:border-white/30 hover:text-fg"
-              }`}
-            >
-              <input type="radio" name={f.slug} value={o} required={f.required} checked={text === o} onChange={() => onChange(o)} className="sr-only" />
-              {optionLabel(o)}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <Chips
+        name={f.slug}
+        label={label}
+        options={f.options}
+        value={text}
+        onChange={onChange}
+        required={f.required}
+        error={error}
+        format={optionLabel}
+      />
     );
   }
 
   return (
-    <Field label={label} error={error}>
+    <Field label={label} required={f.required} error={error}>
       {f.type === "textarea" ? (
         <textarea
           required={f.required}
@@ -698,15 +696,6 @@ function Question({
         />
       )}
     </Field>
-  );
-}
-
-function Field({ label, error, children }: { label: string; error?: boolean; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className={`text-xs ${error ? "text-red-400" : "text-muted"}`}>{label}</span>
-      {children}
-    </label>
   );
 }
 

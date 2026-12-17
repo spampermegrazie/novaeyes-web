@@ -21,7 +21,7 @@ export default async function LeadsPage() {
     <div className="space-y-12">
       <PageTitle
         title="Leads"
-        muted="Everyone who unlocked an estimate or booked a call on the website, newest first."
+        muted="Everyone who unlocked an estimate, sent a question or booked a call on the website, newest first."
         aside={
           leads.length > 0 ? (
             <a href="/app/admin/leads/export" download className={BTN}>
@@ -34,17 +34,17 @@ export default async function LeadsPage() {
         stats={[
           { label: "All leads", value: String(leads.length) },
           { label: "Last 7 days", value: String(within(7)) },
-          { label: "Last 30 days", value: String(within(30)) },
           { label: "Calls booked", value: String(leads.filter((l) => l.booked_for).length) },
+          { label: "Questions", value: String(leads.filter((l) => l.inquiry?.message).length) },
         ]}
       />
       {leads.length === 0 ? (
-        <Empty>No leads yet. They show up here the moment someone unlocks an estimate or books a call on the website.</Empty>
+        <Empty>No leads yet. They show up here the moment someone unlocks an estimate, sends a question or books a call on the website.</Empty>
       ) : (
         <ul className={`${TILE} divide-y divide-white/[0.05] overflow-hidden`}>
           <li aria-hidden className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,0.8fr)_9rem] gap-4 px-5 pt-4 pb-1 font-display text-[12px] font-semibold text-muted lg:grid">
             <span>Lead</span>
-            <span>Estimate or call</span>
+            <span>What they asked for</span>
             <span>Came from</span>
             <span>When</span>
             <span>Stage</span>
@@ -68,6 +68,15 @@ export default async function LeadsPage() {
                         {bookingAnswers(l)}
                       </span>
                     )}
+                  </span>
+                )}
+                {l.inquiry?.message && (
+                  <span className={`block ${l.booked_for ? "mt-1" : ""}`}>
+                    <span className="text-accent">Question</span>
+                    {l.inquiry.budget && <span className="text-muted">, {l.inquiry.budget}</span>}
+                    <span className="line-clamp-2 text-muted" title={l.inquiry.message}>
+                      {l.inquiry.message}
+                    </span>
                   </span>
                 )}
                 {l.estimate_input && (
