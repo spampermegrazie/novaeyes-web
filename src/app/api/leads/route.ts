@@ -111,7 +111,8 @@ export async function POST(request: Request) {
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: email, subject: "Your NovaEyes reach estimate", text }),
+      // Replies go to the real inbox, not the sending subdomain (which has no inbox).
+      body: JSON.stringify({ from, to: email, reply_to: facts.email, subject: "Your NovaEyes reach estimate", text }),
     });
     if (sent.ok) emailed = true;
     else console.error("[leads] estimate email failed", sent.status, await sent.text());
