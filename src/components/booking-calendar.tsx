@@ -30,6 +30,7 @@ import { useGlowPointer } from "./ui/glow-pointer";
 import { ShinyButton } from "./ui/shiny-button";
 import { Chips, Field, INPUT } from "./form-bits";
 import { MarketingConsent } from "./marketing-consent";
+import { nicheFrom, type Niche } from "@/lib/niche";
 
 // The NovaEyes booking calendar. Cal.com runs underneath (availability, invites, the Meet link),
 // through our own API routes; what people see is ours: the month first, the hours once a day is
@@ -198,7 +199,9 @@ function Booking({ initialEvent, prefill }: { initialEvent: CalEvent | null; pre
             step={step}
             setStep={setStep}
             onTaken={slotTaken}
-            onBooked={(start) => router.push(`/thank-you?start=${encodeURIComponent(start)}&tz=${encodeURIComponent(tz)}`)}
+            onBooked={(start, niche) =>
+              router.push(`/thank-you?start=${encodeURIComponent(start)}&tz=${encodeURIComponent(tz)}${niche ? `&for=${niche}` : ""}`)
+            }
           />
         </motion.div>
       ) : (
@@ -389,7 +392,7 @@ function Details({
   step: Step;
   setStep: (s: Step) => void;
   onTaken: (message: string) => void;
-  onBooked: (start: string) => void;
+  onBooked: (start: string, niche: Niche | null) => void;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState(prefill.email ?? "");
@@ -424,7 +427,9 @@ function Details({
       });
       const d = (await res.json().catch(() => ({}))) as { ok?: boolean; start?: string; error?: string; reason?: string; field?: string };
       if (res.ok && d.ok) {
-        onBooked(d.start || slot);
+        // The kind of campaign, from the booking questions, picks the pre-call page version.
+        const pick = event.fields.find((f) => /campaign|niche|type/i.test(f.slug));
+        onBooked(d.start || slot, nicheFrom(pick ? answers[pick.slug] : null) ?? nicheFrom(prefill.estimate));
         return;
       }
       if (d.reason === "taken") return onTaken(d.error || "That time was just taken. Pick another one.");

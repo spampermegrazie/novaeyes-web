@@ -8,7 +8,8 @@ import { getAccess, requireAdmin } from "@/lib/dashboard/session";
 import type { Lead } from "@/lib/dashboard/admin-data";
 import { facts } from "@/content/facts";
 import { cancelEmail, claimOnce, emailConfigured, sendEmail } from "@/lib/email";
-import { noShowEmail, notifyAddress } from "@/lib/email-templates";
+import { noShowEmail, notifyAddress, siteUrl } from "@/lib/email-templates";
+import { render, sampleVars } from "@/lib/workflow";
 import { AUTOMATIONS } from "@/lib/email-automations";
 
 // Writes for the master-admin areas: clients, finance, admins, onboarding questions.
@@ -236,6 +237,72 @@ export async function sendTestEmail(id: string): Promise<ActionState> {
     const mail = a.sample();
     const to = notifyAddress();
     const r = await sendEmail({ to, replyTo: facts.email, subject: `[Test] ${mail.subject}`, text: mail.text });
+    return r.ok ? { ok: true, message: `Sent to ${to}.` } : { error: "Resend refused it. Check the Resend dashboard, Emails." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// Emails: the booking workflow (the emails between a call booking and the call)
+
+export async function addWorkflowStep(): Promise<ActionState & { id?: string }> {
+  try {
+    const token = await master();
+    const r = await backend<{ id: string }>("api/email-workflow", { token, method: "POST", body: {} });
+    refresh();
+    return { ok: true, id: r.id };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function saveWorkflowStep(
+  id: string,
+  step: { anchor: "after_booking" | "before_call"; offset_minutes: number; subject: string; body: string; active: boolean },
+): Promise<ActionState> {
+  try {
+    const token = await master();
+    if (!step.subject.trim()) return { error: "Add a subject." };
+    if (!step.body.trim()) return { error: "Write the email." };
+    if (!Number.isInteger(step.offset_minutes) || step.offset_minutes < 0 || step.offset_minutes > 43200) return { error: "Timing must be between 0 minutes and 30 days." };
+    await backend(`api/email-workflow/${id}`, { token, method: "PATCH", body: step });
+    refresh();
+    return { ok: true, message: "Saved." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function setWorkflowStepActive(id: string, active: boolean): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/email-workflow/${id}`, { token, method: "PATCH", body: { active } });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function deleteWorkflowStep(id: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/email-workflow/${id}`, { token, method: "DELETE" });
+    refresh();
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** Sends a step as it would reach a lead, with example details, to the alert address. */
+export async function sendWorkflowTest(subject: string, body: string): Promise<ActionState> {
+  try {
+    await master();
+    if (!emailConfigured()) return { error: "Sending is off: RESEND_API_KEY or LEADS_FROM_EMAIL is missing in Vercel." };
+    const vars = { ...sampleVars(), video_link: `${siteUrl()}/thank-you`, book_link: `${siteUrl()}/book`, site_link: siteUrl() };
+    const to = notifyAddress();
+    const r = await sendEmail({ to, replyTo: facts.email, subject: `[Test] ${render(subject, vars)}`, text: render(body, vars) });
     return r.ok ? { ok: true, message: `Sent to ${to}.` } : { error: "Resend refused it. Check the Resend dashboard, Emails." };
   } catch (e) {
     return fail(e);

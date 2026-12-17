@@ -96,38 +96,8 @@ export function noShowEmail(p: { name?: string | null }): Mail {
   };
 }
 
-// Calls
-
-export function reminderDayBefore(p: { name?: string | null; when: string; meetUrl?: string | null; rescheduleUrl: string }): Mail {
-  return {
-    subject: "talk tomorrow",
-    text: lines(
-      hey(p.name),
-      "",
-      `Just a reminder we're talking ${p.when}.`,
-      p.meetUrl ? `Link: ${p.meetUrl}` : "The Meet link is in your calendar invite.",
-      "",
-      "If you've got content you want to push, have it open, makes it way easier to give you real numbers.",
-      `Something came up? Move it here: ${p.rescheduleUrl}`,
-      "",
-      "Andrea",
-    ),
-  };
-}
-
-export function reminderHourBefore(p: { name?: string | null; time: string; meetUrl?: string | null }): Mail {
-  return {
-    subject: "see you in an hour",
-    text: lines(
-      hey(p.name),
-      "",
-      `See you at ${p.time}.`,
-      p.meetUrl ? `Link: ${p.meetUrl}` : "The Meet link is in your calendar invite.",
-      "",
-      "Andrea",
-    ),
-  };
-}
+// Calls: the emails between a booking and the call are the booking sequence, edited in Admin, Emails
+// (lib/workflow.ts and api/cron/emails).
 
 // Client dashboard logins
 

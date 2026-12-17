@@ -77,6 +77,12 @@ export async function listLeads() {
   return masterRead<Lead[]>("api/leads");
 }
 
+/** Every step of the booking email workflow, active or not. */
+export async function listWorkflowSteps() {
+  const [, data] = await Promise.all([requireMaster(), read<(import("@/lib/workflow").WorkflowStep & { active: boolean; created_at: string })[]>("api/email-workflow", { all: "1" })]);
+  return data;
+}
+
 /** How many once-only automatic emails went out in the last 30 days, by kind (remind-day, noshow...). */
 export async function emailLogCounts() {
   return masterRead<{ counts: Record<string, number>; last: Record<string, string> }>("api/email-log");

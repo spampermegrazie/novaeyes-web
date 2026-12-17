@@ -5,8 +5,6 @@ import {
   inquiryReply,
   noShowEmail,
   passwordResetEmail,
-  reminderDayBefore,
-  reminderHourBefore,
   siteUrl,
   tempPasswordEmail,
   type Mail,
@@ -17,12 +15,12 @@ import {
 
 export type Automation = {
   id: string;
-  group: "Leads" | "Calls" | "Client dashboard";
+  group: "Leads" | "Client dashboard";
   name: string;
   to: string;
   when: string;
   /** What has to be set up for it to send. */
-  needs: "email" | "email+cal";
+  needs: "email";
   /** email_log key prefix, when each send is logged. */
   logKey?: string;
   sample: () => Mail;
@@ -91,27 +89,8 @@ export const AUTOMATIONS: Automation[] = [
     logKey: "noshow",
     sample: () => noShowEmail({ name: "Marco Rossi" }),
   },
-  {
-    id: "remind-day",
-    group: "Calls",
-    name: "Day-before reminder",
-    to: "Whoever booked",
-    when: "24 hours before the call, if it was booked at least 30 hours ahead. Follows Cal: cancelled or moved calls are handled.",
-    needs: "email+cal",
-    logKey: "remind-day",
-    sample: () =>
-      reminderDayBefore({ name: "Marco Rossi", when: "tomorrow, Friday at 2:30 PM your time", meetUrl: "https://meet.google.com/abc-defg-hij", rescheduleUrl: "https://cal.com/reschedule/example" }),
-  },
-  {
-    id: "remind-hour",
-    group: "Calls",
-    name: "One-hour reminder",
-    to: "Whoever booked",
-    when: "About an hour before the call (checked every 10 minutes).",
-    needs: "email+cal",
-    logKey: "remind-hour",
-    sample: () => reminderHourBefore({ name: "Marco Rossi", time: "2:30 PM your time", meetUrl: "https://meet.google.com/abc-defg-hij" }),
-  },
+
+
   {
     id: "welcome",
     group: "Client dashboard",

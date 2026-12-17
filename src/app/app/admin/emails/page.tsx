@@ -5,7 +5,8 @@ import { TILE } from "@/components/dashboard/styles";
 import { PageTitle, Pill, Tile } from "@/components/dashboard/ui";
 import { facts } from "@/content/facts";
 import { calSyncConfigured } from "@/lib/cal-admin";
-import { emailLogCounts, listLeads } from "@/lib/dashboard/admin-data";
+import { emailLogCounts, listLeads, listWorkflowSteps } from "@/lib/dashboard/admin-data";
+import { WorkflowEditor } from "@/components/dashboard/workflow-editor";
 import { AUTOMATIONS, type Automation } from "@/lib/email-automations";
 import { emailConfigured } from "@/lib/email";
 import { notifyAddress, siteUrl } from "@/lib/email-templates";
@@ -13,14 +14,15 @@ import { notifyAddress, siteUrl } from "@/lib/email-templates";
 export const metadata: Metadata = { title: "Emails" };
 export const instant = false;
 
-const GROUPS: Automation["group"][] = ["Leads", "Calls", "Client dashboard"];
+const GROUPS: Automation["group"][] = ["Leads", "Client dashboard"];
 const DAY = 24 * 3600 * 1000;
 
 export default async function EmailsPage() {
   await connection();
   const sending = emailConfigured();
   const cal = calSyncConfigured();
-  const [log, leads] = await Promise.all([emailLogCounts().catch(() => null), listLeads().catch(() => [])]);
+  const [log, leads, steps] = await Promise.all([emailLogCounts().catch(() => null), listLeads().catch(() => []), listWorkflowSteps().catch(() => [])]);
+  const stepSent = Object.fromEntries(steps.map((st) => [st.id, log?.counts[`wf-${st.id.replace(/-/g, "").slice(0, 24)}`] ?? 0]));
   const activity = recentActivity(leads, log);
 
   const from = process.env.LEADS_FROM_EMAIL ?? "not set";
@@ -36,16 +38,18 @@ export default async function EmailsPage() {
         <Fact label="From">{from}</Fact>
         <Fact label="Replies go to">{facts.email}</Fact>
         <Fact label="Alerts and tests go to">{notifyAddress()}</Fact>
-        <Fact label="Call reminders">{sending && cal ? <Pill on>On, checked every 10 minutes</Pill> : <Pill>Off: needs the Cal API key</Pill>}</Fact>
+        <Fact label="Booking sequence">{sending && cal ? <Pill on>On, checked every 10 minutes</Pill> : <Pill>Off: needs the Cal API key</Pill>}</Fact>
         <Fact label="Links in emails point to">{siteUrl()}</Fact>
       </dl>
+
+      <WorkflowEditor steps={steps} sent={stepSent} />
 
       {GROUPS.map((g) => (
         <section key={g} className="space-y-3">
           <h2 className="font-display text-[15px] font-semibold">{g}</h2>
           <ul className={`${TILE} divide-y divide-white/[0.05] overflow-hidden`}>
             {AUTOMATIONS.filter((a) => a.group === g).map((a) => {
-              const on = sending && (a.needs === "email" || cal);
+              const on = sending;
               const mail = a.sample();
               return (
                 <li key={a.id} className="px-6 py-5 sm:px-7">
@@ -84,7 +88,7 @@ export default async function EmailsPage() {
       <Tile title="Sent by Cal.com, not by the site">
         <p className="mt-3 text-[14px] leading-relaxed text-muted">
           The booking confirmation with the calendar invite and Google Meet link, and the cancel and reschedule emails, come from Cal.com&apos;s own address. Sending those from
-          your domain needs Cal.com&apos;s Organizations plan, so the reminders above come from your domain instead.
+          your domain needs Cal.com&apos;s Organizations plan, so the booking sequence above comes from your domain instead.
         </p>
       </Tile>
     </div>

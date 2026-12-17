@@ -80,6 +80,7 @@ export type CalBooking = {
   eventTypeId?: number;
   eventType?: { id?: number; slug?: string };
   attendees?: { name?: string; email?: string; timeZone?: string }[];
+  bookingFieldsResponses?: Record<string, unknown>;
 };
 
 /** Confirmed bookings that start between now and `hours` from now, for the call reminders. */

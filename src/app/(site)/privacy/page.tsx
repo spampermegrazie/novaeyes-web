@@ -88,8 +88,9 @@ const sections: LegalSection[] = [
           Cal.com through our server, so your browser does not load anything from Cal.com.
         </p>
         <p>
-          Some case studies play video clips through Wistia. Nothing loads from Wistia until you press play. The player then runs with
-          viewer tracking turned off, and Wistia may store a small amount of data in your browser to play the video, under its own
+          Some case studies play video clips through Wistia, and so does the video on the page you see after booking a call. On case
+          studies nothing loads from Wistia until you press play; on the booking page the player loads with the page. The player runs
+          with viewer tracking turned off, and Wistia may store a small amount of data in your browser to play the video, under its own
           privacy policy.
         </p>
       </>
@@ -105,7 +106,7 @@ const sections: LegalSection[] = [
           <li>Supabase, our database (servers in Frankfurt)</li>
           <li>Resend, which sends our emails</li>
           <li>Cal.com, which runs call booking</li>
-          <li>Wistia, which plays the video clips in some case studies</li>
+          <li>Wistia, which plays the video clips in some case studies and the video after booking a call</li>
           <li>Google Workspace, our email</li>
           <li>Cloudflare, which stores campaign videos shown in the dashboard</li>
         </ul>
