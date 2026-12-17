@@ -98,6 +98,15 @@ export async function POST(request: Request) {
     if (result.reason === "taken") {
       return Response.json({ error: "That time was just taken. Pick another one.", reason: "taken" }, { status: 409 });
     }
+    if (result.reason === "field") {
+      const f = event.fields.find((x) => x.slug === result.field);
+      const error = /min_char/.test(result.rule)
+        ? "Add a little more detail here, a sentence or two."
+        : /max_char/.test(result.rule)
+          ? "That answer is too long. Keep it shorter."
+          : `Check this answer${f ? `: ${f.label}` : "."}`;
+      return Response.json({ error, field: result.field }, { status: 400 });
+    }
     if (result.reason === "code") {
       return Response.json({ error: "That code did not work. Use the latest one we emailed you.", reason: "code" }, { status: 400 });
     }

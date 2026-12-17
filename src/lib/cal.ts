@@ -19,7 +19,7 @@ const V_BOOKINGS = "2026-02-25";
 // Cal's labels are written for Cal's own page. These read better in ours; unknown slugs keep Cal's label.
 const LABELS: Record<string, { label: string; placeholder?: string }> = {
   link: { label: "Your website or main social account", placeholder: "instagram.com/yourbrand" },
-  brief: { label: "What do you want clipped?", placeholder: "A podcast, a song, fight footage, a launch. Or N/A if you want our advice." },
+  brief: { label: "What do you want clipped?", placeholder: "A podcast, a song, fight footage, a launch. Not sure yet? Tell us what you sell and who you want to reach." },
   budget: { label: "Distribution budget" },
   notes: { label: "Anything else we should know?" },
 };
@@ -153,7 +153,9 @@ export type CalBookingInput = {
 
 export type CalBookingResult =
   | { ok: true; uid: string; start: string; end: string; location: string | null }
-  | { ok: false; status: number; reason: "taken" | "code" | "other"; message: string };
+  | { ok: false; status: number; reason: "taken" | "code" | "other"; message: string }
+  // Cal rejected one answer against its own rules (for example a minimum length set in Cal): {slug}rule.
+  | { ok: false; status: number; reason: "field"; field: string; rule: string; message: string };
 
 export async function createCalBooking(input: CalBookingInput): Promise<CalBookingResult> {
   const payload: Record<string, unknown> = {
@@ -183,6 +185,8 @@ export async function createCalBooking(input: CalBookingInput): Promise<CalBooki
   }
   const raw = typeof body.error === "string" ? body.error : body.error?.message || body.error?.code || body.message || "";
   console.error("[cal] booking failed", status, raw);
+  const bad = raw.match(/\{([\w-]+)\}([a-z_]+)/);
+  if (bad) return { ok: false, status, reason: "field", field: bad[1], rule: bad[2], message: raw };
   const lower = raw.toLowerCase();
   const reason = /verif|code/.test(lower) ? "code" : /available|taken|conflict|booked|no_available|slot/.test(lower) ? "taken" : "other";
   return { ok: false, status, reason, message: raw };
