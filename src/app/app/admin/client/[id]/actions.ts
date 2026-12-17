@@ -6,6 +6,9 @@ import { forgetSettings } from "@/lib/dashboard/data";
 import { requireAdmin } from "@/lib/dashboard/session";
 import { siteOrigin, type ShareLink } from "@/lib/dashboard/share";
 import { settingsFromForm } from "@/lib/dashboard/share-form";
+import { facts } from "@/content/facts";
+import { emailConfigured, sendEmail } from "@/lib/email";
+import { clientWelcome, tempPasswordEmail } from "@/lib/email-templates";
 
 // Every write in a client's workspace. Each one re-checks the session; the api function then checks
 // that this admin may touch this client. After a change the page re-renders with fresh numbers.
@@ -213,13 +216,21 @@ export async function addTeamUser(clientId: string, _prev: ActionState, form: Fo
   const email = str(form, "email");
   if (!email) return { error: "An email address is required." };
   try {
-    const r = await backend<{ temp_password: string; email: string }>("api/client-users", {
+    const r = await backend<{ temp_password: string; email: string; username?: string; display_name?: string }>("api/client-users", {
       token,
       method: "POST",
       body: { client_id: clientId, email, display_name: str(form, "display_name") || undefined, username: str(form, "username") || undefined },
     });
     refresh();
-    return { ok: true, message: `Login created for ${r.email ?? email}. Send them this temporary password, it is shown once:`, secret: r.temp_password };
+    const to = r.email ?? email;
+    const mailed = await mailLogin(to, clientWelcome({ name: r.display_name, login: r.username || to, tempPassword: r.temp_password }));
+    return {
+      ok: true,
+      message: mailed
+        ? `Login created. We emailed ${to} their login and temporary password. In case it doesn't arrive, here it is (shown once):`
+        : `Login created for ${to}. Send them this temporary password, it is shown once:`,
+      secret: r.temp_password,
+    };
   } catch (e) {
     return fail(e);
   }
@@ -230,7 +241,14 @@ export async function resetTeamUser(userId: string): Promise<ActionState> {
   try {
     const r = await backend<{ temp_password: string; email: string }>(`api/client-users/${userId}`, { token, method: "PATCH", body: { action: "reset_password" } });
     refresh();
-    return { ok: true, message: "New temporary password (they are signed out everywhere):", secret: r.temp_password };
+    const mailed = r.email?.includes("@") ? await mailLogin(r.email, tempPasswordEmail({ login: r.email, tempPassword: r.temp_password })) : false;
+    return {
+      ok: true,
+      message: mailed
+        ? `New temporary password emailed to ${r.email}. They are signed out everywhere. Shown once here too:`
+        : "New temporary password (they are signed out everywhere):",
+      secret: r.temp_password,
+    };
   } catch (e) {
     return fail(e);
   }
@@ -351,4 +369,10 @@ export async function updateShareLink(id: string, _prev: ActionState, form: Form
   } catch (e) {
     return fail(e);
   }
+}
+
+/** Login emails to clients, from Andrea. False when email is not set up or the send failed. */
+async function mailLogin(to: string, mail: { subject: string; text: string }) {
+  if (!emailConfigured()) return false;
+  return (await sendEmail({ to, replyTo: facts.email, ...mail })).ok;
 }

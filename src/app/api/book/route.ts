@@ -2,6 +2,7 @@ import { getBlackouts, isBlackedOut } from "@/lib/blackouts";
 import { createCalBooking, getCalEvent } from "@/lib/cal";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
+import { cancelEmails } from "@/lib/email";
 
 // Books a call through the Cal.com API, then records it as a lead (stage call_booked) so it shows
 // up in /app/admin/leads next to the estimates. Cal sends the invite, the Meet link and reminders.
@@ -114,7 +115,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await backend("api/leads", {
+    const saved = await backend<{ cancel?: string[] }>("api/leads", {
       method: "POST",
       body: {
         kind: "booking",
@@ -122,9 +123,19 @@ export async function POST(request: Request) {
         name,
         company: company || clip(responses.link, 200) || name,
         attribution: Object.fromEntries(Object.entries(metadata).filter(([k]) => k !== "company" && k !== "estimate")),
-        booking: { uid: result.uid, start: result.start, end: result.end, time_zone: timeZone, answers: responses, estimate: estimate || undefined },
+        booking: {
+          uid: result.uid,
+          start: result.start,
+          end: result.end,
+          time_zone: timeZone,
+          location: result.location ?? undefined,
+          answers: responses,
+          estimate: estimate || undefined,
+        },
       },
     });
+    // They booked: the 3-day estimate follow-up must not go out.
+    await cancelEmails(saved?.cancel);
   } catch (err) {
     console.error("[book] lead not saved", err);
   }

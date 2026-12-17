@@ -57,17 +57,26 @@ export type Lead = {
   booked_for?: string | null;
   // A question sent through the website inquiry form.
   inquiry?: { link?: string; budget?: string; message?: string; page?: string } | null;
+  // The automatic 3-day follow-up held in Resend, until it goes out or is cancelled.
+  followup_email_id?: string | null;
+  followup_at?: string | null;
   booking?: {
     uid?: string;
     start?: string;
     end?: string;
     time_zone?: string;
+    location?: string;
     answers?: Record<string, string | boolean>;
     estimate?: string;
   } | null;
 };
 export async function listLeads() {
   return masterRead<Lead[]>("api/leads");
+}
+
+/** How many once-only automatic emails went out in the last 30 days, by kind (remind-day, noshow...). */
+export async function emailLogCounts() {
+  return masterRead<{ counts: Record<string, number>; last: Record<string, string> }>("api/email-log");
 }
 
 // The blog, edited in the dashboard and shown on nova-eyes.com/blog.

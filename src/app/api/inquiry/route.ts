@@ -1,6 +1,7 @@
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
-import { publicCampaigns } from "@/content/campaigns";
+import { cancelEmails, emailConfigured, sendEmail } from "@/lib/email";
+import { inquiryReply, notifyAddress, siteUrl } from "@/lib/email-templates";
 import { INQUIRY_BUDGETS, INQUIRY_LIMITS } from "@/lib/inquiry";
 
 // The inquiry form (under the calendar on /book, and in the footer everywhere else).
@@ -55,10 +56,12 @@ export async function POST(request: Request) {
   const page = clip(body.page, 300);
 
   try {
-    await backend("api/leads", {
+    const saved = await backend<{ cancel?: string[] }>("api/leads", {
       method: "POST",
       body: { kind: "inquiry", email, company: link, inquiry: { link, budget, message, page }, attribution },
     });
+    // They wrote in: the 3-day estimate follow-up would now be noise.
+    await cancelEmails(saved?.cancel);
   } catch (e) {
     console.error("[inquiry] not saved:", e instanceof Error ? e.message : e);
     if (process.env.NODE_ENV === "production") {
@@ -66,23 +69,14 @@ export async function POST(request: Request) {
     }
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const from = process.env.LEADS_FROM_EMAIL;
-  if (resendKey && from) {
-    const send = (payload: Record<string, unknown>) =>
-      fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from, ...payload }),
-      });
+  if (emailConfigured()) {
     const cameFrom = attribution.utm_source
       ? [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign].filter(Boolean).join(" / ")
       : attribution.referrer || "Direct";
-
-    const [alert, reply] = await Promise.all([
-      send({
-        to: process.env.LEADS_NOTIFY_EMAIL || facts.email,
-        reply_to: email,
+    await Promise.all([
+      sendEmail({
+        to: notifyAddress(),
+        replyTo: email,
         subject: `New inquiry: ${link}`,
         text: [
           `${email} asked a question on the website. Reply to this email to answer them.`,
@@ -94,45 +88,12 @@ export async function POST(request: Request) {
           `Sent from: ${page || "the website"}`,
           `Came from: ${cameFrom}`,
           "",
-          `All leads: ${facts.url}/app/admin/leads`,
+          `All leads: ${siteUrl()}/app/admin/leads`,
         ].join("\n"),
       }),
-      send({
-        to: email,
-        reply_to: facts.email,
-        subject: "We got your question",
-        text: autoReply(message),
-      }),
+      sendEmail({ to: email, replyTo: facts.email, ...inquiryReply(message) }),
     ]);
-    if (!alert.ok) console.error("[inquiry] alert email failed", alert.status);
-    if (!reply.ok) console.error("[inquiry] reply email failed", reply.status);
   }
 
   return Response.json({ ok: true });
-}
-
-function autoReply(message: string) {
-  const cases = [...publicCampaigns]
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 3)
-    .map((c) => `- ${c.client}: ${c.viewsLabel} views. ${facts.url}/case-studies/${c.slug}`);
-  return [
-    "Thanks for reaching out to NovaEyes.",
-    "",
-    "A person reads every message here, and you will hear back within 24 hours, usually sooner.",
-    "",
-    `The short version of how we work: you send the content you want pushed, our network of ${facts.clippersLabel} clippers turns it into short clips on TikTok, Instagram, YouTube and X, and you pay for verified views.`,
-    `How it works: ${facts.url}/how-it-works`,
-    "",
-    "A few campaigns we ran:",
-    ...cases,
-    "",
-    `Want answers faster? Book a 30-minute reach audit: ${facts.url}/book`,
-    "",
-    facts.founder,
-    `Founder, ${facts.name}`,
-    "",
-    "Your message:",
-    ...message.split("\n").map((l) => `> ${l}`),
-  ].join("\n");
 }

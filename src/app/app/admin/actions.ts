@@ -5,6 +5,11 @@ import { redirect } from "next/navigation";
 import { backend, backendForm, BackendError } from "@/lib/dashboard/backend";
 import { addCalTimeOff, calSyncConfigured, removeCalTimeOff } from "@/lib/cal-admin";
 import { getAccess, requireAdmin } from "@/lib/dashboard/session";
+import type { Lead } from "@/lib/dashboard/admin-data";
+import { facts } from "@/content/facts";
+import { cancelEmail, claimOnce, emailConfigured, sendEmail } from "@/lib/email";
+import { noShowEmail, notifyAddress } from "@/lib/email-templates";
+import { AUTOMATIONS } from "@/lib/email-automations";
 
 // Writes for the master-admin areas: clients, finance, admins, onboarding questions.
 // The api function enforces super-admin rights again on every call.
@@ -202,9 +207,47 @@ export async function saveClientPaid(campaignId: string, value: string): Promise
 export async function saveLeadStage(id: string, stage: string): Promise<ActionState> {
   try {
     const token = await master();
-    await backend(`api/leads/${id}`, { token, method: "PATCH", body: { stage } });
+    const lead = await backend<Lead>(`api/leads/${id}`, { token, method: "PATCH", body: { stage } });
+    // Any stage past New means a person is handling it: the automatic 3-day follow-up stays unsent.
+    if (stage !== "estimate_requested" && lead?.followup_email_id) {
+      await cancelEmail(lead.followup_email_id);
+      await backend(`api/leads/${id}`, { token, method: "PATCH", body: { followup_email_id: null } });
+    }
+    // No-show: one email with a rebook link, only ever once per lead.
+    let message: string | undefined;
+    if (stage === "no_show" && lead?.email && emailConfigured() && (await claimOnce(`noshow:${id}`))) {
+      const sent = await sendEmail({ to: lead.email, replyTo: facts.email, ...noShowEmail({ name: lead.name }) });
+      message = sent.ok ? `Rebook email sent to ${lead.email}.` : undefined;
+    }
     refresh();
-    return { ok: true };
+    return { ok: true, message };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+// Emails: send any automatic email, with example data, to the alert address.
+export async function sendTestEmail(id: string): Promise<ActionState> {
+  try {
+    await master();
+    const a = AUTOMATIONS.find((x) => x.id === id);
+    if (!a) return { error: "Unknown email." };
+    if (!emailConfigured()) return { error: "Sending is off: RESEND_API_KEY or LEADS_FROM_EMAIL is missing in Vercel." };
+    const mail = a.sample();
+    const to = notifyAddress();
+    const r = await sendEmail({ to, replyTo: facts.email, subject: `[Test] ${mail.subject}`, text: mail.text });
+    return r.ok ? { ok: true, message: `Sent to ${to}.` } : { error: "Resend refused it. Check the Resend dashboard, Emails." };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function saveLeadNotes(id: string, notes: string): Promise<ActionState> {
+  try {
+    const token = await master();
+    await backend(`api/leads/${id}`, { token, method: "PATCH", body: { notes: notes.slice(0, 4000) } });
+    refresh();
+    return { ok: true, message: "Saved." };
   } catch (e) {
     return fail(e);
   }

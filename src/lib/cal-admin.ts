@@ -13,10 +13,10 @@ const VERSION = "2024-08-13";
 
 export const calSyncConfigured = () => Boolean(KEY);
 
-async function calAuth<T>(path: string, init: RequestInit = {}) {
+async function calAuth<T>(path: string, init: RequestInit = {}, version = VERSION) {
   const res = await fetch(`${API}${path}`, {
     ...init,
-    headers: { Authorization: `Bearer ${KEY}`, "cal-api-version": VERSION, "Content-Type": "application/json", ...(init.headers || {}) },
+    headers: { Authorization: `Bearer ${KEY}`, "cal-api-version": version, "Content-Type": "application/json", ...(init.headers || {}) },
     cache: "no-store",
     signal: AbortSignal.timeout(15000),
   });
@@ -66,5 +66,50 @@ export async function removeCalTimeOff(id: number) {
     return { ok: false as const, message: r.message };
   } catch {
     return { ok: false as const, message: "Cal is not reachable right now." };
+  }
+}
+
+export type CalBooking = {
+  uid: string;
+  status: string;
+  start: string;
+  end: string;
+  createdAt: string;
+  location?: string | null;
+  meetingUrl?: string | null;
+  eventTypeId?: number;
+  eventType?: { id?: number; slug?: string };
+  attendees?: { name?: string; email?: string; timeZone?: string }[];
+};
+
+/** Confirmed bookings that start between now and `hours` from now, for the call reminders. */
+export async function upcomingCalBookings(hours: number): Promise<CalBooking[] | null> {
+  if (!KEY) return null;
+  const now = new Date();
+  const until = new Date(now.getTime() + hours * 3600 * 1000);
+  const out: CalBooking[] = [];
+  let cursor: string | undefined;
+  try {
+    for (let page = 0; page < 5; page++) {
+      const q = new URLSearchParams({ status: "upcoming", afterStart: now.toISOString(), beforeEnd: until.toISOString(), sortStart: "asc", limit: "100" });
+      if (cursor) q.set("cursor", cursor);
+      const res = await fetch(`${API}/v2/bookings?${q}`, {
+        headers: { Authorization: `Bearer ${KEY}`, "cal-api-version": "2026-05-01" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) {
+        console.error("[cal] bookings", res.status);
+        return null;
+      }
+      const body = (await res.json()) as { data?: CalBooking[]; pagination?: { nextCursor?: string; hasMore?: boolean } };
+      out.push(...(body.data ?? []));
+      if (!body.pagination?.hasMore || !body.pagination.nextCursor) break;
+      cursor = body.pagination.nextCursor;
+    }
+    return out;
+  } catch (e) {
+    console.error("[cal] bookings", e);
+    return null;
   }
 }

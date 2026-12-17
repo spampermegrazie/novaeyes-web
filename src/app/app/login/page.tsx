@@ -12,7 +12,10 @@ const MODES = [
 ] as const;
 
 export default async function LoginPage({ searchParams }: PageProps<"/app/login">) {
-  const mode = (await searchParams).as === "team" ? "team" : "client";
+  const sp = await searchParams;
+  const mode = sp.as === "team" ? "team" : "client";
+  const justReset = sp.reset === "1";
+  const resetUser = typeof sp.u === "string" ? sp.u.slice(0, 80) : undefined;
 
   return (
     <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden">
@@ -45,7 +48,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/app/login"
           </nav>
           <h1 className="mt-8 text-[2.5rem] leading-tight tracking-[-0.03em]">Sign in</h1>
           <p className="mt-2 text-[15px] text-muted">{mode === "team" ? "The NovaEyes admin dashboard." : "Your campaigns, clips and results."}</p>
-          <LoginForm key={mode} mode={mode} />
+          {justReset && mode === "client" && (
+            <p role="status" className="mt-6 rounded-2xl bg-accent/10 px-4 py-3 text-[14px] text-fg/90">
+              Password changed. Sign in with your new one.
+            </p>
+          )}
+          <LoginForm key={mode} mode={mode} defaultIdentifier={justReset ? resetUser : undefined} />
         </div>
       </main>
     </div>

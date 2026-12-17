@@ -55,9 +55,11 @@ The public NovaEyes site and the client and admin dashboards at `/app`: Next.js 
 | Key | Purpose |
 | --- | --- |
 | `BACKEND_URL`, `BACKEND_ANON_KEY` | Dashboard backend (new Supabase project): dashboard, blog posts and leads |
-| `RESEND_API_KEY`, `LEADS_FROM_EMAIL` | Estimate emails |
+| `RESEND_API_KEY`, `LEADS_FROM_EMAIL` | Every automatic email (list and previews in Admin, Emails). Sender domain mail.nova-eyes.com, verified in Resend. Key is Sensitive |
+| `LEADS_NOTIFY_EMAIL` | Where lead and question alerts and test emails go |
+| `SITE_URL` | Where links in emails point. https://novaeyes-web.vercel.app until nova-eyes.com points here, then change it to https://nova-eyes.com |
 | `CAL_LINK` | Optional. Cal event as username/event-slug. Defaults to `novaeyes/novaeyes-intro-call` |
-| `CAL_API_KEY` | Optional. Cal API key (Cal, Settings, Developer, API keys). With it, closed days set in Admin, Booking are also copied to Cal as time off, so Cal's own link is blocked too. Sensitive |
+| `CAL_API_KEY` | Cal API key (Cal, Settings, Developer, API keys). Closed days set in Admin, Booking are copied to Cal as time off, and the call reminders read upcoming bookings with it. Sensitive |
 | `REVALIDATE_SECRET` | `/api/revalidate` for blog changes |
 
 In production the estimator refuses a lead it can't save and asks the visitor to email instead, so no lead is dropped silently.

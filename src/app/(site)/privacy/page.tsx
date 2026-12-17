@@ -7,7 +7,7 @@ import { facts } from "@/content/facts";
 // Keep it in step with what the site actually does: forms in components/reach-estimator.tsx and
 // app/api/leads, booking in components/booking-calendar.tsx and app/api/book, analytics in (site)/layout.tsx,
 // dashboard cookies in proxy.ts and lib/dashboard. Change UPDATED whenever the text changes.
-const UPDATED = "December 16, 2026";
+const UPDATED = "December 17, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -37,21 +37,23 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>Reach estimates and contact forms.</strong> Your name, email, company, phone number if you give it, the budget or view
-            target you enter, the estimate we show you, and how you found us (the page you landed on, the site that sent you and any
-            campaign tags in the link). We use it to send your estimate and follow up on your request. Legal basis: steps you asked for
-            before a contract, and our legitimate interest in replying to business enquiries.
+            target you enter, the estimate we show you, your question if you send one, and how you found us (the page you landed on, the site that sent you and any
+            campaign tags in the link). We use it to send your estimate, answer your question and send one follow-up about your request a few
+            days later, which we cancel if you book a call or write to us first. Legal basis: steps you asked for before a contract, and our
+            legitimate interest in replying to business enquiries.
           </li>
           <li>
             <strong>Marketing emails.</strong> Only if you tick the box to receive them. You can unsubscribe at any time from any email or
             by writing to us. Legal basis: your consent.
           </li>
           <li>
-            <strong>Booking a call.</strong> Your name, email, the time you pick and your answers to the booking questions. Our calendar sends them to Cal.com, which schedules the call and sends the invite, and we keep a copy to prepare the call. Legal basis:
-            steps you asked for before a contract.
+            <strong>Booking a call.</strong> Your name, email, the time you pick and your answers to the booking questions. Our calendar sends them to Cal.com, which schedules the call and sends the invite, and we keep a copy to prepare the call. We email you a reminder the day before and an
+            hour before, and a link to pick a new time if you miss the call. Legal basis: steps you asked for before a contract.
           </li>
           <li>
             <strong>Client dashboard.</strong> Account details (name, username, email), sign-in sessions and the campaign data we report to
-            you. Legal basis: our contract with you or your company.
+            you. We email your login when an account is created and a reset link when you ask for one. Legal basis: our contract with you or
+            your company.
           </li>
           <li>
             <strong>Website statistics.</strong> Page views counted by Vercel Web Analytics, in aggregate, without cookies and without

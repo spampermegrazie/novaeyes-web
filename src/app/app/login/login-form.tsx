@@ -8,7 +8,7 @@ import { adminLogin, clientLogin, type LoginState } from "./actions";
 const INPUT = "w-full border-b border-white/10 bg-transparent py-3 text-base outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
 const LABEL = "font-display text-[13px] font-semibold text-muted";
 
-export function LoginForm({ mode }: { mode: "client" | "team" }) {
+export function LoginForm({ mode, defaultIdentifier }: { mode: "client" | "team"; defaultIdentifier?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(mode === "team" ? adminLogin : clientLogin, {});
   const [show, setShow] = useState(false);
 
@@ -16,11 +16,18 @@ export function LoginForm({ mode }: { mode: "client" | "team" }) {
     <form action={action} className="mt-10 space-y-7">
       <label className="block">
         <span className={LABEL}>{mode === "team" ? "Email or username" : "Username or email"}</span>
-        <input name="identifier" autoComplete="username" required defaultValue={state.identifier} className={INPUT} />
+        <input name="identifier" autoComplete="username" required defaultValue={state.identifier ?? defaultIdentifier} className={INPUT} />
       </label>
 
       <label className="block">
-        <span className={LABEL}>Password</span>
+        <span className="flex items-baseline justify-between">
+          <span className={LABEL}>Password</span>
+          {mode === "client" && (
+            <Link href="/app/forgot" className="font-display text-[13px] font-semibold text-muted transition-colors hover:text-fg">
+              Forgot password?
+            </Link>
+          )}
+        </span>
         <span className="relative block">
           <input name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={`${INPUT} pr-14`} />
           <button

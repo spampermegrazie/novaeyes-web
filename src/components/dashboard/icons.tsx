@@ -173,3 +173,10 @@ export const BlogIcon = () => (
     <path d="M5.5 7.5h5M5.5 10h5M9.5 2.5V5.5h3" />
   </svg>
 );
+
+export const MailIcon = () => (
+  <svg {...base}>
+    <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+    <path d="m2.5 4.5 5.5 4 5.5-4" />
+  </svg>
+);

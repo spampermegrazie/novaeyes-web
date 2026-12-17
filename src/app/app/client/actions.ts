@@ -5,6 +5,9 @@ import { backend, BackendError } from "@/lib/dashboard/backend";
 import { requireClient } from "@/lib/portal/session";
 import { siteOrigin, type ShareLink } from "@/lib/dashboard/share";
 import { settingsFromForm } from "@/lib/dashboard/share-form";
+import { facts } from "@/content/facts";
+import { emailConfigured, sendEmail } from "@/lib/email";
+import { clientWelcome } from "@/lib/email-templates";
 
 // Writes from the client portal. Every call goes with the client's own session; the api only lets it
 // touch that client's team, forms and feedback.
@@ -21,13 +24,23 @@ export async function addTeammate(_prev: PortalState, form: FormData): Promise<P
   const email = str(form, "email");
   if (!email) return { error: "Their email address is needed." };
   try {
-    const r = await backend<{ temp_password: string; email: string }>("api/client-users", {
+    const r = await backend<{ temp_password: string; email: string; username?: string; display_name?: string }>("api/client-users", {
       token,
       method: "POST",
       body: { email, display_name: str(form, "display_name") || undefined },
     });
     refresh();
-    return { ok: true, message: `Login created for ${r.email ?? email}. Send them this temporary password. It is shown once, and they pick their own the first time they sign in:`, secret: r.temp_password };
+    const to = r.email ?? email;
+    const mailed =
+      emailConfigured() &&
+      (await sendEmail({ to, replyTo: facts.email, ...clientWelcome({ name: r.display_name, login: r.username || to, tempPassword: r.temp_password }) })).ok;
+    return {
+      ok: true,
+      message: mailed
+        ? `Login created. We emailed ${to} their login. In case it doesn't arrive, here is their temporary password (shown once):`
+        : `Login created for ${to}. Send them this temporary password. It is shown once, and they pick their own the first time they sign in:`,
+      secret: r.temp_password,
+    };
   } catch (e) {
     return fail(e);
   }
