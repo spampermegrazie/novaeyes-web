@@ -79,9 +79,9 @@ export async function POST(request: Request) {
       sendEmail({
         to: notifyAddress(),
         replyTo: email,
-        subject: `New inquiry: ${link}`,
+        subject: `new question: ${link}`,
         text: [
-          `${email} asked a question on the website. Reply to this email to answer them.`,
+          `${email} sent a question from the site. Hit reply to answer them, the promise is within 24 hours.`,
           "",
           message,
           "",
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
           `All leads: ${siteUrl()}/app/admin/leads`,
         ].join("\n"),
       }),
-      sendEmail({ to: email, replyTo: facts.email, ...inquiryReply(message) }),
+      sendEmail({ to: email, replyTo: facts.email, ...inquiryReply() }),
     ]);
   }
 

@@ -85,7 +85,7 @@ export async function POST(request: Request) {
   let followup: { id: string; at: string } | null = null;
   if (emailConfigured()) {
     const at = new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString();
-    const f = estimateFollowup({ company, headline });
+    const f = estimateFollowup({ company, headline, niche: result.niche.id });
     const sent = await sendEmail({ to: email, replyTo: facts.email, subject: f.subject, text: f.text, scheduledAt: at });
     if (sent.ok && sent.id) followup = { id: sent.id, at };
   }
@@ -108,15 +108,10 @@ export async function POST(request: Request) {
   if (emailConfigured()) {
     const mail = estimateEmail({
       company,
-      lines: [
-        headline,
-        `Niche: ${result.niche.label}`,
-        `CPM range: ${formatRange(result.cpmUsd, formatUsd)}`,
-        `Estimated clips: ${formatRange(result.clips, (n) => n.toLocaleString("en-US"))}`,
-        `Estimated likes: ${formatRange(result.likes, formatCompact)}`,
-        `Estimated shares: ${formatRange(result.shares, formatCompact)}`,
-        `Estimated comments: ${formatRange(result.comments, formatCompact)}`,
-        `Engagement rate: ${result.engagementPct}%`,
+      headline,
+      details: [
+        `That's around ${formatRange(result.clips, (n) => n.toLocaleString("en-US"))} clips at ${formatRange(result.cpmUsd, formatUsd)} per 1,000 views for ${result.niche.label.toLowerCase()}.`,
+        `Expect roughly ${formatRange(result.likes, formatCompact)} likes, ${formatRange(result.shares, formatCompact)} shares and ${formatRange(result.comments, formatCompact)} comments.`,
       ],
     });
     // Replies go to the real inbox, not the sending subdomain (which has no inbox).
@@ -128,15 +123,13 @@ export async function POST(request: Request) {
     await sendEmail({
       to: notifyAddress(),
       replyTo: email,
-      subject: `New lead: ${company}`,
+      subject: `new lead: ${company}`,
       text: [
-        `${company} (${email}) just unlocked an estimate.`,
+        `${company} (${email}) just ran an estimate: ${headline}, ${result.niche.label.toLowerCase()}.`,
         "",
-        headline,
-        `Niche: ${result.niche.label}`,
         `Came from: ${cameFrom}${a.landing_page ? `, landed on ${a.landing_page}` : ""}`,
         `Marketing emails: ${lead.newsletter_consent ? (lead.marketing_basis === "notice" ? `yes, by notice (${lead.country})` : "yes, ticked the box") : "no"}`,
-        followup ? "A follow-up goes to them in 3 days unless they book or write in first." : "",
+        followup ? "Follow-up goes out in 3 days unless they book or write in first. Hit reply to write to them now." : "Hit reply to write to them.",
         "",
         `All leads: ${siteUrl()}/app/admin/leads`,
       ]

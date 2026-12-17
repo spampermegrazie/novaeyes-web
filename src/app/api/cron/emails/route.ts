@@ -42,13 +42,13 @@ export async function GET() {
 
     if (minutesTo > 5 && minutesTo <= 65) {
       if (await claimOnce(`remind-hour:${b.uid}`)) {
-        const time = fmt(start, tz, { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+        const time = `${fmt(start, tz, { hour: "numeric", minute: "2-digit" })} your time`;
         const r = await sendEmail({ to: who.email, replyTo: facts.email, ...reminderHourBefore({ name: who.name, time, meetUrl }) });
         if (r.ok) sent.push(`hour:${b.uid}`);
       }
     } else if (minutesTo > 65 && minutesTo <= 24 * 60 + 5 && bookedAhead >= 30 * 60) {
       if (await claimOnce(`remind-day:${b.uid}`)) {
-        const when = `tomorrow, ${fmt(start, tz, { weekday: "long", month: "short", day: "numeric" })} at ${fmt(start, tz, { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}`;
+        const when = `tomorrow, ${fmt(start, tz, { weekday: "long" })} at ${fmt(start, tz, { hour: "numeric", minute: "2-digit" })} your time`;
         const r = await sendEmail({
           to: who.email,
           replyTo: facts.email,

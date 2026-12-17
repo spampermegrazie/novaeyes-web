@@ -41,7 +41,8 @@ export const AUTOMATIONS: Automation[] = [
     sample: () =>
       estimateEmail({
         company: "Example FC",
-        lines: ["29.4M to 88.2M estimated views for $15,000", "Niche: Sports", "CPM range: $0.17 to $0.51", "Engagement rate: 2.1%"],
+        headline: "29.4M to 88.2M estimated views for $15,000",
+        details: ["That's around 1,900 to 5,800 clips at $0.17 to $0.51 per 1,000 views for sports.", "Expect roughly 600K to 1.8M likes, 40K to 120K shares and 8K to 25K comments."],
       }),
   },
   {
@@ -51,16 +52,16 @@ export const AUTOMATIONS: Automation[] = [
     to: "You",
     when: "With every estimate. Reply goes straight to the lead.",
     needs: "email",
-    sample: () => alertSample("New lead: Example FC", ["Example FC (marco@example-fc.it) just unlocked an estimate.", "", "29.4M to 88.2M estimated views for $15,000"]),
+    sample: () => alertSample("new lead: Example FC", ["Example FC (marco@example-fc.it) just ran an estimate: 29.4M to 88.2M estimated views for $15,000, sports.", "", "Came from: google / cpc", "Follow-up goes out in 3 days unless they book or write in first. Hit reply to write to them now."]),
   },
   {
     id: "followup",
     group: "Leads",
     name: "Estimate follow-up",
     to: "The lead",
-    when: "3 days after the estimate. Cancelled if they book, send a question, or you move their stage first.",
+    when: "3 days after the estimate, with a case study from their niche. Cancelled if they book, send a question, or you move their stage first.",
     needs: "email",
-    sample: () => estimateFollowup({ company: "Example FC", headline: "29.4M to 88.2M estimated views for $15,000" }),
+    sample: () => estimateFollowup({ company: "Example FC", headline: "29.4M to 88.2M estimated views for $15,000", niche: "sports" }),
   },
   {
     id: "inquiry",
@@ -69,7 +70,7 @@ export const AUTOMATIONS: Automation[] = [
     to: "The lead",
     when: "The moment they send a question from the footer or the book page.",
     needs: "email",
-    sample: () => inquiryReply("We run a weekly podcast, 90 minutes an episode. Do you work with podcasts that size?"),
+    sample: () => inquiryReply(),
   },
   {
     id: "inquiry-alert",
@@ -78,7 +79,7 @@ export const AUTOMATIONS: Automation[] = [
     to: "You",
     when: "With every question. Reply goes straight to the person who asked.",
     needs: "email",
-    sample: () => alertSample("New inquiry: youtube.com/@podcastco", ["lena@podcastco.example asked a question on the website. Reply to this email to answer them.", "", "We run a weekly podcast, 90 minutes an episode. Do you work with podcasts that size?"]),
+    sample: () => alertSample("new question: youtube.com/@podcastco", ["lena@podcastco.example sent a question from the site. Hit reply to answer them, the promise is within 24 hours.", "", "We run a weekly podcast, 90 minutes an episode. Do you work with podcasts that size?"]),
   },
   {
     id: "no-show",
@@ -99,7 +100,7 @@ export const AUTOMATIONS: Automation[] = [
     needs: "email+cal",
     logKey: "remind-day",
     sample: () =>
-      reminderDayBefore({ name: "Marco Rossi", when: "tomorrow, Friday, Dec 18 at 2:30 PM GMT+1", meetUrl: "https://meet.google.com/abc-defg-hij", rescheduleUrl: "https://cal.com/reschedule/example" }),
+      reminderDayBefore({ name: "Marco Rossi", when: "tomorrow, Friday at 2:30 PM your time", meetUrl: "https://meet.google.com/abc-defg-hij", rescheduleUrl: "https://cal.com/reschedule/example" }),
   },
   {
     id: "remind-hour",
@@ -109,7 +110,7 @@ export const AUTOMATIONS: Automation[] = [
     when: "About an hour before the call (checked every 10 minutes).",
     needs: "email+cal",
     logKey: "remind-hour",
-    sample: () => reminderHourBefore({ name: "Marco Rossi", time: "2:30 PM GMT+1", meetUrl: "https://meet.google.com/abc-defg-hij" }),
+    sample: () => reminderHourBefore({ name: "Marco Rossi", time: "2:30 PM your time", meetUrl: "https://meet.google.com/abc-defg-hij" }),
   },
   {
     id: "welcome",
