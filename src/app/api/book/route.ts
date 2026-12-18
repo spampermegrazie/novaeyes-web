@@ -2,7 +2,9 @@ import { getBlackouts, isBlackedOut } from "@/lib/blackouts";
 import { createCalBooking, getCalEvent } from "@/lib/cal";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
-import { cancelEmails } from "@/lib/email";
+import { after } from "next/server";
+import { cancelEmails, emailConfigured } from "@/lib/email";
+import { sendFirstSteps } from "@/lib/workflow-send";
 import { marketingDecision } from "@/lib/consent";
 
 // Books a call through the Cal.com API, then records it as a lead (stage call_booked) so it shows
@@ -141,6 +143,17 @@ export async function POST(request: Request) {
     await cancelEmails(saved?.cancel);
   } catch (err) {
     console.error("[book] lead not saved", err);
+  }
+
+  // The first emails of the booking sequence (Admin, Emails), timed to the minute. After the response,
+  // so the booker is not kept waiting.
+  if (emailConfigured()) {
+    const createdAt = new Date().toISOString();
+    after(() =>
+      sendFirstSteps({ uid: result.uid, start: result.start, createdAt, email, name, timeZone, meetUrl: result.location, answers: responses }).catch((e) =>
+        console.error("[book] first emails", e),
+      ),
+    );
   }
 
   return Response.json({ ok: true, uid: result.uid, start: result.start, end: result.end });
