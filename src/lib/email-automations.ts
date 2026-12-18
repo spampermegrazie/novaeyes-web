@@ -1,4 +1,5 @@
 import {
+  bookingAlert,
   clientWelcome,
   estimateEmail,
   estimateFollowup,
@@ -60,6 +61,27 @@ export const AUTOMATIONS: Automation[] = [
     when: "3 days after the estimate, with a case study from their niche. Cancelled if they book, send a question, or you move their stage first.",
     needs: "email",
     sample: () => estimateFollowup({ company: "Example FC", headline: "29.4M to 88.2M estimated views for $15,000", niche: "sports" }),
+  },
+  {
+    id: "booking-alert",
+    group: "Leads",
+    name: "Call booked alert",
+    to: "You",
+    when: "The moment someone books a call on the site, with their answers. Reply goes straight to them.",
+    needs: "email",
+    sample: () =>
+      bookingAlert({
+        name: "Marco Rossi",
+        email: "marco@example-fc.it",
+        start: new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 11) + "14:00:00.000Z",
+        timeZone: "Europe/London",
+        answers: [
+          { label: "What kind of campaign are you looking to run?", value: "Sports or combat sports" },
+          { label: "Website or main social account", value: "instagram.com/examplefc" },
+        ],
+        cameFrom: "google / cpc",
+        meetUrl: "https://meet.google.com/abc-defg-hij",
+      }),
   },
   {
     id: "inquiry",

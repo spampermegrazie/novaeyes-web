@@ -3,7 +3,8 @@ import { createCalBooking, getCalEvent } from "@/lib/cal";
 import { backend } from "@/lib/dashboard/backend";
 import { facts } from "@/content/facts";
 import { after } from "next/server";
-import { cancelEmails, emailConfigured } from "@/lib/email";
+import { cancelEmails, emailConfigured, sendEmail } from "@/lib/email";
+import { bookingAlert, notifyAddress } from "@/lib/email-templates";
 import { sendFirstSteps } from "@/lib/workflow-send";
 import { marketingDecision } from "@/lib/consent";
 
@@ -118,8 +119,9 @@ export async function POST(request: Request) {
     return Response.json({ error: `We could not book that time. Try another one, or email us at ${facts.email}.` }, { status: 502 });
   }
 
+  let lead: { id?: string; updated?: boolean } = {};
   try {
-    const saved = await backend<{ cancel?: string[] }>("api/leads", {
+    const saved = await backend<{ id?: string; updated?: boolean; cancel?: string[] }>("api/leads", {
       method: "POST",
       body: {
         kind: "booking",
@@ -139,6 +141,7 @@ export async function POST(request: Request) {
         },
       },
     });
+    lead = { id: saved?.id, updated: saved?.updated };
     // They booked: the 3-day estimate follow-up must not go out.
     await cancelEmails(saved?.cancel);
   } catch (err) {
@@ -147,12 +150,38 @@ export async function POST(request: Request) {
 
   // The first emails of the booking sequence (Admin, Emails), timed to the minute. After the response,
   // so the booker is not kept waiting.
+  // Plus a heads-up for you (LEADS_NOTIFY_EMAIL), with their answers. Cal's own organizer email
+  // goes to the Cal account's address and can't be relied on.
   if (emailConfigured()) {
     const createdAt = new Date().toISOString();
+    const cameFrom = metadata.utm_source
+      ? [metadata.utm_source, metadata.utm_medium, metadata.utm_campaign].filter(Boolean).join(" / ")
+      : metadata.referrer || "Direct";
+    const shown = event.fields
+      .filter((f) => f.slug !== "name" && f.slug !== "email" && responses[f.slug] !== undefined)
+      .map((f) => ({ label: f.label, value: responses[f.slug] === true ? "yes" : String(responses[f.slug]) }));
     after(() =>
-      sendFirstSteps({ uid: result.uid, start: result.start, createdAt, email, name, timeZone, meetUrl: result.location, answers: responses }).catch((e) =>
-        console.error("[book] first emails", e),
-      ),
+      Promise.all([
+        sendFirstSteps({ uid: result.uid, start: result.start, createdAt, email, name, timeZone, meetUrl: result.location, answers: responses }).catch((e) =>
+          console.error("[book] first emails", e),
+        ),
+        sendEmail({
+          to: notifyAddress(),
+          replyTo: email,
+          ...bookingAlert({
+            name,
+            email,
+            start: result.start,
+            timeZone,
+            answers: shown,
+            cameFrom: metadata.landing_page ? `${cameFrom}, landed on ${metadata.landing_page}` : cameFrom,
+            estimate: estimate || undefined,
+            hadEstimate: lead.updated,
+            meetUrl: result.location,
+            leadId: lead.id,
+          }),
+        }).catch((e) => console.error("[book] alert", e)),
+      ]),
     );
   }
 

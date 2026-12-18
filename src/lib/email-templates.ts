@@ -33,6 +33,44 @@ export function proofFor(niche?: string | null): string {
 
 // Leads
 
+/** Your time zone, for the call times in alerts. */
+export const ownerTimeZone = () => process.env.OWNER_TIME_ZONE || "Europe/Rome";
+
+const callTime = (iso: string, timeZone: string) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+
+/** The heads-up you get when someone books a call through the site. Reply goes to the booker. */
+export function bookingAlert(p: {
+  name: string;
+  email: string;
+  start: string;
+  timeZone: string;
+  answers: { label: string; value: string }[];
+  cameFrom: string;
+  estimate?: string;
+  hadEstimate?: boolean;
+  meetUrl?: string | null;
+  leadId?: string | null;
+}): Mail {
+  const yours = callTime(p.start, ownerTimeZone());
+  const theirs = callTime(p.start, p.timeZone);
+  return {
+    subject: `call booked: ${p.name}, ${yours}`,
+    text: lines(
+      `${p.name} (${p.email}) booked a call for ${yours} your time${theirs !== yours ? ` (${theirs} for them, ${p.timeZone})` : ""}.`,
+      p.meetUrl ? `Meet: ${p.meetUrl}` : null,
+      "",
+      ...p.answers.map((a) => (/[?:]$/.test(a.label) ? `${a.label} ${a.value}` : `${a.label}: ${a.value}`)),
+      p.estimate ? `Estimate they ran: ${p.estimate}` : p.hadEstimate ? "They ran an estimate before booking." : null,
+      `Came from: ${p.cameFrom}`,
+      "",
+      "The booking emails are already going out to them. Hit reply to write to them yourself.",
+      "",
+      p.leadId ? `Lead: ${siteUrl()}/app/admin/leads/${p.leadId}` : `All leads: ${siteUrl()}/app/admin/leads`,
+    ),
+  };
+}
+
 export function estimateEmail(p: { company: string; headline: string; details: string[] }): Mail {
   return {
     subject: `your estimate for ${p.company}`,
