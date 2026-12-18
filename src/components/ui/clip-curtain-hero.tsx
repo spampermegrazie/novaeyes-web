@@ -26,7 +26,8 @@ const SPRING = { stiffness: 65, damping: 22, mass: 0.5 };
 const OPEN_AT = 0.55; // share of the scene's scroll distance it takes to fully open
 const IDLE_OPEN_MS = 3000;
 
-type Stage = { width: number; height: number; isMobile: boolean };
+// textHeight: the headline block, so on phones the clips can frame it above and below without touching it.
+type Stage = { width: number; height: number; isMobile: boolean; textHeight: number };
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
@@ -50,30 +51,51 @@ function ClipCard({ clip, index, total, progress, drift, pointerX, pointerY, sta
   const norm = wing / (half - 1) - 0.5; // -0.5 (top) to 0.5 (bottom)
   const side = isLeft ? -1 : 1;
 
-  const width = stage.isMobile ? 84 : 132;
-  const height = Math.round((width * 16) / 9);
+  // On phones there is no room beside the headline, so the clips open into two fanned rows,
+  // one above it and one below, sized to the space that is left (they may run off the screen edge).
+  const band = Math.max(0, (stage.height - stage.textHeight) / 2);
+  const mobileH = Math.round(Math.min(150, Math.max(88, band - 14)));
+  const width = stage.isMobile ? Math.round((mobileH * 9) / 16) : 132;
+  const height = stage.isMobile ? mobileH : Math.round((width * 16) / 9);
 
-  // Closed: a neat stack in the middle. Open: two curved wings framing the headline
-  // (on phones they hug the screen edges).
+  // Closed: a neat stack in the middle. Open: two curved wings framing the headline (desktop),
+  // or a row of clips above it and a row below (phones).
   const initialX = side * wing * 5;
   const initialY = norm * 12;
   const initialRotate = side * wing * 2;
-  const arch = Math.cos(norm * Math.PI) * stage.width * 0.03;
-  const spread = stage.isMobile ? stage.width * 0.5 - width * 0.2 : stage.width * 0.36;
-  const targetX = side * (spread + arch);
-  const targetY = norm * stage.height * (stage.isMobile ? 0.72 : 0.62);
-  const targetRotate = side * norm * 16;
+  let targetX: number;
+  let targetY: number;
+  let targetRotate: number;
+  if (stage.isMobile) {
+    const top = index < half;
+    const c = (index % half) - (half - 1) / 2; // -1.5 .. 1.5 across the row
+    const spacing = Math.min(stage.width / half, width * 1.32);
+    const away = stage.textHeight / 2 + 14 + height / 2;
+    targetX = c * spacing;
+    targetY = (top ? -1 : 1) * (away + Math.abs(c) * 8);
+    targetRotate = (top ? 1 : -1) * c * 7;
+  } else {
+    const arch = Math.cos(norm * Math.PI) * stage.width * 0.03;
+    targetX = side * (stage.width * 0.36 + arch);
+    targetY = norm * stage.height * 0.62;
+    targetRotate = side * norm * 16;
+  }
+  const rowDir = index < half ? -1 : 1;
   const parallax = stage.isMobile ? 0 : 14;
 
   const x = useTransform([progress, drift, pointerX], ([p, d, px]: number[]) => {
     const e = easeOutCubic(p);
-    return initialX + (targetX - initialX) * e + side * d * stage.width * 0.06 + px * side * parallax * e;
+    const out = stage.isMobile ? 0 : side * d * stage.width * 0.06;
+    return initialX + (targetX - initialX) * e + out + px * side * parallax * e;
   });
   const y = useTransform([progress, drift, pointerY], ([p, d, py]: number[]) => {
     const e = easeOutCubic(p);
-    return initialY + (targetY - initialY) * e - d * stage.height * (0.1 + wing * 0.04) + py * parallax * e;
+    // As the page moves on, the rows slide further out (phones) or the wings rise (desktop).
+    const out = stage.isMobile ? rowDir * d * stage.height * 0.14 : -d * stage.height * (0.1 + wing * 0.04);
+    return initialY + (targetY - initialY) * e + out + py * parallax * e;
   });
   const rotate = useTransform([progress, drift], ([p, d]: number[]) => {
+    if (stage.isMobile) return initialRotate + (targetRotate - initialRotate) * easeOutCubic(p) + rowDir * d * 3;
     // Swings through a tilt mid-split, like a curtain opening, then settles.
     const mid = side * -14;
     const r =
@@ -83,7 +105,9 @@ function ClipCard({ clip, index, total, progress, drift, pointerX, pointerY, sta
     return r + side * d * 6;
   });
   // The closed stack starts larger so the first screen isn't mostly empty.
-  const scale = useTransform(progress, [0, 0.5, 1], [stage.isMobile ? 1.3 : 1.45, 1.05, 1]);
+  // On phones the closed stack keeps the same size whatever the open rows end up as.
+  const closedScale = stage.isMobile ? Math.min(1.9, Math.max(1.3, 195 / height)) : 1.45;
+  const scale = useTransform(progress, [0, 0.5, 1], [closedScale, 1.05, 1]);
   const opacity = useTransform(drift, [0, 1], [1, 0.45]);
 
   return (
@@ -148,8 +172,8 @@ function ClipPlaceholder({ clip, index }: { clip: HeroClip; index: number }) {
       <span className="absolute inset-0 flex items-center justify-center text-white/15 select-none">
         <LogoMark className="w-1/2" />
       </span>
-      <span className="absolute right-2 bottom-4 text-white/45 select-none">
-        <WordmarkUse id="ne-hero-word" className="h-[5px] w-auto" />
+      <span className="absolute inset-x-2 bottom-4 flex justify-end text-white/45 select-none">
+        <WordmarkUse id="ne-hero-word" className="h-[5px] w-auto max-w-full" />
       </span>
       <div className="absolute inset-x-2 bottom-2 h-0.5 overflow-hidden rounded-full bg-white/15">
         <div
@@ -165,7 +189,8 @@ export function ClipCurtainHero({ clips, children }: { clips: HeroClip[]; childr
   const sectionRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [stage, setStage] = useState<Stage>({ width: 1200, height: 800, isMobile: false });
+  const textRef = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<Stage>({ width: 1200, height: 800, isMobile: false, textHeight: 440 });
   const [playing, setPlaying] = useState(false);
 
   // Scroll through the tall section drives the scene. 0 = top of the page.
@@ -191,11 +216,14 @@ export function ClipCurtainHero({ clips, children }: { clips: HeroClip[]; childr
     if (!el) return;
     const update = () => {
       const rect = el.getBoundingClientRect();
-      setStage({ width: rect.width, height: rect.height, isMobile: rect.width < 768 });
+      // offsetHeight ignores the text's entrance offset, so the measurement is stable while it animates.
+      const textHeight = textRef.current?.offsetHeight ?? 440;
+      setStage({ width: rect.width, height: rect.height, isMobile: rect.width < 768, textHeight });
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
+    if (textRef.current) observer.observe(textRef.current);
     return () => observer.disconnect();
   }, []);
 
@@ -279,13 +307,13 @@ export function ClipCurtainHero({ clips, children }: { clips: HeroClip[]; childr
           ))}
         </motion.div>
 
-        {/* On phones the open clips sit at the edges, so a soft scrim keeps the headline readable. */}
+        {/* On phones a soft scrim behind the headline keeps it readable over the glow and the rows. */}
         <motion.div
           className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,var(--bg)_30%,transparent_100%)] md:hidden"
           style={{ opacity: scrimOpacity }}
         />
 
-        <motion.div className="relative z-30 px-4 text-center" style={{ opacity: textOpacity, y: textY }}>
+        <motion.div ref={textRef} className="relative z-30 px-4 text-center" style={{ opacity: textOpacity, y: textY }}>
           {children}
         </motion.div>
 
